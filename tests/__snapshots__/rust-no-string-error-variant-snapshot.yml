@@ -1,21 +1,22 @@
 id: rust-no-string-error-variant
 snapshots:
-  ? |
-    enum Error {
-        Parse(String),
-    }
-  : labels:
-    - source: |-
-        enum Error {
-            Parse(String),
-        }
+  "enum Error {\n    Parse(String),\n}\n":
+    labels:
+    - source: Parse(String)
       style: primary
-      start: 0
-      end: 33
+      start: 17
+      end: 30
     - source: Error
       style: secondary
       start: 5
       end: 10
+    - source: |-
+        enum Error {
+            Parse(String),
+        }
+      style: secondary
+      start: 0
+      end: 33
     - source: String
       style: secondary
       start: 23
@@ -24,26 +25,81 @@ snapshots:
       style: secondary
       start: 22
       end: 30
-    - source: Parse(String)
-      style: secondary
-      start: 17
-      end: 30
-  ? |
-    pub enum ParseError {
-        Other(String),
-    }
-  : labels:
-    - source: |-
-        pub enum ParseError {
-            Other(String),
-        }
+  "enum LoadError {\n    Failure { message: std::string::String },\n}\n":
+    labels:
+    - source: "Failure { message: std::string::String }"
       style: primary
+      start: 21
+      end: 61
+    - source: LoadError
+      style: secondary
+      start: 5
+      end: 14
+    - source: |-
+        enum LoadError {
+            Failure { message: std::string::String },
+        }
+      style: secondary
       start: 0
-      end: 42
+      end: 64
+    - source: std::string::String
+      style: secondary
+      start: 40
+      end: 59
+    - source: "message: std::string::String"
+      style: secondary
+      start: 31
+      end: 59
+    - source: "{ message: std::string::String }"
+      style: secondary
+      start: 29
+      end: 61
+  "pub enum Error {\n    BatchPack { details: String },\n}\n":
+    labels:
+    - source: "BatchPack { details: String }"
+      style: primary
+      start: 21
+      end: 50
+    - source: Error
+      style: secondary
+      start: 9
+      end: 14
+    - source: |-
+        pub enum Error {
+            BatchPack { details: String },
+        }
+      style: secondary
+      start: 0
+      end: 53
+    - source: String
+      style: secondary
+      start: 42
+      end: 48
+    - source: "details: String"
+      style: secondary
+      start: 33
+      end: 48
+    - source: "{ details: String }"
+      style: secondary
+      start: 31
+      end: 50
+  "pub enum ParseError {\n    Other(String),\n}\n":
+    labels:
+    - source: Other(String)
+      style: primary
+      start: 26
+      end: 39
     - source: ParseError
       style: secondary
       start: 9
       end: 19
+    - source: |-
+        pub enum ParseError {
+            Other(String),
+        }
+      style: secondary
+      start: 0
+      end: 42
     - source: String
       style: secondary
       start: 32
@@ -52,28 +108,24 @@ snapshots:
       style: secondary
       start: 31
       end: 39
-    - source: Other(String)
+  "pub(crate) enum BuildError {\n    MissingTool(String),\n    Io(std::io::Error),\n}\n":
+    labels:
+    - source: MissingTool(String)
+      style: primary
+      start: 33
+      end: 52
+    - source: BuildError
       style: secondary
-      start: 26
-      end: 39
-  ? |
-    pub(crate) enum BuildError {
-        MissingTool(String),
-        Io(std::io::Error),
-    }
-  : labels:
+      start: 16
+      end: 26
     - source: |-
         pub(crate) enum BuildError {
             MissingTool(String),
             Io(std::io::Error),
         }
-      style: primary
+      style: secondary
       start: 0
       end: 79
-    - source: BuildError
-      style: secondary
-      start: 16
-      end: 26
     - source: String
       style: secondary
       start: 45
@@ -81,8 +133,4 @@ snapshots:
     - source: (String)
       style: secondary
       start: 44
-      end: 52
-    - source: MissingTool(String)
-      style: secondary
-      start: 33
       end: 52

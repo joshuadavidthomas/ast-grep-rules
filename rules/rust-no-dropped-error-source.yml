@@ -1,8 +1,8 @@
 id: rust-no-dropped-error-source
 language: Rust
 severity: error
-message: "Do not replace an error with a fixed value while discarding the original; carry the source error in the new one."
-note: "map_err(|_| Error::Variant) and .ok().ok_or(Error::Variant) throw away the cause and keep only a label, so callers and logs cannot tell why the operation failed. Wrap the source instead: map_err(Error::Variant), map_err(|source| Error::Variant { source }), or a #[from] conversion with ?. A helper that exists only to do this swap hides the same loss at every call site. Dropping a PoisonError or another sourceless error is fine; say so with a named parameter or a comment rather than an underscore."
+message: "Do not drop or stringify an error source in map_err or ok().ok_or(); carry the typed source error in the new one."
+note: "map_err(|_| Error::Variant), .ok().ok_or(Error::Variant), and stringifying the source via err.to_string(), format!(\"…{err}…\"), format!(\"…\", err), or ToString::to_string throw away the typed cause so callers cannot inspect or chain it. Wrap the source instead: map_err(Error::Variant), map_err(|source| Error::Variant { source }), or a #[from] conversion with ?. Dropping a PoisonError or formatting at an external text or FFI boundary is fine; suppress that call with an inline `ast-grep-ignore: rust-no-dropped-error-source` comment that says why."
 utils:
   ignored-closure-parameter:
     any:
@@ -13,18 +13,46 @@ utils:
           field: pattern
           kind: identifier
           regex: "^_"
+  map-err-call:
+    all:
+      - kind: call_expression
+      - has:
+          field: function
+          kind: field_expression
+          has:
+            field: field
+            regex: "^map_err$"
+            stopBy: neighbor
+          stopBy: neighbor
+  stringifying-err:
+    any:
+      - pattern: "$ERR.to_string()"
+      - pattern: "ToString::to_string(&$ERR)"
+      - pattern: "std::string::ToString::to_string(&$ERR)"
+      - all:
+          - kind: macro_invocation
+          - has:
+              field: macro
+              regex: "^(std::)?format$"
+              stopBy: neighbor
+          - has:
+              kind: token_tree
+              any:
+                - has:
+                    kind: identifier
+                    pattern: "$ERR"
+                    stopBy: end
+                - has:
+                    kind: string_content
+                    regex: "(^|[^{])(\\{\\{)*\\{[a-zA-Z_][a-zA-Z0-9_]*(:[^}]*)?\\}"
+                    stopBy: end
+              stopBy: neighbor
 rule:
   any:
     - pattern: "$RESULT.map_err(|_| $ERROR)"
     - pattern: "$RESULT.map_err(|_: $TYPE| $ERROR)"
     - all:
-        - kind: call_expression
-        - has:
-            field: function
-            kind: field_expression
-            has:
-              field: field
-              regex: "^map_err$"
+        - matches: map-err-call
         - has:
             field: arguments
             has:
@@ -33,5 +61,54 @@ rule:
                 field: parameters
                 has:
                   matches: ignored-closure-parameter
+                  stopBy: neighbor
+                stopBy: neighbor
+              stopBy: neighbor
+            stopBy: neighbor
+    - all:
+        - matches: map-err-call
+        - has:
+            field: arguments
+            has:
+              kind: closure_expression
+              all:
+                - has:
+                    field: parameters
+                    any:
+                      - has:
+                          kind: identifier
+                          pattern: "$ERR"
+                          stopBy: neighbor
+                      - has:
+                          kind: parameter
+                          has:
+                            field: pattern
+                            kind: identifier
+                            pattern: "$ERR"
+                            stopBy: neighbor
+                          stopBy: neighbor
+                    stopBy: neighbor
+                - has:
+                    field: body
+                    all:
+                      - any:
+                          - matches: stringifying-err
+                          - has:
+                              matches: stringifying-err
+                              stopBy: end
+                      - not:
+                          has:
+                            kind: identifier
+                            pattern: "$ERR"
+                            not:
+                              inside:
+                                matches: stringifying-err
+                                stopBy: end
+                            stopBy: end
+                    stopBy: neighbor
+              stopBy: neighbor
+            stopBy: neighbor
+    - pattern: "$RESULT.map_err(ToString::to_string)"
+    - pattern: "$RESULT.map_err(std::string::ToString::to_string)"
     - pattern: "$RESULT.ok().ok_or($ERROR)"
     - pattern: "$RESULT.ok().ok_or_else($ERROR)"

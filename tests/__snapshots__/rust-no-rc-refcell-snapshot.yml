@@ -1,0 +1,112 @@
+id: rust-no-rc-refcell
+snapshots:
+  "fn make_state() {\n    let state = Rc::new(RefCell::new(0));\n    let _ = state;\n}\n":
+    labels:
+    - source: Rc::new(RefCell::new(0))
+      style: primary
+      start: 34
+      end: 58
+    - source: Rc::new
+      style: secondary
+      start: 34
+      end: 41
+    - source: RefCell::new
+      style: secondary
+      start: 42
+      end: 54
+    - source: RefCell::new(0)
+      style: secondary
+      start: 42
+      end: 57
+    - source: RefCell::new(0)
+      style: secondary
+      start: 42
+      end: 57
+  "fn make_state() {\n    let state = std::rc::Rc::new(std::cell::RefCell::new(0));\n    let _ = state;\n}\n":
+    labels:
+    - source: std::rc::Rc::new(std::cell::RefCell::new(0))
+      style: primary
+      start: 34
+      end: 78
+    - source: std::rc::Rc::new
+      style: secondary
+      start: 34
+      end: 50
+    - source: std::cell::RefCell::new
+      style: secondary
+      start: 51
+      end: 74
+    - source: std::cell::RefCell::new(0)
+      style: secondary
+      start: 51
+      end: 77
+    - source: std::cell::RefCell::new(0)
+      style: secondary
+      start: 51
+      end: 77
+  "struct GraphNode {\n    edges: Rc<RefCell<Vec<Edge>>>,\n}\n":
+    labels:
+    - source: Rc<RefCell<Vec<Edge>>>
+      style: primary
+      start: 30
+      end: 52
+    - source: Rc
+      style: secondary
+      start: 30
+      end: 32
+    - source: RefCell
+      style: secondary
+      start: 33
+      end: 40
+    - source: RefCell<Vec<Edge>>
+      style: secondary
+      start: 33
+      end: 51
+    - source: RefCell<Vec<Edge>>
+      style: secondary
+      start: 33
+      end: 51
+  "struct GraphNode {\n    edges: std::rc::Rc<std::cell::RefCell<Vec<Edge>>>,\n}\n":
+    labels:
+    - source: std::rc::Rc<std::cell::RefCell<Vec<Edge>>>
+      style: primary
+      start: 30
+      end: 72
+    - source: std::rc::Rc
+      style: secondary
+      start: 30
+      end: 41
+    - source: std::cell::RefCell
+      style: secondary
+      start: 42
+      end: 60
+    - source: std::cell::RefCell<Vec<Edge>>
+      style: secondary
+      start: 42
+      end: 71
+    - source: std::cell::RefCell<Vec<Edge>>
+      style: secondary
+      start: 42
+      end: 71
+  "type SharedState = alloc::rc::Rc<core::cell::RefCell<State>>;\n":
+    labels:
+    - source: alloc::rc::Rc<core::cell::RefCell<State>>
+      style: primary
+      start: 19
+      end: 60
+    - source: alloc::rc::Rc
+      style: secondary
+      start: 19
+      end: 32
+    - source: core::cell::RefCell
+      style: secondary
+      start: 33
+      end: 52
+    - source: core::cell::RefCell<State>
+      style: secondary
+      start: 33
+      end: 59
+    - source: core::cell::RefCell<State>
+      style: secondary
+      start: 33
+      end: 59

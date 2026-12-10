@@ -105,6 +105,7 @@ name = "bindings"
 
 - Name each rule. Separate several with commas, as in `ast-grep-ignore: rule-a, rule-b`. A bare `ast-grep-ignore` hides every rule on that line.
 - The directive may also sit at the end of the line it suppresses.
+- In Rust, outer attributes (`#[derive(...)]`) and doc comments sit before the item node, so place item-level directives directly above the `struct`, `enum`, `impl`, or `fn` line rather than above its attributes.
 - These comments silence only this rule set. Clippy and the compiler ignore them; suppress their lints in Rust with `#[expect(..., reason = "...")]`.
 
 ### Suppress rules for a whole file
@@ -237,7 +238,7 @@ All rules link to their definitions. Most definitions include a `note` with exce
 
 These rules target patterns that rustc and Clippy do not report. A few overlap with off-by-default Clippy lints but match differently:
 
-- `rust-no-dropped-error-source` also reports `.ok().ok_or(...)`, which `clippy::map_err_ignore` misses.
+- `rust-no-dropped-error-source` also reports `.ok().ok_or(...)` and stringifying the source error inside `map_err` (via `.to_string()`, `ToString::to_string`, or `format!`), which `clippy::map_err_ignore` misses.
 - `rust-no-panicking-fallback`, `rust-no-panicking-let-else`, and `rust-no-panicking-match-arm` report only a panic that stands in for handling a failed value, and skip tests. `clippy::panic` and related lints report every panic, and `clippy::match_wild_err_arm` covers only `Err(_)` arms.
 - `rust-no-bool-field` reports a single stored bool, including enum variant fields, `AtomicBool`, `Option<bool>`, `Vec<bool>`, and `Cell<bool>`. `clippy::struct_excessive_bools` counts only plain `bool` fields in structs and reports a struct only when it has more than `max-struct-bools` of them (default 3).
 - `rust-no-bool-parameter` reports a single `bool`, `&bool`, or `Option<bool>` parameter. `clippy::fn_params_excessive_bools` counts only plain `bool` parameters and reports a function only when it has more than `max-fn-params-bools` of them (default 3; set it to 0 to report any).
@@ -251,18 +252,24 @@ These rules target patterns that rustc and Clippy do not report. A few overlap w
 | [`rust-no-bool-tuple`](rules/rust-no-bool-tuple.yml) | error | Tuple types with a `bool` element, such as `-> (bool, bool)` or `Vec<(Read, OwnedFd, bool)>`. Use a named struct or enum. Skips tests. |
 | [`rust-no-deny-warnings`](rules/rust-no-deny-warnings.yml) | error | `#![deny(warnings)]`, which can break a build when a compiler or dependency adds a warning. Set explicit lint levels instead. |
 | [`rust-no-deref-polymorphism`](rules/rust-no-deref-polymorphism.yml) | error | `Deref` implementations used for API forwarding. Reserve `Deref` for smart pointers and expose methods on other types. |
-| [`rust-no-dropped-error-source`](rules/rust-no-dropped-error-source.yml) | error | `map_err(\|_\| Error::Variant)` and `.ok().ok_or(...)` that discard the original error. Carry the source in the new error instead. |
+| [`rust-no-dropped-error-source`](rules/rust-no-dropped-error-source.yml) | error | `map_err(\|_\| Error::Variant)`, `.ok().ok_or(...)`, and `map_err` closures or `ToString::to_string` calls that stringify the source error instead of carrying it. Carry the typed source error in the new error instead. |
 | [`rust-no-fallible-bool-return`](rules/rust-no-fallible-bool-return.yml) | error | Functions that return `Result<bool>` or `Option<bool>`. Return an enum that names each outcome. Skips trait impls and tests. |
+| [`rust-no-get-prefix-accessor`](rules/rust-no-get-prefix-accessor.yml) | error | Visible `get_*(&self)` getter methods that return an infallible value. Omit the `get_` prefix (e.g., `name(&self)`). Skips trait impls, async methods, methods taking extra parameters, `Option`/`Result` returns, and tests. |
 | [`rust-no-indexed-array-rebuild`](rules/rust-no-indexed-array-rebuild.yml) | error | `[bytes[0], bytes[1], ...]` array literals that index the same slice element by element. Take the chunk with `split_first_chunk` or `try_into` instead. |
 | [`rust-no-panicking-fallback`](rules/rust-no-panicking-fallback.yml) | error | `unwrap_or_else` and `map_or_else` fallbacks that end in `panic!`, `unreachable!`, `todo!`, or `unimplemented!`, not value-producing macros such as `json!`. Handle the failed or absent value instead. Skips test files and `#[cfg(test)]` items. |
 | [`rust-no-panicking-let-else`](rules/rust-no-panicking-let-else.yml) | error | `let`-`else` branches that end in a panic or another diverging macro. Return, break, continue, or model the failed pattern. Skips test files and `#[cfg(test)]` items. |
 | [`rust-no-panicking-match-arm`](rules/rust-no-panicking-match-arm.yml) | error | Match arms that end in a panic or another diverging macro. Return, propagate, or give the arm a real value. Skips test files and `#[cfg(test)]` items. |
-| [`rust-no-public-struct-fields`](rules/rust-no-public-struct-fields.yml) | error | Visible fields on visible structs. Keep representation private unless the struct is passive data. |
+| [`rust-no-public-struct-fields`](rules/rust-no-public-struct-fields.yml) | error | Visible structs with any visible field. Keep fields private for invariants, read-only outputs, or hidden representation; suppress once directly above `pub struct` for genuine passive data. Skips tests. |
 | [`rust-no-public-tuple-newtype-field`](rules/rust-no-public-tuple-newtype-field.yml) | error | Visible tuple-newtype fields. Keep the field private and expose chosen constructors or accessors. |
+| [`rust-no-rc-refcell`](rules/rust-no-rc-refcell.yml) | error | `Rc<RefCell<...>>` types and `Rc::new(RefCell::new(...))` calls. Restructure ownership, pass `&mut`, or use an arena/index instead. Skips tests. |
 | [`rust-no-single-field-struct`](rules/rust-no-single-field-struct.yml) | error | Named-field structs with one field. Use a tuple newtype unless an external schema or FFI needs the field name. |
 | [`rust-no-single-member-enum`](rules/rust-no-single-member-enum.yml) | error | Enums with one variant, except `#[non_exhaustive]` enums. Use a struct or newtype, or add the missing variants. |
-| [`rust-no-string-error-variant`](rules/rust-no-string-error-variant.yml) | error | Bare `String` payloads in variants of enums named `Error` or ending in `Error`. Keep structured fields or source errors. |
+| [`rust-no-status-plus-option-struct`](rules/rust-no-status-plus-option-struct.yml) | error | Structs pairing a `*Status` or `*Kind` tag field with two or more `Option<...>` fields. Move variant-specific data into an enum. Skips tests. |
+| [`rust-no-string-error-variant`](rules/rust-no-string-error-variant.yml) | error | Bare `String` tuple payloads and single-`String` struct variants in enums named `Error` or ending in `Error`. Keep multi-field structured variants or source errors. |
+| [`rust-no-string-result-error`](rules/rust-no-string-result-error.yml) | error | `Result<..., String>` types in return types, fields, type aliases, and trait methods. Return a typed error enum instead. Skips trait impls and tests. |
 | [`rust-no-trivial-whitespace-helper`](rules/rust-no-trivial-whitespace-helper.yml) | error | Local helpers that only wrap standard whitespace checks. Inline the check or name the domain policy it implements. |
+| [`rust-no-unit-struct-impl-namespace`](rules/rust-no-unit-struct-impl-namespace.yml) | error | Inherent `impl` blocks on unit structs containing only associated functions with no `self` method, constructor returning `Self` or the struct type, or trait impl. Use a module with free functions instead. Skips tests. |
+| [`rust-no-validate-returning-unit`](rules/rust-no-validate-returning-unit.yml) | error | `validate` and `validate_*` functions returning `Result<(), ...>`. Parse and return a validated domain type instead. Skips trait impls and tests. |
 | [`rust-require-thiserror-error-enum`](rules/rust-require-thiserror-error-enum.yml) | error | Error enums without a `thiserror::Error` derive. Derive it instead of hand-writing error behavior. |
 
 ### Cargo

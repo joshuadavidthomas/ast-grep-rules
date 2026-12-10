@@ -15,6 +15,41 @@ valid:
             .map_err(|err| ConfigError::InvalidPort(raw.to_owned(), err))
     }
   - |
+    fn read_file(path: &Path) -> Result<String, ConfigError> {
+        fs::read_to_string(path).map_err(|source| ConfigError::Read {
+            path: path.display().to_string(),
+            source,
+        })
+    }
+  - |
+    fn read_file(path: &Path) -> Result<String, ConfigError> {
+        fs::read_to_string(path).map_err(|source| ConfigError::Read {
+            context: format!("reading {}", path.display()),
+            source,
+        })
+    }
+  - |
+    fn read_file(path: &str) -> Result<String, ConfigError> {
+        fs::read_to_string(path).map_err(|source| Error::Read {
+            ctx: format!("reading {path}"),
+            source,
+        })
+    }
+  - |
+    fn wrap_error(raw: &str) -> Result<u16, ConfigError> {
+        raw.parse().map_err(|err| Error::Wrap {
+            summary: err.to_string(),
+            source: err,
+        })
+    }
+  - |
+    fn wrap_escaped(raw: &str) -> Result<u16, ConfigError> {
+        raw.parse().map_err(|err| Error::Wrap {
+            ctx: format!("{{escaped}}"),
+            source: err,
+        })
+    }
+  - |
     fn parse_port(raw: &str) -> Result<u16, ConfigError> {
         let port = raw.parse()?;
         Ok(port)
@@ -76,4 +111,52 @@ invalid:
         raw.parse()
             .ok()
             .ok_or_else(|| ConfigError::InvalidPort(raw.to_owned()))
+    }
+  - |
+    fn to_toml(&self, path: &Path) -> Result<String, Error> {
+        toml::to_string_pretty(self).map_err(|err| Error::InvalidPackManifest {
+            path: path.to_path_buf(),
+            detail: err.to_string(),
+        })
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, String> {
+        compile_inner(raw).map_err(|err| err.to_string())
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, String> {
+        compile_inner(raw).map_err(|err: CompileError| err.to_string())
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, Error> {
+        compile_inner(raw).map_err(move |err| {
+            let detail = err.to_string();
+            Error::Compile { detail }
+        })
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, String> {
+        compile_inner(raw).map_err(ToString::to_string)
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, Error> {
+        compile_inner(raw).map_err(|err| Error::Compile {
+            detail: format!("compile failed: {}", err),
+        })
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, String> {
+        compile_inner(raw).map_err(|err| format!("bad: {err}"))
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, Error> {
+        compile_inner(raw).map_err(|err| Error::Compile {
+            detail: format!("bad: {err:?}"),
+        })
+    }
+  - |
+    fn compile(raw: &str) -> Result<Compiled, Error> {
+        compile_inner(raw).map_err(|err| Error::Foo {
+            err: err.to_string(),
+        })
     }

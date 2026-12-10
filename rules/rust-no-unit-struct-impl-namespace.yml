@@ -1,0 +1,127 @@
+id: rust-no-unit-struct-impl-namespace
+language: Rust
+severity: error
+message: "Do not use an inherent impl on a unit struct as a namespace for associated functions; use a module with free functions instead."
+note: "A unit struct with only associated functions and no self receiver or trait impl mimics a static class where Rust uses a module. Inherent impls that include a self method or a constructor returning Self or the struct type (including wrapped in Option or Result), or unit structs that have a trait impl or non-namespace impl in the same file, are skipped. Test files and items under #[cfg(test)] or a test attribute are skipped. If the unit struct exists to satisfy a generic bound or macro contract across files, suppress it with an inline `ast-grep-ignore: rust-no-unit-struct-impl-namespace` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+utils:
+  unit-struct-named:
+    all:
+      - kind: struct_item
+      - has:
+          field: name
+          kind: type_identifier
+          pattern: "$NAME"
+          stopBy: neighbor
+      - not:
+          has:
+            field: body
+            regex: "."
+            stopBy: neighbor
+  constructor-fn:
+    all:
+      - kind: function_item
+      - has:
+          field: return_type
+          any:
+            - kind: type_identifier
+              any:
+                - regex: "^Self$"
+                - pattern: "$NAME"
+            - has:
+                kind: type_identifier
+                any:
+                  - regex: "^Self$"
+                  - pattern: "$NAME"
+                stopBy: end
+          stopBy: neighbor
+  non-namespace-impl-for-named:
+    all:
+      - kind: impl_item
+      - has:
+          field: type
+          kind: type_identifier
+          pattern: "$NAME"
+          stopBy: neighbor
+      - any:
+          - has:
+              field: trait
+              regex: "."
+              stopBy: neighbor
+          - has:
+              field: body
+              kind: declaration_list
+              any:
+                - has:
+                    kind: function_item
+                    has:
+                      field: parameters
+                      has:
+                        kind: self_parameter
+                        stopBy: neighbor
+                      stopBy: neighbor
+                    stopBy: neighbor
+                - has:
+                    matches: constructor-fn
+                    stopBy: neighbor
+              stopBy: neighbor
+rule:
+  all:
+    - kind: impl_item
+    - not:
+        has:
+          field: trait
+          regex: "."
+          stopBy: neighbor
+    - has:
+        field: type
+        kind: type_identifier
+        pattern: "$NAME"
+        stopBy: neighbor
+    - any:
+        - follows:
+            matches: unit-struct-named
+            stopBy: end
+        - precedes:
+            matches: unit-struct-named
+            stopBy: end
+    - not:
+        any:
+          - follows:
+              matches: non-namespace-impl-for-named
+              stopBy: end
+          - precedes:
+              matches: non-namespace-impl-for-named
+              stopBy: end
+    - has:
+        field: body
+        kind: declaration_list
+        all:
+          - has:
+              kind: function_item
+              stopBy: neighbor
+          - not:
+              has:
+                kind: function_item
+                has:
+                  field: parameters
+                  has:
+                    kind: self_parameter
+                    stopBy: neighbor
+                  stopBy: neighbor
+                stopBy: neighbor
+          - not:
+              has:
+                matches: constructor-fn
+                stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        matches: rust-test-item
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

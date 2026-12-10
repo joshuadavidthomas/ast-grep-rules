@@ -1,0 +1,144 @@
+id: rust-no-validate-returning-unit
+snapshots:
+  "fn validate_config(config: &Config) -> Result<(), ConfigError> {\n    Ok(())\n}\n":
+    labels:
+    - source: |-
+        fn validate_config(config: &Config) -> Result<(), ConfigError> {
+            Ok(())
+        }
+      style: primary
+      start: 0
+      end: 77
+    - source: validate_config
+      style: secondary
+      start: 3
+      end: 18
+    - source: Result
+      style: secondary
+      start: 39
+      end: 45
+    - source: ()
+      style: secondary
+      start: 46
+      end: 48
+    - source: ()
+      style: secondary
+      start: 46
+      end: 48
+    - source: Result<(), ConfigError>
+      style: secondary
+      start: 39
+      end: 62
+  "fn validate_manifest(doc: &Manifest) -> std::result::Result<(), ManifestError> {\n    Ok(())\n}\n":
+    labels:
+    - source: |-
+        fn validate_manifest(doc: &Manifest) -> std::result::Result<(), ManifestError> {
+            Ok(())
+        }
+      style: primary
+      start: 0
+      end: 93
+    - source: validate_manifest
+      style: secondary
+      start: 3
+      end: 20
+    - source: std::result::Result
+      style: secondary
+      start: 40
+      end: 59
+    - source: ()
+      style: secondary
+      start: 60
+      end: 62
+    - source: ()
+      style: secondary
+      start: 60
+      end: 62
+    - source: std::result::Result<(), ManifestError>
+      style: secondary
+      start: 40
+      end: 78
+  "pub async fn validate_token(token: &str) -> anyhow::Result<()> {\n    Ok(())\n}\n":
+    labels:
+    - source: |-
+        pub async fn validate_token(token: &str) -> anyhow::Result<()> {
+            Ok(())
+        }
+      style: primary
+      start: 0
+      end: 77
+    - source: validate_token
+      style: secondary
+      start: 13
+      end: 27
+    - source: anyhow::Result
+      style: secondary
+      start: 44
+      end: 58
+    - source: ()
+      style: secondary
+      start: 59
+      end: 61
+    - source: ()
+      style: secondary
+      start: 59
+      end: 61
+    - source: anyhow::Result<()>
+      style: secondary
+      start: 44
+      end: 62
+  "pub fn validate(&self) -> Result<(), Error> {\n    Ok(())\n}\n":
+    labels:
+    - source: |-
+        pub fn validate(&self) -> Result<(), Error> {
+            Ok(())
+        }
+      style: primary
+      start: 0
+      end: 58
+    - source: validate
+      style: secondary
+      start: 7
+      end: 15
+    - source: Result
+      style: secondary
+      start: 26
+      end: 32
+    - source: ()
+      style: secondary
+      start: 33
+      end: 35
+    - source: ()
+      style: secondary
+      start: 33
+      end: 35
+    - source: Result<(), Error>
+      style: secondary
+      start: 26
+      end: 43
+  "pub trait RequestCheck {\n    fn validate_headers(&self) -> Result<(), HeaderError>;\n}\n":
+    labels:
+    - source: fn validate_headers(&self) -> Result<(), HeaderError>;
+      style: primary
+      start: 29
+      end: 83
+    - source: validate_headers
+      style: secondary
+      start: 32
+      end: 48
+    - source: Result
+      style: secondary
+      start: 59
+      end: 65
+    - source: ()
+      style: secondary
+      start: 66
+      end: 68
+    - source: ()
+      style: secondary
+      start: 66
+      end: 68
+    - source: Result<(), HeaderError>
+      style: secondary
+      start: 59
+      end: 82

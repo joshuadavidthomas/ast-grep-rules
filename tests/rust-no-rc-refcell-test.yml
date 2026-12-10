@@ -1,0 +1,48 @@
+id: rust-no-rc-refcell
+valid:
+  - |
+    struct Node {
+        data: Rc<Data>,
+    }
+  - |
+    struct Cache {
+        entries: RefCell<Vec<Entry>>,
+    }
+  - |
+    struct Shared {
+        value: Arc<RwLock<State>>,
+    }
+  - |
+    #[test]
+    fn records_events() {
+        let log: Rc<RefCell<Vec<Event>>> = Rc::new(RefCell::new(Vec::new()));
+        let _ = log;
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        struct Spy {
+            calls: Rc<RefCell<Vec<String>>>,
+        }
+    }
+invalid:
+  - |
+    struct GraphNode {
+        edges: Rc<RefCell<Vec<Edge>>>,
+    }
+  - |
+    struct GraphNode {
+        edges: std::rc::Rc<std::cell::RefCell<Vec<Edge>>>,
+    }
+  - |
+    type SharedState = alloc::rc::Rc<core::cell::RefCell<State>>;
+  - |
+    fn make_state() {
+        let state = Rc::new(RefCell::new(0));
+        let _ = state;
+    }
+  - |
+    fn make_state() {
+        let state = std::rc::Rc::new(std::cell::RefCell::new(0));
+        let _ = state;
+    }

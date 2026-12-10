@@ -1,0 +1,19 @@
+id: rust-test-item
+language: Rust
+rule:
+  any:
+    - kind: function_item
+    - kind: mod_item
+    - kind: impl_item
+    - kind: struct_item
+    - kind: enum_item
+    - kind: type_item
+  follows:
+    kind: attribute_item
+    regex: "^#\\[(cfg\\(test\\)|(\\w+::)*test(_case)?\\b|rstest\\b)"
+    stopBy:
+      not:
+        any:
+          - kind: attribute_item
+          - kind: line_comment
+          - kind: block_comment

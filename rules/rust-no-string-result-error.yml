@@ -1,0 +1,47 @@
+id: rust-no-string-result-error
+language: Rust
+severity: error
+message: "Do not use String as the error type in Result<T, String>; return a typed error enum instead."
+note: "Result<T, String> forces callers to match error text and drops structured context and source chains. Define a thiserror::Error enum (or return an existing typed error) instead. Methods inside `impl Trait for Type` blocks are skipped because the trait fixes their signature, and test files and items under #[cfg(test)] or a test attribute are skipped. If an external callback or CLI parser boundary genuinely requires Result<_, String>, suppress it with an inline `ast-grep-ignore: rust-no-string-result-error` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+utils:
+  trait-impl:
+    kind: impl_item
+    has:
+      field: trait
+      regex: "."
+      stopBy: neighbor
+rule:
+  all:
+    - kind: generic_type
+    - has:
+        field: type
+        any:
+          - kind: type_identifier
+            regex: "^Result$"
+          - kind: scoped_type_identifier
+            regex: "^(std|core)::result::Result$"
+        stopBy: neighbor
+    - has:
+        field: type_arguments
+        has:
+          nthChild: 2
+          any:
+            - kind: type_identifier
+              regex: "^String$"
+            - kind: scoped_type_identifier
+              regex: "^(std|alloc)::string::String$"
+          stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        inside:
+          matches: trait-impl
+          stopBy: end
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

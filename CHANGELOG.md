@@ -18,6 +18,24 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 
 ## [Unreleased]
 
+### Added
+
+- Rust rules for error handling, API ergonomics, ownership, and data modeling:
+  - `rust-no-string-result-error` reports `Result<..., String>` in return types, struct fields, type aliases, and trait methods (skipping trait impls and tests).
+  - `rust-no-validate-returning-unit` reports `validate` and `validate_*` functions returning `Result<(), ...>` (skipping trait impls and tests).
+  - `rust-no-get-prefix-accessor` reports visible infallible `get_*(&self)` methods (skipping trait impls, async methods, methods taking extra parameters, `Option`/`Result` returns, and tests).
+  - `rust-no-unit-struct-impl-namespace` reports inherent `impl` blocks on unit structs containing only associated functions with no `self` method, constructor returning `Self` or the struct type (including wrapped in `Option`/`Result`), or trait impl in the same file (skipping tests).
+  - `rust-no-rc-refcell` reports `Rc<RefCell<...>>` types and `Rc::new(RefCell::new(...))` calls (skipping tests).
+  - `rust-no-status-plus-option-struct` reports structs pairing a `*Status` or `*Kind` tag field with two or more `Option<...>` fields (skipping tests).
+- Shared `rust-test-item` utility rule in `utils/rust-test-item.yml`.
+
+### Changed
+
+- `rust-no-public-struct-fields` now reports once on the `struct_item` (instead of once per visible field), also matches generic structs, and skips test files and `#[cfg(test)]` items, so genuine passive data structs need only a single `ast-grep-ignore` comment directly above `pub struct`. Its note now details when fields should stay private versus suppressed at the struct.
+- `rust-no-string-error-variant` now also reports single-`String` struct variants (such as `BatchPack { details: String }`) while leaving multi-field structured variants alone, and reports on each offending `enum_variant` instead of the whole enum.
+- `rust-no-dropped-error-source` now also reports `map_err` closures that stringify the error parameter without preserving it (via `.to_string()`, `ToString::to_string(&err)`, `format!(..., err)`, or inline `format!("…{err}…")`), as well as `.map_err(ToString::to_string)`.
+- `rust-no-bool-field` now warns in its note against faking boolean CLI flags with `ArgAction::Count` and `u8` counters.
+
 ## [0.12.0]
 
 ### Added

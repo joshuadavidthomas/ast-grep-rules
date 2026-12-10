@@ -2,16 +2,31 @@ id: rust-no-public-struct-fields
 language: Rust
 severity: error
 message: "Do not put visible fields on visible structs; keep representation private unless this is a passive data type."
-note: "Visible fields expose representation and let callers bypass validation or invariants."
+note: "Keep fields private when a struct owns single- or cross-field invariants, exposes read-only computed outputs or provenance, or needs to hide its representation. For genuine passive data structs where callers legitimately construct or mutate any combination of fields, suppress this rule once with an inline `// ast-grep-ignore: rust-no-public-struct-fields` comment placed directly above `pub struct` (below doc comments and attributes such as `#[derive(...)]`, because `struct_item` starts at `pub struct`). Test files and items under #[cfg(test)] or a test attribute are skipped."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
 rule:
   all:
-    - kind: field_declaration
+    - kind: struct_item
     - has:
         kind: visibility_modifier
-        stopBy: end
-    - inside:
-        any:
-          - pattern: "pub struct $NAME { $$$FIELDS }"
-          - pattern: "pub(crate) struct $NAME { $$$FIELDS }"
-          - pattern: "pub(super) struct $NAME { $$$FIELDS }"
-        stopBy: end
+        stopBy: neighbor
+    - has:
+        field: body
+        kind: field_declaration_list
+        has:
+          kind: field_declaration
+          has:
+            kind: visibility_modifier
+            stopBy: neighbor
+          stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        matches: rust-test-item
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

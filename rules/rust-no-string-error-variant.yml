@@ -2,22 +2,54 @@ id: rust-no-string-error-variant
 language: Rust
 severity: error
 message: "Do not store bare String payloads in error variants; use structured fields or source errors."
-note: "Stringly error variants make recovery, testing, and formatting policy harder than typed error data."
+note: "Stringly error variants—whether tuple variants such as Parse(String) or single-String struct variants such as BatchPack { details: String }—make recovery, testing, and formatting policy harder than typed error data. Multi-field structured variants are allowed. If a single String field models a domain identifier at an external boundary, prefer a newtype or suppress the variant with an inline `ast-grep-ignore: rust-no-string-error-variant` comment that says why."
+utils:
+  string-type:
+    any:
+      - kind: type_identifier
+        regex: "^String$"
+      - kind: scoped_type_identifier
+        regex: "^(std|alloc)::string::String$"
 rule:
   all:
-    - kind: enum_item
-    - has:
-        field: name
-        kind: type_identifier
-        regex: "(^Error$|Error$)"
-        stopBy: end
-    - has:
-        kind: enum_variant
+    - kind: enum_variant
+    - inside:
+        kind: enum_item
         has:
-          kind: ordered_field_declaration_list
-          has:
-            kind: type_identifier
-            regex: "^String$"
-            stopBy: end
-          stopBy: end
+          field: name
+          kind: type_identifier
+          regex: "(^Error$|Error$)"
+          stopBy: neighbor
         stopBy: end
+    - any:
+        - has:
+            field: body
+            kind: ordered_field_declaration_list
+            has:
+              matches: string-type
+              stopBy: neighbor
+            stopBy: neighbor
+        - has:
+            field: body
+            kind: field_declaration_list
+            all:
+              - has:
+                  kind: field_declaration
+                  nthChild:
+                    position: 1
+                    ofRule:
+                      kind: field_declaration
+                  has:
+                    field: type
+                    matches: string-type
+                    stopBy: neighbor
+                  stopBy: neighbor
+              - not:
+                  has:
+                    kind: field_declaration
+                    nthChild:
+                      position: 2
+                      ofRule:
+                        kind: field_declaration
+                    stopBy: neighbor
+            stopBy: neighbor

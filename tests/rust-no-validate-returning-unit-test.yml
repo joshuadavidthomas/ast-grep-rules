@@ -1,0 +1,53 @@
+id: rust-no-validate-returning-unit
+valid:
+  - |
+    fn validate_config(raw: RawConfig) -> Result<Config, ConfigError> {
+        todo!()
+    }
+  - |
+    pub fn validate(raw: &str) -> Result<ValidatedName, ParseError> {
+        todo!()
+    }
+  - |
+    fn check_health(&self) -> Result<(), HealthError> {
+        Ok(())
+    }
+  - |
+    impl Validator for Config {
+        fn validate(&self) -> Result<(), ValidationError> {
+            Ok(())
+        }
+    }
+  - |
+    #[test]
+    fn validate_roundtrip() -> Result<(), Error> {
+        Ok(())
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        fn validate_fixture(path: &Path) -> Result<(), Error> {
+            Ok(())
+        }
+    }
+invalid:
+  - |
+    fn validate_config(config: &Config) -> Result<(), ConfigError> {
+        Ok(())
+    }
+  - |
+    pub fn validate(&self) -> Result<(), Error> {
+        Ok(())
+    }
+  - |
+    pub async fn validate_token(token: &str) -> anyhow::Result<()> {
+        Ok(())
+    }
+  - |
+    fn validate_manifest(doc: &Manifest) -> std::result::Result<(), ManifestError> {
+        Ok(())
+    }
+  - |
+    pub trait RequestCheck {
+        fn validate_headers(&self) -> Result<(), HeaderError>;
+    }

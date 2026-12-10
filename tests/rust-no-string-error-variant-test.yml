@@ -9,10 +9,25 @@ valid:
   - |
     enum Event {
         Message(String),
+        Detail { details: String },
     }
   - |
     enum Error {
         Io(std::io::Error),
+    }
+  - |
+    enum Error {
+        MissingGrammar {
+            language: String,
+            config: Utf8PathBuf,
+        },
+        InvalidManifest {
+            pack: String,
+            detail: String,
+        },
+        MultipleNames {
+            names: Vec<String>,
+        },
     }
 invalid:
   - |
@@ -27,4 +42,12 @@ invalid:
     pub(crate) enum BuildError {
         MissingTool(String),
         Io(std::io::Error),
+    }
+  - |
+    pub enum Error {
+        BatchPack { details: String },
+    }
+  - |
+    enum LoadError {
+        Failure { message: std::string::String },
     }

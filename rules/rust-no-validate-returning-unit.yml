@@ -1,0 +1,53 @@
+id: rust-no-validate-returning-unit
+language: Rust
+severity: error
+message: "Do not return Result<(), E> from a validate function; parse and return a validated domain type instead."
+note: "A validate function returning Result<(), E> lets callers forget to call it or pass unvalidated data afterward ('validate then forget'). Parse into a newtype or validated struct whose construction enforces the invariant instead. Methods inside `impl Trait for Type` blocks are skipped because the trait fixes their signature, and test files and items under #[cfg(test)] or a test attribute are skipped. If an imperative check at an external boundary cannot produce a validated type, suppress it with an inline `ast-grep-ignore: rust-no-validate-returning-unit` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+utils:
+  trait-impl:
+    kind: impl_item
+    has:
+      field: trait
+      regex: "."
+      stopBy: neighbor
+rule:
+  all:
+    - any:
+        - kind: function_item
+        - kind: function_signature_item
+    - has:
+        field: name
+        kind: identifier
+        regex: "^validate(_|$)"
+        stopBy: neighbor
+    - has:
+        field: return_type
+        kind: generic_type
+        all:
+          - has:
+              field: type
+              regex: "(^|::)Result$"
+              stopBy: neighbor
+          - has:
+              field: type_arguments
+              has:
+                nthChild: 1
+                kind: unit_type
+                stopBy: neighbor
+              stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        inside:
+          matches: trait-impl
+          stopBy: end
+    - not:
+        matches: rust-test-item
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

@@ -1,0 +1,70 @@
+id: rust-no-status-plus-option-struct
+language: Rust
+severity: error
+message: "Do not pair a *Status or *Kind tag field with multiple Option<...> fields in a struct; move variant-specific data into an enum."
+note: "A struct carrying a status/kind discriminant beside two or more Option<...> fields lets callers construct illegal combinations (such as Added with before: Some(_)). Put the variant-specific fields on the enum variants instead so the type system enforces which fields exist in each state. Test files and items under #[cfg(test)] or a test attribute are skipped. If the struct mirrors a flat wire schema or the Option fields are genuinely orthogonal to the status/kind, suppress it once at the struct with an inline `ast-grep-ignore: rust-no-status-plus-option-struct` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+utils:
+  option-field:
+    all:
+      - kind: field_declaration
+      - has:
+          field: type
+          kind: generic_type
+          has:
+            field: type
+            regex: "^((std|core)::option::)?Option$"
+            stopBy: neighbor
+          stopBy: neighbor
+  tag-field:
+    all:
+      - kind: field_declaration
+      - any:
+          - has:
+              field: type
+              any:
+                - kind: type_identifier
+                  regex: "^([A-Z]\\w*)?(Status|Kind)$"
+                - kind: scoped_type_identifier
+                  regex: "::([A-Z]\\w*)?(Status|Kind)$"
+              stopBy: neighbor
+          - all:
+              - has:
+                  field: name
+                  kind: field_identifier
+                  regex: "^(status|kind)$"
+                  stopBy: neighbor
+              - has:
+                  field: type
+                  any:
+                    - kind: type_identifier
+                    - kind: scoped_type_identifier
+                  stopBy: neighbor
+rule:
+  all:
+    - kind: struct_item
+    - has:
+        field: body
+        kind: field_declaration_list
+        all:
+          - has:
+              matches: tag-field
+              stopBy: neighbor
+          - has:
+              kind: field_declaration
+              nthChild:
+                position: 2
+                ofRule:
+                  matches: option-field
+              stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        matches: rust-test-item
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

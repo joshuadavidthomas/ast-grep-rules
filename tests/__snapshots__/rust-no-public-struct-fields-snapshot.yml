@@ -1,66 +1,120 @@
 id: rust-no-public-struct-fields
 snapshots:
-  ? |
-    pub struct User {
-        pub id: UserId,
-        name: UserName,
-    }
-  : labels:
-    - source: 'pub id: UserId'
+  "#[derive(Debug)]\npub struct Row<T> {\n    #[serde(default)]\n    pub value: T,\n}\n":
+    labels:
+    - source: |-
+        pub struct Row<T> {
+            #[serde(default)]
+            pub value: T,
+        }
       style: primary
-      start: 22
-      end: 36
+      start: 17
+      end: 78
     - source: pub
       style: secondary
-      start: 22
-      end: 25
+      start: 17
+      end: 20
+    - source: pub
+      style: secondary
+      start: 63
+      end: 66
+    - source: "pub value: T"
+      style: secondary
+      start: 63
+      end: 75
+    - source: |-
+        {
+            #[serde(default)]
+            pub value: T,
+        }
+      style: secondary
+      start: 35
+      end: 78
+  "pub struct User {\n    pub id: UserId,\n    name: UserName,\n}\n":
+    labels:
     - source: |-
         pub struct User {
             pub id: UserId,
             name: UserName,
         }
-      style: secondary
+      style: primary
       start: 0
       end: 59
-  ? |
-    pub(crate) struct Settings {
-        pub(crate) mode: Mode,
-    }
-  : labels:
-    - source: 'pub(crate) mode: Mode'
-      style: primary
-      start: 33
-      end: 54
-    - source: pub(crate)
+    - source: pub
       style: secondary
-      start: 33
-      end: 43
+      start: 0
+      end: 3
+    - source: pub
+      style: secondary
+      start: 22
+      end: 25
+    - source: "pub id: UserId"
+      style: secondary
+      start: 22
+      end: 36
+    - source: |-
+        {
+            pub id: UserId,
+            name: UserName,
+        }
+      style: secondary
+      start: 16
+      end: 59
+  "pub(crate) struct Settings {\n    pub(crate) mode: Mode,\n}\n":
+    labels:
     - source: |-
         pub(crate) struct Settings {
             pub(crate) mode: Mode,
         }
-      style: secondary
+      style: primary
       start: 0
       end: 57
-  ? |
-    pub(super) struct Point {
-        pub x: i32,
-        pub y: i32,
-    }
-  : labels:
-    - source: 'pub x: i32'
-      style: primary
-      start: 30
-      end: 40
-    - source: pub
+    - source: pub(crate)
       style: secondary
-      start: 30
-      end: 33
+      start: 0
+      end: 10
+    - source: pub(crate)
+      style: secondary
+      start: 33
+      end: 43
+    - source: "pub(crate) mode: Mode"
+      style: secondary
+      start: 33
+      end: 54
+    - source: |-
+        {
+            pub(crate) mode: Mode,
+        }
+      style: secondary
+      start: 27
+      end: 57
+  "pub(super) struct Point {\n    pub x: i32,\n    pub y: i32,\n}\n":
+    labels:
     - source: |-
         pub(super) struct Point {
             pub x: i32,
             pub y: i32,
         }
+      style: primary
+      start: 0
+      end: 59
+    - source: pub(super)
       style: secondary
       start: 0
+      end: 10
+    - source: pub
+      style: secondary
+      start: 30
+      end: 33
+    - source: "pub x: i32"
+      style: secondary
+      start: 30
+      end: 40
+    - source: |-
+        {
+            pub x: i32,
+            pub y: i32,
+        }
+      style: secondary
+      start: 24
       end: 59

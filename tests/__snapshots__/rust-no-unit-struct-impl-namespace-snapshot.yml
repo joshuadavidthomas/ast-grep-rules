@@ -1,0 +1,125 @@
+id: rust-no-unit-struct-impl-namespace
+snapshots:
+  "impl Formatter {\n    pub fn format(value: u32) -> String {\n        value.to_string()\n    }\n}\npub struct Formatter;\n":
+    labels:
+    - source: |-
+        impl Formatter {
+            pub fn format(value: u32) -> String {
+                value.to_string()
+            }
+        }
+      style: primary
+      start: 0
+      end: 92
+    - source: Formatter
+      style: secondary
+      start: 5
+      end: 14
+    - source: Formatter
+      style: secondary
+      start: 104
+      end: 113
+    - source: pub struct Formatter;
+      style: secondary
+      start: 93
+      end: 114
+    - source: |-
+        pub fn format(value: u32) -> String {
+                value.to_string()
+            }
+      style: secondary
+      start: 21
+      end: 90
+    - source: |-
+        {
+            pub fn format(value: u32) -> String {
+                value.to_string()
+            }
+        }
+      style: secondary
+      start: 15
+      end: 92
+  "pub struct StringUtils;\nimpl StringUtils {\n    pub fn normalize(raw: &str) -> String {\n        raw.trim().to_owned()\n    }\n}\n":
+    labels:
+    - source: |-
+        impl StringUtils {
+            pub fn normalize(raw: &str) -> String {
+                raw.trim().to_owned()
+            }
+        }
+      style: primary
+      start: 24
+      end: 124
+    - source: StringUtils
+      style: secondary
+      start: 29
+      end: 40
+    - source: StringUtils
+      style: secondary
+      start: 11
+      end: 22
+    - source: pub struct StringUtils;
+      style: secondary
+      start: 0
+      end: 23
+    - source: |-
+        pub fn normalize(raw: &str) -> String {
+                raw.trim().to_owned()
+            }
+      style: secondary
+      start: 47
+      end: 122
+    - source: |-
+        {
+            pub fn normalize(raw: &str) -> String {
+                raw.trim().to_owned()
+            }
+        }
+      style: secondary
+      start: 41
+      end: 124
+  "struct Math;\nimpl Math {\n    fn add(a: i32, b: i32) -> i32 {\n        a + b\n    }\n    fn sub(a: i32, b: i32) -> i32 {\n        a - b\n    }\n}\n":
+    labels:
+    - source: |-
+        impl Math {
+            fn add(a: i32, b: i32) -> i32 {
+                a + b
+            }
+            fn sub(a: i32, b: i32) -> i32 {
+                a - b
+            }
+        }
+      style: primary
+      start: 13
+      end: 138
+    - source: Math
+      style: secondary
+      start: 18
+      end: 22
+    - source: Math
+      style: secondary
+      start: 7
+      end: 11
+    - source: struct Math;
+      style: secondary
+      start: 0
+      end: 12
+    - source: |-
+        fn add(a: i32, b: i32) -> i32 {
+                a + b
+            }
+      style: secondary
+      start: 29
+      end: 80
+    - source: |-
+        {
+            fn add(a: i32, b: i32) -> i32 {
+                a + b
+            }
+            fn sub(a: i32, b: i32) -> i32 {
+                a - b
+            }
+        }
+      style: secondary
+      start: 23
+      end: 138

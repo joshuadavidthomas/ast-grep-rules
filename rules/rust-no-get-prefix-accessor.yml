@@ -1,0 +1,82 @@
+id: rust-no-get-prefix-accessor
+language: Rust
+severity: error
+message: "Do not prefix infallible getter methods with get_; name the accessor after the field or value (for example, name(&self) instead of get_name(&self))."
+note: "Rust API guidelines omit the get_ prefix on simple getters and reserve get* for lookups or fallible/expensive accessors. Methods in `impl Trait for Type` blocks, async methods, methods taking parameters beyond &self, and methods returning Option<...> or Result<...> are skipped. Test files and items under #[cfg(test)] or a test attribute are skipped. If a deliberate non-getter method starts with get_ (for example, computing or fetching a fresh value), suppress it with an inline `ast-grep-ignore: rust-no-get-prefix-accessor` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+utils:
+  trait-impl:
+    kind: impl_item
+    has:
+      field: trait
+      regex: "."
+      stopBy: neighbor
+rule:
+  all:
+    - any:
+        - all:
+            - kind: function_item
+            - has:
+                kind: visibility_modifier
+                stopBy: neighbor
+        - all:
+            - any:
+                - kind: function_signature_item
+                - kind: function_item
+            - inside:
+                kind: trait_item
+                has:
+                  kind: visibility_modifier
+                  stopBy: neighbor
+                stopBy: end
+    - has:
+        field: name
+        kind: identifier
+        regex: "^get_"
+        stopBy: neighbor
+    - not:
+        has:
+          kind: function_modifiers
+          regex: "\\basync\\b"
+          stopBy: neighbor
+    - has:
+        field: parameters
+        all:
+          - has:
+              nthChild: 1
+              kind: self_parameter
+              regex: "^&"
+              not:
+                has:
+                  kind: mutable_specifier
+                  stopBy: neighbor
+              stopBy: neighbor
+          - not:
+              has:
+                nthChild: 2
+                stopBy: neighbor
+        stopBy: neighbor
+    - has:
+        field: return_type
+        not:
+          all:
+            - kind: generic_type
+            - has:
+                field: type
+                regex: "(^|::)(Option|Result)$"
+                stopBy: neighbor
+        stopBy: neighbor
+    - not:
+        inside:
+          matches: trait-impl
+          stopBy: end
+    - not:
+        matches: rust-test-item
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

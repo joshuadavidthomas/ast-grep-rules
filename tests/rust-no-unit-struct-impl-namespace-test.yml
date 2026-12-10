@@ -1,0 +1,136 @@
+id: rust-no-unit-struct-impl-namespace
+valid:
+  - |
+    pub struct Parser {
+        strict: Mode,
+    }
+    impl Parser {
+        pub fn parse(input: &str) -> Ast {
+            todo!()
+        }
+    }
+  - |
+    pub struct Wrapper(String);
+    impl Wrapper {
+        pub fn parse(input: &str) -> Ast {
+            todo!()
+        }
+    }
+  - |
+    pub struct Runner;
+    impl Runner {
+        pub fn run(&self, input: &str) -> Ast {
+            todo!()
+        }
+    }
+  - |
+    pub struct SystemClock;
+    impl SystemClock {
+        pub const fn new() -> Self {
+            Self
+        }
+    }
+  - |
+    pub struct Capability;
+    impl Capability {
+        pub fn acquire() -> Result<Self, Error> {
+            Ok(Self)
+        }
+    }
+  - |
+    pub struct Guard;
+    impl Guard {
+        pub fn try_new() -> Option<Self> {
+            Some(Self)
+        }
+    }
+  - |
+    pub struct Token;
+    impl Token {
+        pub fn issue() -> Token {
+            Token
+        }
+    }
+  - |
+    pub struct SplitToken;
+    impl SplitToken {
+        pub fn default_ttl() -> u64 {
+            60
+        }
+    }
+    impl SplitToken {
+        pub fn new() -> Self {
+            Self
+        }
+    }
+  - |
+    pub struct SystemClock;
+    impl SystemClock {
+        pub fn now() -> u64 {
+            0
+        }
+    }
+    impl Clock for SystemClock {
+        fn current(&self) -> u64 {
+            Self::now()
+        }
+    }
+  - |
+    pub struct SplitRunner;
+    impl SplitRunner {
+        pub fn default_timeout() -> u64 {
+            30
+        }
+    }
+    impl SplitRunner {
+        pub fn run(&self) -> u64 {
+            Self::default_timeout()
+        }
+    }
+  - |
+    pub struct Marker;
+    impl Default for Marker {
+        fn default() -> Self {
+            Self
+        }
+    }
+  - |
+    pub struct Limits;
+    impl Limits {
+        pub const MAX_ITEMS: usize = 64;
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        struct Helpers;
+        impl Helpers {
+            fn make() -> u32 {
+                1
+            }
+        }
+    }
+invalid:
+  - |
+    pub struct StringUtils;
+    impl StringUtils {
+        pub fn normalize(raw: &str) -> String {
+            raw.trim().to_owned()
+        }
+    }
+  - |
+    struct Math;
+    impl Math {
+        fn add(a: i32, b: i32) -> i32 {
+            a + b
+        }
+        fn sub(a: i32, b: i32) -> i32 {
+            a - b
+        }
+    }
+  - |
+    impl Formatter {
+        pub fn format(value: u32) -> String {
+            value.to_string()
+        }
+    }
+    pub struct Formatter;

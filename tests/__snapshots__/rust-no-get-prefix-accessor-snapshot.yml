@@ -1,0 +1,189 @@
+id: rust-no-get-prefix-accessor
+snapshots:
+  "impl Config {\n    pub(crate) fn get_path(&self) -> &Utf8Path {\n        &self.path\n    }\n}\n":
+    labels:
+    - source: |-
+        pub(crate) fn get_path(&self) -> &Utf8Path {
+                &self.path
+            }
+      style: primary
+      start: 18
+      end: 87
+    - source: pub(crate)
+      style: secondary
+      start: 18
+      end: 28
+    - source: get_path
+      style: secondary
+      start: 32
+      end: 40
+    - source: "&self"
+      style: secondary
+      start: 41
+      end: 46
+    - source: (&self)
+      style: secondary
+      start: 40
+      end: 47
+    - source: "&Utf8Path"
+      style: secondary
+      start: 51
+      end: 60
+  "impl Metrics {\n    pub const fn get_count(&self) -> usize {\n        self.count\n    }\n}\n":
+    labels:
+    - source: |-
+        pub const fn get_count(&self) -> usize {
+                self.count
+            }
+      style: primary
+      start: 19
+      end: 84
+    - source: pub
+      style: secondary
+      start: 19
+      end: 22
+    - source: get_count
+      style: secondary
+      start: 32
+      end: 41
+    - source: "&self"
+      style: secondary
+      start: 42
+      end: 47
+    - source: (&self)
+      style: secondary
+      start: 41
+      end: 48
+    - source: usize
+      style: secondary
+      start: 52
+      end: 57
+  "impl User {\n    pub fn get_name(&self) -> &str {\n        &self.name\n    }\n}\n":
+    labels:
+    - source: |-
+        pub fn get_name(&self) -> &str {
+                &self.name
+            }
+      style: primary
+      start: 16
+      end: 73
+    - source: pub
+      style: secondary
+      start: 16
+      end: 19
+    - source: get_name
+      style: secondary
+      start: 23
+      end: 31
+    - source: "&self"
+      style: secondary
+      start: 32
+      end: 37
+    - source: (&self)
+      style: secondary
+      start: 31
+      end: 38
+    - source: "&str"
+      style: secondary
+      start: 42
+      end: 46
+  "impl<'a> View<'a> {\n    pub fn get_label(&'a self) -> &'a str {\n        self.label\n    }\n}\n":
+    labels:
+    - source: |-
+        pub fn get_label(&'a self) -> &'a str {
+                self.label
+            }
+      style: primary
+      start: 24
+      end: 88
+    - source: pub
+      style: secondary
+      start: 24
+      end: 27
+    - source: get_label
+      style: secondary
+      start: 31
+      end: 40
+    - source: "&'a self"
+      style: secondary
+      start: 41
+      end: 49
+    - source: (&'a self)
+      style: secondary
+      start: 40
+      end: 50
+    - source: "&'a str"
+      style: secondary
+      start: 54
+      end: 61
+  "pub trait Labeled {\n    fn get_label(&self) -> &str {\n        \"\"\n    }\n}\n":
+    labels:
+    - source: |-
+        fn get_label(&self) -> &str {
+                ""
+            }
+      style: primary
+      start: 24
+      end: 70
+    - source: pub
+      style: secondary
+      start: 0
+      end: 3
+    - source: |-
+        pub trait Labeled {
+            fn get_label(&self) -> &str {
+                ""
+            }
+        }
+      style: secondary
+      start: 0
+      end: 72
+    - source: get_label
+      style: secondary
+      start: 27
+      end: 36
+    - source: "&self"
+      style: secondary
+      start: 37
+      end: 42
+    - source: (&self)
+      style: secondary
+      start: 36
+      end: 43
+    - source: "&str"
+      style: secondary
+      start: 47
+      end: 51
+  "pub trait Named {\n    fn get_name(&self) -> &str;\n}\n":
+    labels:
+    - source: fn get_name(&self) -> &str;
+      style: primary
+      start: 22
+      end: 49
+    - source: pub
+      style: secondary
+      start: 0
+      end: 3
+    - source: |-
+        pub trait Named {
+            fn get_name(&self) -> &str;
+        }
+      style: secondary
+      start: 0
+      end: 51
+    - source: get_name
+      style: secondary
+      start: 25
+      end: 33
+    - source: "&self"
+      style: secondary
+      start: 34
+      end: 39
+    - source: (&self)
+      style: secondary
+      start: 33
+      end: 40
+    - source: "&str"
+      style: secondary
+      start: 44
+      end: 48

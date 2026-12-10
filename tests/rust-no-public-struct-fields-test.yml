@@ -11,6 +11,21 @@ valid:
     }
   - |
     pub struct UserId(pub String);
+  - |
+    pub struct Marker;
+  - |
+    #[cfg(test)]
+    pub struct Harness {
+        pub count: usize,
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        pub struct Fixture {
+            pub id: u32,
+            pub name: String,
+        }
+    }
 invalid:
   - |
     pub struct User {
@@ -25,4 +40,10 @@ invalid:
     pub(super) struct Point {
         pub x: i32,
         pub y: i32,
+    }
+  - |
+    #[derive(Debug)]
+    pub struct Row<T> {
+        #[serde(default)]
+        pub value: T,
     }

@@ -1,0 +1,170 @@
+id: rust-no-status-plus-option-struct
+snapshots:
+  "pub struct FunctionDiff {\n    name: String,\n    status: DiffStatus,\n    before: Option<MetricSnapshot>,\n    after: Option<MetricSnapshot>,\n}\n":
+    labels:
+    - source: |-
+        pub struct FunctionDiff {
+            name: String,
+            status: DiffStatus,
+            before: Option<MetricSnapshot>,
+            after: Option<MetricSnapshot>,
+        }
+      style: primary
+      start: 0
+      end: 140
+    - source: DiffStatus
+      style: secondary
+      start: 56
+      end: 66
+    - source: "status: DiffStatus"
+      style: secondary
+      start: 48
+      end: 66
+    - source: Option
+      style: secondary
+      start: 115
+      end: 121
+    - source: Option<MetricSnapshot>
+      style: secondary
+      start: 115
+      end: 137
+    - source: "after: Option<MetricSnapshot>"
+      style: secondary
+      start: 108
+      end: 137
+    - source: |-
+        {
+            name: String,
+            status: DiffStatus,
+            before: Option<MetricSnapshot>,
+            after: Option<MetricSnapshot>,
+        }
+      style: secondary
+      start: 24
+      end: 140
+  "pub struct TaskRecord {\n    task_status: crate::state::TaskStatus,\n    started_at: std::option::Option<u64>,\n    finished_at: core::option::Option<u64>,\n}\n":
+    labels:
+    - source: |-
+        pub struct TaskRecord {
+            task_status: crate::state::TaskStatus,
+            started_at: std::option::Option<u64>,
+            finished_at: core::option::Option<u64>,
+        }
+      style: primary
+      start: 0
+      end: 154
+    - source: crate::state::TaskStatus
+      style: secondary
+      start: 41
+      end: 65
+    - source: "task_status: crate::state::TaskStatus"
+      style: secondary
+      start: 28
+      end: 65
+    - source: core::option::Option
+      style: secondary
+      start: 126
+      end: 146
+    - source: core::option::Option<u64>
+      style: secondary
+      start: 126
+      end: 151
+    - source: "finished_at: core::option::Option<u64>"
+      style: secondary
+      start: 113
+      end: 151
+    - source: |-
+        {
+            task_status: crate::state::TaskStatus,
+            started_at: std::option::Option<u64>,
+            finished_at: core::option::Option<u64>,
+        }
+      style: secondary
+      start: 22
+      end: 154
+  "struct Entry {\n    kind: NodeKind,\n    left: Option<Span>,\n    right: Option<Span>,\n    extra: Option<String>,\n}\n":
+    labels:
+    - source: |-
+        struct Entry {
+            kind: NodeKind,
+            left: Option<Span>,
+            right: Option<Span>,
+            extra: Option<String>,
+        }
+      style: primary
+      start: 0
+      end: 112
+    - source: NodeKind
+      style: secondary
+      start: 25
+      end: 33
+    - source: "kind: NodeKind"
+      style: secondary
+      start: 19
+      end: 33
+    - source: Option
+      style: secondary
+      start: 70
+      end: 76
+    - source: Option<Span>
+      style: secondary
+      start: 70
+      end: 82
+    - source: "right: Option<Span>"
+      style: secondary
+      start: 63
+      end: 82
+    - source: |-
+        {
+            kind: NodeKind,
+            left: Option<Span>,
+            right: Option<Span>,
+            extra: Option<String>,
+        }
+      style: secondary
+      start: 13
+      end: 112
+  "struct Event {\n    kind: EventMode,\n    payload: Option<Bytes>,\n    error: Option<String>,\n}\n":
+    labels:
+    - source: |-
+        struct Event {
+            kind: EventMode,
+            payload: Option<Bytes>,
+            error: Option<String>,
+        }
+      style: primary
+      start: 0
+      end: 92
+    - source: kind
+      style: secondary
+      start: 19
+      end: 23
+    - source: EventMode
+      style: secondary
+      start: 25
+      end: 34
+    - source: "kind: EventMode"
+      style: secondary
+      start: 19
+      end: 34
+    - source: Option
+      style: secondary
+      start: 75
+      end: 81
+    - source: Option<String>
+      style: secondary
+      start: 75
+      end: 89
+    - source: "error: Option<String>"
+      style: secondary
+      start: 68
+      end: 89
+    - source: |-
+        {
+            kind: EventMode,
+            payload: Option<Bytes>,
+            error: Option<String>,
+        }
+      style: secondary
+      start: 13
+      end: 92

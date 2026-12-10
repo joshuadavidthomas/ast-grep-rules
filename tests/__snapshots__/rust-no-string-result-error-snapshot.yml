@@ -1,0 +1,110 @@
+id: rust-no-string-result-error
+snapshots:
+  "fn compile(raw: &str) -> std::result::Result<Compiled, String> {\n    todo!()\n}\n":
+    labels:
+    - source: std::result::Result<Compiled, String>
+      style: primary
+      start: 25
+      end: 62
+    - source: std::result::Result
+      style: secondary
+      start: 25
+      end: 44
+    - source: String
+      style: secondary
+      start: 55
+      end: 61
+    - source: String
+      style: secondary
+      start: 55
+      end: 61
+  "fn parse(raw: &str) -> core::result::Result<u32, std::string::String> {\n    todo!()\n}\n":
+    labels:
+    - source: core::result::Result<u32, std::string::String>
+      style: primary
+      start: 23
+      end: 69
+    - source: core::result::Result
+      style: secondary
+      start: 23
+      end: 43
+    - source: std::string::String
+      style: secondary
+      start: 49
+      end: 68
+    - source: std::string::String
+      style: secondary
+      start: 49
+      end: 68
+  "pub fn walk_options(&self) -> Result<WalkOptions, String> {\n    todo!()\n}\n":
+    labels:
+    - source: Result<WalkOptions, String>
+      style: primary
+      start: 30
+      end: 57
+    - source: Result
+      style: secondary
+      start: 30
+      end: 36
+    - source: String
+      style: secondary
+      start: 50
+      end: 56
+    - source: String
+      style: secondary
+      start: 50
+      end: 56
+  "pub trait Validator {\n    fn check(&self) -> Result<Output, String>;\n}\n":
+    labels:
+    - source: Result<Output, String>
+      style: primary
+      start: 45
+      end: 67
+    - source: Result
+      style: secondary
+      start: 45
+      end: 51
+    - source: String
+      style: secondary
+      start: 60
+      end: 66
+    - source: String
+      style: secondary
+      start: 60
+      end: 66
+  "pub type ParseResult<T> = Result<T, String>;\n":
+    labels:
+    - source: Result<T, String>
+      style: primary
+      start: 26
+      end: 43
+    - source: Result
+      style: secondary
+      start: 26
+      end: 32
+    - source: String
+      style: secondary
+      start: 36
+      end: 42
+    - source: String
+      style: secondary
+      start: 36
+      end: 42
+  "struct LazyGrammar {\n    loaded: OnceLock<Result<CompiledLanguage, String>>,\n}\n":
+    labels:
+    - source: Result<CompiledLanguage, String>
+      style: primary
+      start: 42
+      end: 74
+    - source: Result
+      style: secondary
+      start: 42
+      end: 48
+    - source: String
+      style: secondary
+      start: 67
+      end: 73
+    - source: String
+      style: secondary
+      start: 67
+      end: 73

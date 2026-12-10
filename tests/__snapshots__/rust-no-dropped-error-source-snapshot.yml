@@ -1,10 +1,359 @@
 id: rust-no-dropped-error-source
 snapshots:
-  ? |
-    fn field<T>(result: Result<T, InvalidValue>, invalid: ProtocolError) -> Result<T, ProtocolError> {
-        result.map_err(|_invalid_value| invalid)
-    }
-  : labels:
+  "fn compile(raw: &str) -> Result<Compiled, Error> {\n    compile_inner(raw).map_err(move |err| {\n        let detail = err.to_string();\n        Error::Compile { detail }\n    })\n}\n":
+    labels:
+    - source: |-
+        compile_inner(raw).map_err(move |err| {
+                let detail = err.to_string();
+                Error::Compile { detail }
+            })
+      style: primary
+      start: 55
+      end: 173
+    - source: map_err
+      style: secondary
+      start: 74
+      end: 81
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 55
+      end: 81
+    - source: err
+      style: secondary
+      start: 88
+      end: 91
+    - source: "|err|"
+      style: secondary
+      start: 87
+      end: 92
+    - source: err.to_string()
+      style: secondary
+      start: 116
+      end: 131
+    - source: |-
+        {
+                let detail = err.to_string();
+                Error::Compile { detail }
+            }
+      style: secondary
+      start: 93
+      end: 172
+    - source: |-
+        move |err| {
+                let detail = err.to_string();
+                Error::Compile { detail }
+            }
+      style: secondary
+      start: 82
+      end: 172
+    - source: |-
+        move |err| {
+                let detail = err.to_string();
+                Error::Compile { detail }
+            }
+      style: secondary
+      start: 82
+      end: 172
+  "fn compile(raw: &str) -> Result<Compiled, Error> {\n    compile_inner(raw).map_err(|err| Error::Compile {\n        detail: format!(\"bad: {err:?}\"),\n    })\n}\n":
+    labels:
+    - source: |-
+        compile_inner(raw).map_err(|err| Error::Compile {
+                detail: format!("bad: {err:?}"),
+            })
+      style: primary
+      start: 55
+      end: 152
+    - source: map_err
+      style: secondary
+      start: 74
+      end: 81
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 55
+      end: 81
+    - source: err
+      style: secondary
+      start: 83
+      end: 86
+    - source: "|err|"
+      style: secondary
+      start: 82
+      end: 87
+    - source: format
+      style: secondary
+      start: 121
+      end: 127
+    - source: "bad: {err:?}"
+      style: secondary
+      start: 130
+      end: 142
+    - source: "(\"bad: {err:?}\")"
+      style: secondary
+      start: 128
+      end: 144
+    - source: "format!(\"bad: {err:?}\")"
+      style: secondary
+      start: 121
+      end: 144
+    - source: |-
+        Error::Compile {
+                detail: format!("bad: {err:?}"),
+            }
+      style: secondary
+      start: 88
+      end: 151
+    - source: |-
+        |err| Error::Compile {
+                detail: format!("bad: {err:?}"),
+            }
+      style: secondary
+      start: 82
+      end: 151
+    - source: |-
+        |err| Error::Compile {
+                detail: format!("bad: {err:?}"),
+            }
+      style: secondary
+      start: 82
+      end: 151
+  "fn compile(raw: &str) -> Result<Compiled, Error> {\n    compile_inner(raw).map_err(|err| Error::Compile {\n        detail: format!(\"compile failed: {}\", err),\n    })\n}\n":
+    labels:
+    - source: |-
+        compile_inner(raw).map_err(|err| Error::Compile {
+                detail: format!("compile failed: {}", err),
+            })
+      style: primary
+      start: 55
+      end: 163
+    - source: map_err
+      style: secondary
+      start: 74
+      end: 81
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 55
+      end: 81
+    - source: err
+      style: secondary
+      start: 83
+      end: 86
+    - source: "|err|"
+      style: secondary
+      start: 82
+      end: 87
+    - source: format
+      style: secondary
+      start: 121
+      end: 127
+    - source: err
+      style: secondary
+      start: 151
+      end: 154
+    - source: "(\"compile failed: {}\", err)"
+      style: secondary
+      start: 128
+      end: 155
+    - source: "format!(\"compile failed: {}\", err)"
+      style: secondary
+      start: 121
+      end: 155
+    - source: |-
+        Error::Compile {
+                detail: format!("compile failed: {}", err),
+            }
+      style: secondary
+      start: 88
+      end: 162
+    - source: |-
+        |err| Error::Compile {
+                detail: format!("compile failed: {}", err),
+            }
+      style: secondary
+      start: 82
+      end: 162
+    - source: |-
+        |err| Error::Compile {
+                detail: format!("compile failed: {}", err),
+            }
+      style: secondary
+      start: 82
+      end: 162
+  "fn compile(raw: &str) -> Result<Compiled, Error> {\n    compile_inner(raw).map_err(|err| Error::Foo {\n        err: err.to_string(),\n    })\n}\n":
+    labels:
+    - source: |-
+        compile_inner(raw).map_err(|err| Error::Foo {
+                err: err.to_string(),
+            })
+      style: primary
+      start: 55
+      end: 137
+    - source: map_err
+      style: secondary
+      start: 74
+      end: 81
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 55
+      end: 81
+    - source: err
+      style: secondary
+      start: 83
+      end: 86
+    - source: "|err|"
+      style: secondary
+      start: 82
+      end: 87
+    - source: err.to_string()
+      style: secondary
+      start: 114
+      end: 129
+    - source: |-
+        Error::Foo {
+                err: err.to_string(),
+            }
+      style: secondary
+      start: 88
+      end: 136
+    - source: |-
+        |err| Error::Foo {
+                err: err.to_string(),
+            }
+      style: secondary
+      start: 82
+      end: 136
+    - source: |-
+        |err| Error::Foo {
+                err: err.to_string(),
+            }
+      style: secondary
+      start: 82
+      end: 136
+  "fn compile(raw: &str) -> Result<Compiled, String> {\n    compile_inner(raw).map_err(ToString::to_string)\n}\n":
+    labels:
+    - source: compile_inner(raw).map_err(ToString::to_string)
+      style: primary
+      start: 56
+      end: 103
+  "fn compile(raw: &str) -> Result<Compiled, String> {\n    compile_inner(raw).map_err(|err: CompileError| err.to_string())\n}\n":
+    labels:
+    - source: "compile_inner(raw).map_err(|err: CompileError| err.to_string())"
+      style: primary
+      start: 56
+      end: 119
+    - source: map_err
+      style: secondary
+      start: 75
+      end: 82
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 56
+      end: 82
+    - source: err
+      style: secondary
+      start: 84
+      end: 87
+    - source: "err: CompileError"
+      style: secondary
+      start: 84
+      end: 101
+    - source: "|err: CompileError|"
+      style: secondary
+      start: 83
+      end: 102
+    - source: err.to_string()
+      style: secondary
+      start: 103
+      end: 118
+    - source: "|err: CompileError| err.to_string()"
+      style: secondary
+      start: 83
+      end: 118
+    - source: "|err: CompileError| err.to_string()"
+      style: secondary
+      start: 83
+      end: 118
+  "fn compile(raw: &str) -> Result<Compiled, String> {\n    compile_inner(raw).map_err(|err| err.to_string())\n}\n":
+    labels:
+    - source: compile_inner(raw).map_err(|err| err.to_string())
+      style: primary
+      start: 56
+      end: 105
+    - source: map_err
+      style: secondary
+      start: 75
+      end: 82
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 56
+      end: 82
+    - source: err
+      style: secondary
+      start: 84
+      end: 87
+    - source: "|err|"
+      style: secondary
+      start: 83
+      end: 88
+    - source: err.to_string()
+      style: secondary
+      start: 89
+      end: 104
+    - source: "|err| err.to_string()"
+      style: secondary
+      start: 83
+      end: 104
+    - source: "|err| err.to_string()"
+      style: secondary
+      start: 83
+      end: 104
+  "fn compile(raw: &str) -> Result<Compiled, String> {\n    compile_inner(raw).map_err(|err| format!(\"bad: {err}\"))\n}\n":
+    labels:
+    - source: "compile_inner(raw).map_err(|err| format!(\"bad: {err}\"))"
+      style: primary
+      start: 56
+      end: 111
+    - source: map_err
+      style: secondary
+      start: 75
+      end: 82
+    - source: compile_inner(raw).map_err
+      style: secondary
+      start: 56
+      end: 82
+    - source: err
+      style: secondary
+      start: 84
+      end: 87
+    - source: "|err|"
+      style: secondary
+      start: 83
+      end: 88
+    - source: format
+      style: secondary
+      start: 89
+      end: 95
+    - source: "bad: {err}"
+      style: secondary
+      start: 98
+      end: 108
+    - source: "(\"bad: {err}\")"
+      style: secondary
+      start: 96
+      end: 110
+    - source: "format!(\"bad: {err}\")"
+      style: secondary
+      start: 89
+      end: 110
+    - source: "|err| format!(\"bad: {err}\")"
+      style: secondary
+      start: 83
+      end: 110
+    - source: "|err| format!(\"bad: {err}\")"
+      style: secondary
+      start: 83
+      end: 110
+  "fn field<T>(result: Result<T, InvalidValue>, invalid: ProtocolError) -> Result<T, ProtocolError> {\n    result.map_err(|_invalid_value| invalid)\n}\n":
+    labels:
     - source: result.map_err(|_invalid_value| invalid)
       style: primary
       start: 103
@@ -25,41 +374,30 @@ snapshots:
       style: secondary
       start: 119
       end: 133
-    - source: '|_invalid_value| invalid'
+    - source: "|_invalid_value| invalid"
       style: secondary
       start: 118
       end: 142
-    - source: '|_invalid_value| invalid'
+    - source: "|_invalid_value| invalid"
       style: secondary
       start: 118
       end: 142
-  ? |
-    fn guard(lock: &Mutex<State>) -> Result<MutexGuard<'_, State>, StateError> {
-        lock.lock().map_err(|_| StateError::Poisoned)
-    }
-  : labels:
+  "fn guard(lock: &Mutex<State>) -> Result<MutexGuard<'_, State>, StateError> {\n    lock.lock().map_err(|_| StateError::Poisoned)\n}\n":
+    labels:
     - source: lock.lock().map_err(|_| StateError::Poisoned)
       style: primary
       start: 81
       end: 126
-  ? |
-    fn parse_port(raw: &str) -> Result<u16, ConfigError> {
-        raw.parse()
-            .map_err(|_: ParseIntError| ConfigError::InvalidPort)
-    }
-  : labels:
+  "fn parse_port(raw: &str) -> Result<u16, ConfigError> {\n    raw.parse()\n        .map_err(|_: ParseIntError| ConfigError::InvalidPort)\n}\n":
+    labels:
     - source: |-
         raw.parse()
                 .map_err(|_: ParseIntError| ConfigError::InvalidPort)
       style: primary
       start: 59
       end: 132
-  ? |
-    fn parse_port(raw: &str) -> Result<u16, ConfigError> {
-        raw.parse()
-            .map_err(|_err: ParseIntError| ConfigError::InvalidPort)
-    }
-  : labels:
+  "fn parse_port(raw: &str) -> Result<u16, ConfigError> {\n    raw.parse()\n        .map_err(|_err: ParseIntError| ConfigError::InvalidPort)\n}\n":
+    labels:
     - source: |-
         raw.parse()
                 .map_err(|_err: ParseIntError| ConfigError::InvalidPort)
@@ -80,29 +418,24 @@ snapshots:
       style: secondary
       start: 89
       end: 93
-    - source: '_err: ParseIntError'
+    - source: "_err: ParseIntError"
       style: secondary
       start: 89
       end: 108
-    - source: '_err: ParseIntError'
+    - source: "_err: ParseIntError"
       style: secondary
       start: 89
       end: 108
-    - source: '|_err: ParseIntError| ConfigError::InvalidPort'
+    - source: "|_err: ParseIntError| ConfigError::InvalidPort"
       style: secondary
       start: 88
       end: 134
-    - source: '|_err: ParseIntError| ConfigError::InvalidPort'
+    - source: "|_err: ParseIntError| ConfigError::InvalidPort"
       style: secondary
       start: 88
       end: 134
-  ? |
-    fn parse_port(raw: &str) -> Result<u16, ConfigError> {
-        raw.parse()
-            .ok()
-            .ok_or_else(|| ConfigError::InvalidPort(raw.to_owned()))
-    }
-  : labels:
+  "fn parse_port(raw: &str) -> Result<u16, ConfigError> {\n    raw.parse()\n        .ok()\n        .ok_or_else(|| ConfigError::InvalidPort(raw.to_owned()))\n}\n":
+    labels:
     - source: |-
         raw.parse()
                 .ok()
@@ -110,31 +443,75 @@ snapshots:
       style: primary
       start: 59
       end: 149
-  ? |
-    fn parse_port(raw: &str) -> Result<u16, ConfigError> {
-        raw.parse().map_err(|_| ConfigError::InvalidPort)
-    }
-  : labels:
+  "fn parse_port(raw: &str) -> Result<u16, ConfigError> {\n    raw.parse().map_err(|_| ConfigError::InvalidPort)\n}\n":
+    labels:
     - source: raw.parse().map_err(|_| ConfigError::InvalidPort)
       style: primary
       start: 59
       end: 108
-  ? |
-    fn parse_port(raw: &str) -> Result<u16, ConfigError> {
-        raw.parse().ok().ok_or(ConfigError::InvalidPort)
-    }
-  : labels:
+  "fn parse_port(raw: &str) -> Result<u16, ConfigError> {\n    raw.parse().ok().ok_or(ConfigError::InvalidPort)\n}\n":
+    labels:
     - source: raw.parse().ok().ok_or(ConfigError::InvalidPort)
       style: primary
       start: 59
       end: 107
-  ? |
-    fn read_config(path: &Path) -> Result<String, ConfigError> {
-        let text = fs::read_to_string(path).map_err(|_| ConfigError::Unreadable)?;
-        Ok(text)
-    }
-  : labels:
+  "fn read_config(path: &Path) -> Result<String, ConfigError> {\n    let text = fs::read_to_string(path).map_err(|_| ConfigError::Unreadable)?;\n    Ok(text)\n}\n":
+    labels:
     - source: fs::read_to_string(path).map_err(|_| ConfigError::Unreadable)
       style: primary
       start: 76
       end: 137
+  "fn to_toml(&self, path: &Path) -> Result<String, Error> {\n    toml::to_string_pretty(self).map_err(|err| Error::InvalidPackManifest {\n        path: path.to_path_buf(),\n        detail: err.to_string(),\n    })\n}\n":
+    labels:
+    - source: |-
+        toml::to_string_pretty(self).map_err(|err| Error::InvalidPackManifest {
+                path: path.to_path_buf(),
+                detail: err.to_string(),
+            })
+      style: primary
+      start: 62
+      end: 207
+    - source: map_err
+      style: secondary
+      start: 91
+      end: 98
+    - source: toml::to_string_pretty(self).map_err
+      style: secondary
+      start: 62
+      end: 98
+    - source: err
+      style: secondary
+      start: 100
+      end: 103
+    - source: "|err|"
+      style: secondary
+      start: 99
+      end: 104
+    - source: err.to_string()
+      style: secondary
+      start: 184
+      end: 199
+    - source: |-
+        Error::InvalidPackManifest {
+                path: path.to_path_buf(),
+                detail: err.to_string(),
+            }
+      style: secondary
+      start: 105
+      end: 206
+    - source: |-
+        |err| Error::InvalidPackManifest {
+                path: path.to_path_buf(),
+                detail: err.to_string(),
+            }
+      style: secondary
+      start: 99
+      end: 206
+    - source: |-
+        |err| Error::InvalidPackManifest {
+                path: path.to_path_buf(),
+                detail: err.to_string(),
+            }
+      style: secondary
+      start: 99
+      end: 206

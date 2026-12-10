@@ -1,0 +1,49 @@
+id: rust-no-rc-refcell
+language: Rust
+severity: error
+message: "Do not reach for Rc<RefCell<...>> shared mutable ownership; restructure ownership, pass &mut, or use an arena/index."
+note: "Rc<RefCell<T>> turns compile-time borrow checks into runtime panics and hides tangled ownership graphs. Prefer clear single ownership, borrowing &mut at call sites, indices into a Vec/slotmap, or message passing. Test files and items under #[cfg(test)] or a test attribute are skipped. If single-threaded interior mutability across callbacks or graph nodes is genuinely required, suppress it with an inline `ast-grep-ignore: rust-no-rc-refcell` comment that says why."
+ignores:
+  - "**/tests.rs"
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/*_tests.rs"
+rule:
+  all:
+    - any:
+        - all:
+            - kind: generic_type
+            - has:
+                field: type
+                regex: "^((std|alloc)::rc::)?Rc$"
+                stopBy: neighbor
+            - has:
+                field: type_arguments
+                has:
+                  kind: generic_type
+                  has:
+                    field: type
+                    regex: "^((std|core)::cell::)?RefCell$"
+                    stopBy: neighbor
+                  stopBy: neighbor
+                stopBy: neighbor
+        - all:
+            - kind: call_expression
+            - has:
+                field: function
+                regex: "^((std|alloc)::rc::)?Rc::new$"
+                stopBy: neighbor
+            - has:
+                field: arguments
+                has:
+                  kind: call_expression
+                  has:
+                    field: function
+                    regex: "^((std|core)::cell::)?RefCell::new$"
+                    stopBy: neighbor
+                  stopBy: neighbor
+                stopBy: neighbor
+    - not:
+        inside:
+          matches: rust-test-item
+          stopBy: end

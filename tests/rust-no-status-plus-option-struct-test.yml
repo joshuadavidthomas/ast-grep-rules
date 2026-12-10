@@ -1,0 +1,62 @@
+id: rust-no-status-plus-option-struct
+valid:
+  - |
+    pub enum DiffChange {
+        Added { after: MetricSnapshot },
+        Changed { before: MetricSnapshot, after: MetricSnapshot },
+        Removed { before: MetricSnapshot },
+    }
+  - |
+    pub struct FunctionDiff {
+        name: String,
+        status: DiffStatus,
+        note: Option<String>,
+    }
+  - |
+    pub struct Filter {
+        min: Option<usize>,
+        max: Option<usize>,
+        limit: Option<usize>,
+    }
+  - |
+    pub struct HttpResponse {
+        http_status: u16,
+        etag: Option<String>,
+        location: Option<String>,
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        struct Fixture {
+            status: DiffStatus,
+            before: Option<u32>,
+            after: Option<u32>,
+        }
+    }
+invalid:
+  - |
+    pub struct FunctionDiff {
+        name: String,
+        status: DiffStatus,
+        before: Option<MetricSnapshot>,
+        after: Option<MetricSnapshot>,
+    }
+  - |
+    struct Entry {
+        kind: NodeKind,
+        left: Option<Span>,
+        right: Option<Span>,
+        extra: Option<String>,
+    }
+  - |
+    pub struct TaskRecord {
+        task_status: crate::state::TaskStatus,
+        started_at: std::option::Option<u64>,
+        finished_at: core::option::Option<u64>,
+    }
+  - |
+    struct Event {
+        kind: EventMode,
+        payload: Option<Bytes>,
+        error: Option<String>,
+    }

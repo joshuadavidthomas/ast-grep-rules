@@ -1,0 +1,100 @@
+id: rust-no-get-prefix-accessor
+valid:
+  - |
+    impl User {
+        pub fn name(&self) -> &str {
+            &self.name
+        }
+    }
+  - |
+    impl Cell {
+        pub fn get(&self) -> usize {
+            self.value
+        }
+    }
+  - |
+    impl Store {
+        pub fn get_mut(&mut self) -> &mut [u8] {
+            &mut self.bytes
+        }
+    }
+  - |
+    impl Store {
+        pub fn get_item(&self, index: usize) -> &Item {
+            &self.items[index]
+        }
+    }
+  - |
+    impl Cache {
+        pub fn get_cached(&self) -> Option<&str> {
+            self.cached.as_deref()
+        }
+    }
+  - |
+    impl Client {
+        pub fn get_status(&self) -> Result<Status, Error> {
+            todo!()
+        }
+    }
+  - |
+    impl Client {
+        pub async fn get_status(&self) -> Status {
+            todo!()
+        }
+    }
+  - |
+    impl Internal {
+        fn get_name(&self) -> &str {
+            &self.name
+        }
+    }
+  - |
+    impl ExternalAccessor for User {
+        fn get_name(&self) -> &str {
+            &self.name
+        }
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        impl Mock {
+            pub fn get_count(&self) -> usize {
+                self.count
+            }
+        }
+    }
+invalid:
+  - |
+    impl User {
+        pub fn get_name(&self) -> &str {
+            &self.name
+        }
+    }
+  - |
+    impl Metrics {
+        pub const fn get_count(&self) -> usize {
+            self.count
+        }
+    }
+  - |
+    impl Config {
+        pub(crate) fn get_path(&self) -> &Utf8Path {
+            &self.path
+        }
+    }
+  - |
+    impl<'a> View<'a> {
+        pub fn get_label(&'a self) -> &'a str {
+            self.label
+        }
+    }
+  - |
+    pub trait Named {
+        fn get_name(&self) -> &str;
+    }
+  - |
+    pub trait Labeled {
+        fn get_label(&self) -> &str {
+            ""
+        }
+    }

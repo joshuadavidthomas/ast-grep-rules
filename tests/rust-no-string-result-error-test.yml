@@ -1,0 +1,59 @@
+id: rust-no-string-result-error
+valid:
+  - |
+    pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
+        todo!()
+    }
+  - |
+    pub fn read_text(path: &Path) -> Result<String, io::Error> {
+        todo!()
+    }
+  - |
+    pub fn read_text(path: &Path) -> std::result::Result<String, io::Error> {
+        todo!()
+    }
+  - |
+    pub fn read_text(path: &Path) -> anyhow::Result<String> {
+        todo!()
+    }
+  - |
+    impl ExternalParser for Cli {
+        fn parse(&self, raw: &str) -> Result<WalkOptions, String> {
+            todo!()
+        }
+    }
+  - |
+    #[test]
+    fn parses_valid_input() -> Result<(), String> {
+        Ok(())
+    }
+  - |
+    #[cfg(test)]
+    mod tests {
+        fn helper() -> Result<u32, String> {
+            Ok(1)
+        }
+    }
+invalid:
+  - |
+    pub fn walk_options(&self) -> Result<WalkOptions, String> {
+        todo!()
+    }
+  - |
+    fn compile(raw: &str) -> std::result::Result<Compiled, String> {
+        todo!()
+    }
+  - |
+    fn parse(raw: &str) -> core::result::Result<u32, std::string::String> {
+        todo!()
+    }
+  - |
+    struct LazyGrammar {
+        loaded: OnceLock<Result<CompiledLanguage, String>>,
+    }
+  - |
+    pub type ParseResult<T> = Result<T, String>;
+  - |
+    pub trait Validator {
+        fn check(&self) -> Result<Output, String>;
+    }

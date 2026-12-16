@@ -18,6 +18,8 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 
 ## [Unreleased]
 
+## [0.14.0]
+
 ### Fixed
 
 - `typescript-no-shape-in-symbol-names` and `typescript-no-shape-in-symbol-names-tsx` no longer report member property accesses such as `SpriteResponse.shape.id`, `CommandArgs.shape`, or `ReviewSchema?.shape?.verdict`, which belong to the receiver's API rather than a symbol owned by the caller.
@@ -196,7 +198,7 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 
 - Josh Thomas <josh@joshthomas.dev> (maintainer)
 
-[unreleased]: https://github.com/joshuadavidthomas/ast-grep-rules/compare/v0.13.0...HEAD
+[unreleased]: https://github.com/joshuadavidthomas/ast-grep-rules/compare/v0.14.0...HEAD
 [0.1.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.1.0
 [0.2.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.2.0
 [0.3.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.3.0
@@ -211,3 +213,4 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 [0.11.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.11.0
 [0.12.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.12.0
 [0.13.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.13.0
+[0.14.0]: https://github.com/joshuadavidthomas/ast-grep-rules/releases/tag/v0.14.0

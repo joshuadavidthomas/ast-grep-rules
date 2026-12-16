@@ -17,6 +17,18 @@ valid:
     }
   - |
     import { readFile } from "./shipyard";
+  - |
+    const stored = z.object({ id: SpriteResponse.shape.id }).safeParse(value);
+  - |
+    export const ExecArgs = SocketArgs.safeExtend(CommandArgs.shape);
+  - |
+    const schema = z.object({ name: z.string(), ...RunRecordSchema.shape });
+  - |
+    const verdict = ReviewSchema.shape.verdict.nullable();
+  - |
+    const optional = ReviewSchema?.shape?.verdict;
+  - |
+    type Keys = keyof typeof RunRecordSchema.shape;
 invalid:
   - |
     type UserShape = {
@@ -36,3 +48,27 @@ invalid:
     const payload = { shape: true };
   - |
     const { shape } = payload;
+  - |
+    class Record {
+      shape = "default";
+    }
+  - |
+    class Record {
+      shapeOf() {
+        return null;
+      }
+    }
+  - |
+    interface Record {
+      shape: string;
+    }
+  - |
+    function inspect(shapeTrace: string) {
+      return shapeTrace;
+    }
+  - |
+    const id = ({ shape: true }).id;
+  - |
+    const fields = FooShape.shape;
+  - |
+    const shape = CommandArgs.shape;

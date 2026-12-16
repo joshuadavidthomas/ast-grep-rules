@@ -1,34 +1,37 @@
 id: typescript-no-shape-in-symbol-names-tsx
 snapshots:
-  ? |
-    const JWT_SHAPE = "header.payload.signature";
-    const view = <Button shape="square" title={JWT_SHAPE} />;
-  : labels:
+  "const JWT_SHAPE = \"header.payload.signature\";\nconst view = <Button shape=\"square\" title={JWT_SHAPE} />;\n":
+    labels:
     - source: JWT_SHAPE
       style: primary
       start: 6
       end: 15
-  ? |
-    const view = <Shape />;
-  : labels:
+  "const view = <Button title={{ shape: true }} />;\n":
+    labels:
+    - source: shape
+      style: primary
+      start: 30
+      end: 35
+  "const view = <Field schema={ReviewShape.shape} />;\n":
+    labels:
+    - source: ReviewShape
+      style: primary
+      start: 28
+      end: 39
+  "const view = <Shape />;\n":
+    labels:
     - source: Shape
       style: primary
       start: 14
       end: 19
-  ? |
-    function ShapeView() {
-      return <div>Ready</div>;
-    }
-  : labels:
+  "function ShapeView() {\n  return <div>Ready</div>;\n}\n":
+    labels:
     - source: ShapeView
       style: primary
       start: 9
       end: 18
-  ? |
-    interface UserShape {
-      id: string;
-    }
-  : labels:
+  "interface UserShape {\n  id: string;\n}\n":
+    labels:
     - source: UserShape
       style: primary
       start: 10

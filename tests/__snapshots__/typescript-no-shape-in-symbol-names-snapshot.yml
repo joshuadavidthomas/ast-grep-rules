@@ -1,49 +1,79 @@
 id: typescript-no-shape-in-symbol-names
 snapshots:
-  ? |
-    class Parser {
-      #shape = null;
-    }
-  : labels:
-    - source: '#shape'
+  "class Parser {\n  #shape = null;\n}\n":
+    labels:
+    - source: "#shape"
       style: primary
       start: 17
       end: 23
-  ? |
-    const payload = { shape: true };
-  : labels:
+  "class Record {\n  shape = \"default\";\n}\n":
+    labels:
+    - source: shape
+      style: primary
+      start: 17
+      end: 22
+  "class Record {\n  shapeOf() {\n    return null;\n  }\n}\n":
+    labels:
+    - source: shapeOf
+      style: primary
+      start: 17
+      end: 24
+  "const fields = FooShape.shape;\n":
+    labels:
+    - source: FooShape
+      style: primary
+      start: 15
+      end: 23
+  "const id = ({ shape: true }).id;\n":
+    labels:
+    - source: shape
+      style: primary
+      start: 14
+      end: 19
+  "const payload = { shape: true };\n":
+    labels:
     - source: shape
       style: primary
       start: 18
       end: 23
-  ? |
-    const shape = {};
-  : labels:
+  "const shape = CommandArgs.shape;\n":
+    labels:
     - source: shape
       style: primary
       start: 6
       end: 11
-  ? |
-    const { shape } = payload;
-  : labels:
+  "const shape = {};\n":
+    labels:
+    - source: shape
+      style: primary
+      start: 6
+      end: 11
+  "const { shape } = payload;\n":
+    labels:
     - source: shape
       style: primary
       start: 8
       end: 13
-  ? |
-    function parseShape(input: unknown) {
-      return input;
-    }
-  : labels:
+  "function inspect(shapeTrace: string) {\n  return shapeTrace;\n}\n":
+    labels:
+    - source: shapeTrace
+      style: primary
+      start: 17
+      end: 27
+  "function parseShape(input: unknown) {\n  return input;\n}\n":
+    labels:
     - source: parseShape
       style: primary
       start: 9
       end: 19
-  ? |
-    type UserShape = {
-      id: string;
-    };
-  : labels:
+  "interface Record {\n  shape: string;\n}\n":
+    labels:
+    - source: shape
+      style: primary
+      start: 21
+      end: 26
+  "type UserShape = {\n  id: string;\n};\n":
+    labels:
     - source: UserShape
       style: primary
       start: 5

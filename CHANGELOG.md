@@ -18,6 +18,10 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 
 ## [Unreleased]
 
+### Fixed
+
+- `typescript-no-shape-in-symbol-names` and `typescript-no-shape-in-symbol-names-tsx` no longer report member property accesses such as `SpriteResponse.shape.id`, `CommandArgs.shape`, or `ReviewSchema?.shape?.verdict`, which belong to the receiver's API rather than a symbol owned by the caller.
+
 ## [0.13.0]
 
 ### Added

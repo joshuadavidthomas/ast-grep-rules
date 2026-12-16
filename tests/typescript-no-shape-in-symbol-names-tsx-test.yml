@@ -8,6 +8,12 @@ valid:
     }
   - |
     const view = <Button shape="square" variant="ghost" />;
+  - |
+    const view = <Field schema={ReviewSchema.shape.verdict} />;
+  - |
+    const view = <Field fields={CommandArgs?.shape} />;
+  - |
+    const stored = z.object({ id: SpriteResponse.shape.id }).safeParse(value);
 invalid:
   - |
     const view = <Shape />;
@@ -22,3 +28,7 @@ invalid:
     interface UserShape {
       id: string;
     }
+  - |
+    const view = <Button title={{ shape: true }} />;
+  - |
+    const view = <Field schema={ReviewShape.shape} />;

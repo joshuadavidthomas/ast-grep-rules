@@ -2,22 +2,7 @@ id: typescript-no-shape-in-symbol-names
 language: TypeScript
 severity: error
 message: "Do not put the word shape in a symbol name."
-note: "shape names the TypeScript view of a value, not the thing the program owns. Name the owner type or the parsed domain value instead."
-rule:
-  any:
-    - kind: identifier
-    - kind: type_identifier
-    - kind: property_identifier
-    - kind: private_property_identifier
-    - kind: shorthand_property_identifier
-    - kind: shorthand_property_identifier_pattern
-  regex: "(?i)shape"
----
-id: typescript-no-shape-in-symbol-names-tsx
-language: Tsx
-severity: error
-message: "Do not put the word shape in a symbol name."
-note: "shape names the TypeScript view of a value, not the thing the program owns. Name the owner type or the parsed domain value instead."
+note: "shape names the TypeScript view of a value, not the thing the program owns. Name the owner type or the parsed domain value instead. Member property accesses such as `Schema.shape` are skipped because they belong to the receiver's API."
 rule:
   any:
     - kind: identifier
@@ -28,7 +13,33 @@ rule:
     - kind: shorthand_property_identifier_pattern
   regex: "(?i)shape"
   not:
-    # JSX attribute names belong to the rendered component's API, not this code.
+    # Member property accesses such as Zod's schema.shape belong to the receiver's API, not this code.
     kind: property_identifier
     inside:
-      kind: jsx_attribute
+      kind: member_expression
+      field: property
+---
+id: typescript-no-shape-in-symbol-names-tsx
+language: Tsx
+severity: error
+message: "Do not put the word shape in a symbol name."
+note: "shape names the TypeScript view of a value, not the thing the program owns. Name the owner type or the parsed domain value instead. Member property accesses and JSX attribute names are skipped because they belong to the receiver's or component's API."
+rule:
+  any:
+    - kind: identifier
+    - kind: type_identifier
+    - kind: property_identifier
+    - kind: private_property_identifier
+    - kind: shorthand_property_identifier
+    - kind: shorthand_property_identifier_pattern
+  regex: "(?i)shape"
+  not:
+    kind: property_identifier
+    any:
+      # JSX attribute names belong to the rendered component's API, not this code.
+      - inside:
+          kind: jsx_attribute
+      # Member property accesses such as Zod's schema.shape belong to the receiver's API, not this code.
+      - inside:
+          kind: member_expression
+          field: property

@@ -1,0 +1,36 @@
+id: typescript-no-nested-ternary-tsx
+snapshots:
+  "const view = (\n  <div>\n    {state === \"a\" ? <A /> : state === \"b\" ? <B /> : state === \"c\" ? <C /> : <D />}\n  </div>\n);\n":
+    labels:
+    - source: "state === \"a\" ? <A /> : state === \"b\" ? <B /> : state === \"c\" ? <C /> : <D />"
+      style: primary
+      start: 28
+      end: 105
+    - source: "state === \"b\" ? <B /> : state === \"c\" ? <C /> : <D />"
+      style: secondary
+      start: 52
+      end: 105
+  "const view = <div>{a ? (b ? <B /> : <C />) : <D />}</div>;\n":
+    labels:
+    - source: "a ? (b ? <B /> : <C />) : <D />"
+      style: primary
+      start: 19
+      end: 50
+    - source: "b ? <B /> : <C />"
+      style: secondary
+      start: 24
+      end: 41
+    - source: "(b ? <B /> : <C />)"
+      style: secondary
+      start: 23
+      end: 42
+  "const view = <div>{loading ? <Spinner /> : error ? <ErrorBox /> : <Body />}</div>;\n":
+    labels:
+    - source: "loading ? <Spinner /> : error ? <ErrorBox /> : <Body />"
+      style: primary
+      start: 19
+      end: 74
+    - source: "error ? <ErrorBox /> : <Body />"
+      style: secondary
+      start: 43
+      end: 74

@@ -1,0 +1,58 @@
+id: typescript-no-tuple-packed-declarations
+snapshots:
+  "const [a, b] = [family.idOf(subject), family.idOf(object)];\n":
+    labels:
+    - source: "[a, b] = [family.idOf(subject), family.idOf(object)]"
+      style: primary
+      start: 6
+      end: 58
+    - source: "[a, b]"
+      style: secondary
+      start: 6
+      end: 12
+    - source: "[family.idOf(subject), family.idOf(object)]"
+      style: secondary
+      start: 15
+      end: 58
+  "const [w, h] = [element.clientWidth - covered, element.clientHeight];\n":
+    labels:
+    - source: "[w, h] = [element.clientWidth - covered, element.clientHeight]"
+      style: primary
+      start: 6
+      end: 68
+    - source: "[w, h]"
+      style: secondary
+      start: 6
+      end: 12
+    - source: "[element.clientWidth - covered, element.clientHeight]"
+      style: secondary
+      start: 15
+      end: 68
+  "let [top, bottom, left, right] = [0, 0, 0, 0];\n":
+    labels:
+    - source: "[top, bottom, left, right] = [0, 0, 0, 0]"
+      style: primary
+      start: 4
+      end: 45
+    - source: "[top, bottom, left, right]"
+      style: secondary
+      start: 4
+      end: 30
+    - source: "[0, 0, 0, 0]"
+      style: secondary
+      start: 33
+      end: 45
+  "var [x, y] = [1, 2];\n":
+    labels:
+    - source: "[x, y] = [1, 2]"
+      style: primary
+      start: 4
+      end: 19
+    - source: "[x, y]"
+      style: secondary
+      start: 4
+      end: 10
+    - source: "[1, 2]"
+      style: secondary
+      start: 13
+      end: 19

@@ -1,0 +1,37 @@
+id: typescript-no-sparse-array-destructuring
+language: TypeScript
+severity: error
+message: "Do not skip multiple elements with empty commas in array destructuring; index the array explicitly or destructure an object."
+note: "Sparse destructuring such as `const [first, , , , , last] = items` forces readers to count commas to see which index is read and breaks silently when positions shift. Read `items[0]` and `items[5]` (or `.at(-1)`), or return an object with named fields. Skipping a single element such as `const [, second] = pair` is allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: array_pattern
+  any:
+    - regex: "(?s)^\\[\\s*,\\s*,"
+    - regex: "(?s),\\s*,\\s*,"
+    - regex: "(?s)(?:^\\[\\s*,|,\\s*,).+,\\s*,"
+  not:
+    has:
+      any:
+        - kind: string
+        - kind: template_string
+      regex: ",\\s*,"
+      stopBy: end
+---
+id: typescript-no-sparse-array-destructuring-tsx
+language: Tsx
+severity: error
+message: "Do not skip multiple elements with empty commas in array destructuring; index the array explicitly or destructure an object."
+note: "Sparse destructuring such as `const [first, , , , , last] = items` forces readers to count commas to see which index is read and breaks silently when positions shift. Read `items[0]` and `items[5]` (or `.at(-1)`), or return an object with named fields. Skipping a single element such as `const [, second] = pair` is allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: array_pattern
+  any:
+    - regex: "(?s)^\\[\\s*,\\s*,"
+    - regex: "(?s),\\s*,\\s*,"
+    - regex: "(?s)(?:^\\[\\s*,|,\\s*,).+,\\s*,"
+  not:
+    has:
+      any:
+        - kind: string
+        - kind: template_string
+      regex: ",\\s*,"
+      stopBy: end

@@ -1,0 +1,168 @@
+id: typescript-no-sort-for-extremum
+snapshots:
+  "const earliest = [a, b].sort()[0];\n":
+    labels:
+    - source: "[a, b].sort()[0]"
+      style: primary
+      start: 17
+      end: 33
+    - source: sort
+      style: secondary
+      start: 24
+      end: 28
+    - source: "[a, b].sort"
+      style: secondary
+      start: 17
+      end: 28
+    - source: ()
+      style: secondary
+      start: 28
+      end: 30
+    - source: "[a, b].sort()"
+      style: secondary
+      start: 17
+      end: 30
+    - source: "0"
+      style: secondary
+      start: 31
+      end: 32
+  "const earliest = names.sort().at(0);\n":
+    labels:
+    - source: names.sort().at(0)
+      style: primary
+      start: 17
+      end: 35
+    - source: sort
+      style: secondary
+      start: 23
+      end: 27
+    - source: names.sort
+      style: secondary
+      start: 17
+      end: 27
+    - source: ()
+      style: secondary
+      start: 27
+      end: 29
+    - source: names.sort()
+      style: secondary
+      start: 17
+      end: 29
+    - source: at
+      style: secondary
+      start: 30
+      end: 32
+    - source: names.sort().at
+      style: secondary
+      start: 17
+      end: 32
+    - source: "0"
+      style: secondary
+      start: 33
+      end: 34
+    - source: "0"
+      style: secondary
+      start: 33
+      end: 34
+  "const first = (canonical.length > 0 ? canonical : [record]).sort()[0]!;\n":
+    labels:
+    - source: "(canonical.length > 0 ? canonical : [record]).sort()[0]"
+      style: primary
+      start: 14
+      end: 69
+    - source: sort
+      style: secondary
+      start: 60
+      end: 64
+    - source: "(canonical.length > 0 ? canonical : [record]).sort"
+      style: secondary
+      start: 14
+      end: 64
+    - source: ()
+      style: secondary
+      start: 64
+      end: 66
+    - source: "(canonical.length > 0 ? canonical : [record]).sort()"
+      style: secondary
+      start: 14
+      end: 66
+    - source: "0"
+      style: secondary
+      start: 67
+      end: 68
+  "const latest = dates.toSorted().at(-1);\n":
+    labels:
+    - source: dates.toSorted().at(-1)
+      style: primary
+      start: 15
+      end: 38
+    - source: toSorted
+      style: secondary
+      start: 21
+      end: 29
+    - source: dates.toSorted
+      style: secondary
+      start: 15
+      end: 29
+    - source: ()
+      style: secondary
+      start: 29
+      end: 31
+    - source: dates.toSorted()
+      style: secondary
+      start: 15
+      end: 31
+    - source: at
+      style: secondary
+      start: 32
+      end: 34
+    - source: dates.toSorted().at
+      style: secondary
+      start: 15
+      end: 34
+    - source: "-1"
+      style: secondary
+      start: 35
+      end: 37
+    - source: "-1"
+      style: secondary
+      start: 35
+      end: 37
+  "const latest = readings.map((r) => r.at).sort().at(-1) ?? \"\";\n":
+    labels:
+    - source: readings.map((r) => r.at).sort().at(-1)
+      style: primary
+      start: 15
+      end: 54
+    - source: sort
+      style: secondary
+      start: 41
+      end: 45
+    - source: readings.map((r) => r.at).sort
+      style: secondary
+      start: 15
+      end: 45
+    - source: ()
+      style: secondary
+      start: 45
+      end: 47
+    - source: readings.map((r) => r.at).sort()
+      style: secondary
+      start: 15
+      end: 47
+    - source: at
+      style: secondary
+      start: 48
+      end: 50
+    - source: readings.map((r) => r.at).sort().at
+      style: secondary
+      start: 15
+      end: 50
+    - source: "-1"
+      style: secondary
+      start: 51
+      end: 53
+    - source: "-1"
+      style: secondary
+      start: 51
+      end: 53

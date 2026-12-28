@@ -1,0 +1,11 @@
+id: typescript-no-from-entries-assertion-tsx
+valid:
+  - |
+    const map = Object.fromEntries(entries);
+    const view = <div />;
+invalid:
+  - |
+    const props = Object.fromEntries(
+      Object.entries(raw).filter(([, v]) => v !== undefined),
+    ) as Props;
+    const view = <Card {...props} />;

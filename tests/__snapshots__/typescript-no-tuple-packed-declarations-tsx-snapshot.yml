@@ -1,0 +1,26 @@
+id: typescript-no-tuple-packed-declarations-tsx
+snapshots:
+  "const [open, reported, closed] = [\n  list(\"open\"),\n  list(\"reported\"),\n  list(\"fixed\", \"declined\"),\n];\nconst view = <div>{open.length}</div>;\n":
+    labels:
+    - source: |-
+        [open, reported, closed] = [
+          list("open"),
+          list("reported"),
+          list("fixed", "declined"),
+        ]
+      style: primary
+      start: 6
+      end: 101
+    - source: "[open, reported, closed]"
+      style: secondary
+      start: 6
+      end: 30
+    - source: |-
+        [
+          list("open"),
+          list("reported"),
+          list("fixed", "declined"),
+        ]
+      style: secondary
+      start: 33
+      end: 101

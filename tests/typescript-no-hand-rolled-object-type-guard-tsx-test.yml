@@ -1,0 +1,18 @@
+id: typescript-no-hand-rolled-object-type-guard-tsx
+valid:
+  - |
+    const user = UserSchema.parse(input);
+    const view = <div>{user.name}</div>;
+  - |
+    const isString = (value: JsonValue): value is string =>
+      value !== null && Object(value) !== value && value.constructor === String;
+invalid:
+  - |
+    const isRecord = (value: JsonValue): value is JsonRecord =>
+      value !== null && Object(value) === value && !Array.isArray(value);
+    const view = <div />;
+  - |
+    function isUser(value: unknown): value is User {
+      return value !== null && typeof value === "object";
+    }
+    const view = <div />;

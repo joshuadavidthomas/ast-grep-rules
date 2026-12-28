@@ -1,0 +1,22 @@
+id: typescript-no-tuple-packed-declarations
+valid:
+  - |
+    const a = family.idOf(subject);
+    const b = family.idOf(object);
+  - |
+    const [a, b] = getPair();
+  - |
+    const [a, b] = await Promise.all([loadA(), loadB()]);
+  - |
+    [a, b] = [b, a];
+  - |
+    const [first, ...rest] = [...seen];
+invalid:
+  - |
+    const [a, b] = [family.idOf(subject), family.idOf(object)];
+  - |
+    let [top, bottom, left, right] = [0, 0, 0, 0];
+  - |
+    const [w, h] = [element.clientWidth - covered, element.clientHeight];
+  - |
+    var [x, y] = [1, 2];

@@ -1,8 +1,97 @@
 id: typescript-no-runtime-typeof
 snapshots:
-  ? |
-    const kind = typeof value;
-  : labels:
+  "const isBool = Boolean === value.constructor;\n":
+    labels:
+    - source: Boolean === value.constructor
+      style: primary
+      start: 15
+      end: 44
+    - source: ===
+      style: secondary
+      start: 23
+      end: 26
+    - source: Boolean
+      style: secondary
+      start: 15
+      end: 22
+    - source: constructor
+      style: secondary
+      start: 33
+      end: 44
+    - source: value.constructor
+      style: secondary
+      start: 27
+      end: 44
+  "const isNum = value.constructor === Number;\n":
+    labels:
+    - source: value.constructor === Number
+      style: primary
+      start: 14
+      end: 42
+    - source: ===
+      style: secondary
+      start: 32
+      end: 35
+    - source: constructor
+      style: secondary
+      start: 20
+      end: 31
+    - source: value.constructor
+      style: secondary
+      start: 14
+      end: 31
+    - source: Number
+      style: secondary
+      start: 36
+      end: 42
+  "const isObj = d.content !== null && Object(d.content) === d.content;\n":
+    labels:
+    - source: Object(d.content) === d.content
+      style: primary
+      start: 36
+      end: 67
+  "const isObj = value !== null && Object(value) === value;\n":
+    labels:
+    - source: Object(value) === value
+      style: primary
+      start: 32
+      end: 55
+  "const isObj = value === Object(value);\n":
+    labels:
+    - source: value === Object(value)
+      style: primary
+      start: 14
+      end: 37
+  "const isPrim = Object(value) !== value;\n":
+    labels:
+    - source: Object(value) !== value
+      style: primary
+      start: 15
+      end: 38
+  "const isStr = value.constructor === String;\n":
+    labels:
+    - source: value.constructor === String
+      style: primary
+      start: 14
+      end: 42
+    - source: ===
+      style: secondary
+      start: 32
+      end: 35
+    - source: constructor
+      style: secondary
+      start: 20
+      end: 31
+    - source: value.constructor
+      style: secondary
+      start: 14
+      end: 31
+    - source: String
+      style: secondary
+      start: 36
+      end: 42
+  "const kind = typeof value;\n":
+    labels:
     - source: typeof value
       style: primary
       start: 13
@@ -11,9 +100,30 @@ snapshots:
       style: secondary
       start: 13
       end: 19
-  ? |
-    const tag = typeof window === "undefined" ? "server" : "client";
-  : labels:
+  "const notObj = value.constructor !== Object;\n":
+    labels:
+    - source: value.constructor !== Object
+      style: primary
+      start: 15
+      end: 43
+    - source: "!=="
+      style: secondary
+      start: 33
+      end: 36
+    - source: constructor
+      style: secondary
+      start: 21
+      end: 32
+    - source: value.constructor
+      style: secondary
+      start: 15
+      end: 32
+    - source: Object
+      style: secondary
+      start: 37
+      end: 43
+  "const tag = typeof window === \"undefined\" ? \"server\" : \"client\";\n":
+    labels:
     - source: typeof window
       style: primary
       start: 12
@@ -22,11 +132,8 @@ snapshots:
       style: secondary
       start: 12
       end: 18
-  ? |
-    function isNumber(value: unknown) {
-      return typeof value === "number";
-    }
-  : labels:
+  "function isNumber(value: unknown) {\n  return typeof value === \"number\";\n}\n":
+    labels:
     - source: typeof value
       style: primary
       start: 45
@@ -35,11 +142,8 @@ snapshots:
       style: secondary
       start: 45
       end: 51
-  ? |
-    if (typeof value === "string") {
-      return value;
-    }
-  : labels:
+  "if (typeof value === \"string\") {\n  return value;\n}\n":
+    labels:
     - source: typeof value
       style: primary
       start: 4

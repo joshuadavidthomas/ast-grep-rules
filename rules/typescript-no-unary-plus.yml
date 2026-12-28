@@ -1,0 +1,31 @@
+id: typescript-no-unary-plus
+language: TypeScript
+severity: error
+message: "Do not use unary + to coerce values to numbers; use Number(...) or .getTime() instead."
+note: "Unary + silently converts strings, dates, booleans, and null into numbers or NaN and is easy to misread as addition. Call Number(value) for numeric conversion, date.getTime() for timestamps, or parseInt/parseFloat when parsing strings. Signed numeric literals such as +1 are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: unary_expression
+  all:
+    - has:
+        field: operator
+        regex: "^\\+$"
+    - not:
+        has:
+          field: argument
+          kind: number
+---
+id: typescript-no-unary-plus-tsx
+language: Tsx
+severity: error
+message: "Do not use unary + to coerce values to numbers; use Number(...) or .getTime() instead."
+note: "Unary + silently converts strings, dates, booleans, and null into numbers or NaN and is easy to misread as addition. Call Number(value) for numeric conversion, date.getTime() for timestamps, or parseInt/parseFloat when parsing strings. Signed numeric literals such as +1 are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: unary_expression
+  all:
+    - has:
+        field: operator
+        regex: "^\\+$"
+    - not:
+        has:
+          field: argument
+          kind: number

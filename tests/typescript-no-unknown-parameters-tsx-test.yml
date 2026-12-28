@@ -1,0 +1,17 @@
+id: typescript-no-unknown-parameters-tsx
+valid:
+  - |
+    function Panel(props: { id: User["id"] }) {
+      return <div>{props.id}</div>;
+    }
+  - |
+    function wrap(message: string, cause: unknown) {
+      return new Error(message, { cause });
+    }
+invalid:
+  - |
+    function Label(value: unknown) {
+      return <span>{String(value)}</span>;
+    }
+  - |
+    const Cell = (value: JsonRecord[string]) => <span>{String(value ?? "")}</span>;

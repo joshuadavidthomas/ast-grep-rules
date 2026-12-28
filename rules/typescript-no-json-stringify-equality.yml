@@ -1,0 +1,23 @@
+id: typescript-no-json-stringify-equality
+language: TypeScript
+severity: error
+message: "Do not compare values using JSON.stringify equality; compare fields explicitly or use a deep-equality helper."
+note: "Comparing `JSON.stringify(a) === JSON.stringify(b)` depends on object key insertion order, drops `undefined` fields and symbols, and collapses `NaN`, `Infinity`, and `-0`. Compare the relevant fields directly or use a structural equality helper. For a deliberate exception (such as testing exact JSON serialization), suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  any:
+    - pattern: JSON.stringify($$$A) === JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) !== JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) == JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) != JSON.stringify($$$B)
+---
+id: typescript-no-json-stringify-equality-tsx
+language: Tsx
+severity: error
+message: "Do not compare values using JSON.stringify equality; compare fields explicitly or use a deep-equality helper."
+note: "Comparing `JSON.stringify(a) === JSON.stringify(b)` depends on object key insertion order, drops `undefined` fields and symbols, and collapses `NaN`, `Infinity`, and `-0`. Compare the relevant fields directly or use a structural equality helper. For a deliberate exception (such as testing exact JSON serialization), suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  any:
+    - pattern: JSON.stringify($$$A) === JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) !== JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) == JSON.stringify($$$B)
+    - pattern: JSON.stringify($$$A) != JSON.stringify($$$B)

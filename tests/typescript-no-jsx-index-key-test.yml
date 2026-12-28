@@ -1,0 +1,29 @@
+id: typescript-no-jsx-index-key
+valid:
+  - |
+    const view = <ul>{events.map((event) => <EventView key={event.id} event={event} />)}</ul>;
+  - |
+    const view = <ul>{events.map((event, i) => <EventView key={event.id} index={i} event={event} />)}</ul>;
+  - |
+    const view = <ul>{events.map((i) => <EventView key={i} />)}</ul>;
+  - |
+    const view = <ul>{events.map((event, i) => <EventView key={`${event.name}-${i}`} event={event} />)}</ul>;
+invalid:
+  - |
+    const view = <ul>{events.map((event, i) => <EventView key={i} event={event} />)}</ul>;
+  - |
+    const view = <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>;
+  - |
+    const view = <ul>{items.map((_, idx) => <Row key={String(idx)} />)}</ul>;
+  - |
+    const view = <ul>{items.map((item, i) => <li key={`row-${i}`}>{item}</li>)}</ul>;
+  - |
+    const view = <ul>{items.flatMap((item, i) => [<Row key={i} item={item} />])}</ul>;
+  - |
+    const view = (
+      <ul>
+        {items.map(function (item, idx) {
+          return <li key={idx}>{item}</li>;
+        })}
+      </ul>
+    );

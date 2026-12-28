@@ -1,0 +1,27 @@
+id: python-no-read-bytes-slice
+valid:
+  - |
+    with path.open("rb") as f:
+        header = f.read(4)
+  - |
+    data = path.read_bytes()
+  - |
+    body = path.read_bytes()[4:]
+  - |
+    trimmed = path.read_text()[:-1]
+  - |
+    header = f.read(16)[:4]
+  - |
+    copy = path.read_bytes()[:]
+invalid:
+  - |
+    if path.read_bytes()[:4] == b"%PDF":
+        handle_pdf(path)
+  - |
+    header = path.read_bytes()[0:8]
+  - |
+    preview = path.read_text()[:200]
+  - |
+    preview = path.read_text(encoding="utf-8")[:100]
+  - |
+    magic = f.read()[:len(MAGIC)]

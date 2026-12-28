@@ -25,6 +25,10 @@ valid:
     type Indexed = { [key: string]: Command };
   - |
     type Exhaustive = { [K in Permission]: number };
+  - |
+    const Fields = z.record(z.string(), z.string());
+  - |
+    const Items = z.record(z.string(), z.object({ id: z.string() }));
 invalid:
   - |
     function handle(payload: Record<string, unknown>) {
@@ -68,3 +72,13 @@ invalid:
     interface Dictionary {
       [key: string]: unknown;
     }
+  - |
+    export const JsonObject = z.record(z.string(), z.unknown());
+  - |
+    const LooseSchema = z.record(z.string(), z.any());
+  - |
+    const SingleArg = z.record(z.unknown());
+  - |
+    const OptionalHole = z.record(z.string(), z.unknown().optional());
+  - |
+    const PartialHole = z.partialRecord(z.string(), z.unknown());

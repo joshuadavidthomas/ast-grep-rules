@@ -1,0 +1,209 @@
+id: typescript-no-silent-catch
+snapshots:
+  "const body = await frame.locator(\"body\").innerText().catch(() => \"\");\n":
+    labels:
+    - source: frame.locator("body").innerText().catch(() => "")
+      style: primary
+      start: 19
+      end: 68
+    - source: catch
+      style: secondary
+      start: 53
+      end: 58
+    - source: frame.locator("body").innerText().catch
+      style: secondary
+      start: 19
+      end: 58
+    - source: ()
+      style: secondary
+      start: 59
+      end: 61
+    - source: () => ""
+      style: secondary
+      start: 59
+      end: 67
+    - source: () => ""
+      style: secondary
+      start: 59
+      end: 67
+  "const stat = await Deno.stat(file).catch(() => ({ mtime: null }));\n":
+    labels:
+    - source: "Deno.stat(file).catch(() => ({ mtime: null }))"
+      style: primary
+      start: 19
+      end: 65
+    - source: catch
+      style: secondary
+      start: 35
+      end: 40
+    - source: Deno.stat(file).catch
+      style: secondary
+      start: 19
+      end: 40
+    - source: ()
+      style: secondary
+      start: 41
+      end: 43
+    - source: "() => ({ mtime: null })"
+      style: secondary
+      start: 41
+      end: 64
+    - source: "() => ({ mtime: null })"
+      style: secondary
+      start: 41
+      end: 64
+  "const text = await Deno.readTextFile(answerFile).catch(() => \"\");\n":
+    labels:
+    - source: Deno.readTextFile(answerFile).catch(() => "")
+      style: primary
+      start: 19
+      end: 64
+    - source: catch
+      style: secondary
+      start: 49
+      end: 54
+    - source: Deno.readTextFile(answerFile).catch
+      style: secondary
+      start: 19
+      end: 54
+    - source: ()
+      style: secondary
+      start: 55
+      end: 57
+    - source: () => ""
+      style: secondary
+      start: 55
+      end: 63
+    - source: () => ""
+      style: secondary
+      start: 55
+      end: 63
+  "const text = await fetchText().catch((_) => \"\");\n":
+    labels:
+    - source: fetchText().catch((_) => "")
+      style: primary
+      start: 19
+      end: 47
+    - source: catch
+      style: secondary
+      start: 31
+      end: 36
+    - source: fetchText().catch
+      style: secondary
+      start: 19
+      end: 36
+    - source: _
+      style: secondary
+      start: 38
+      end: 39
+    - source: _
+      style: secondary
+      start: 38
+      end: 39
+    - source: (_)
+      style: secondary
+      start: 37
+      end: 40
+    - source: (_) => ""
+      style: secondary
+      start: 37
+      end: 46
+    - source: (_) => ""
+      style: secondary
+      start: 37
+      end: 46
+  "const text = await fetchText().catch((_err) => null);\n":
+    labels:
+    - source: fetchText().catch((_err) => null)
+      style: primary
+      start: 19
+      end: 52
+    - source: catch
+      style: secondary
+      start: 31
+      end: 36
+    - source: fetchText().catch
+      style: secondary
+      start: 19
+      end: 36
+    - source: _err
+      style: secondary
+      start: 38
+      end: 42
+    - source: _err
+      style: secondary
+      start: 38
+      end: 42
+    - source: (_err)
+      style: secondary
+      start: 37
+      end: 43
+    - source: (_err) => null
+      style: secondary
+      start: 37
+      end: 51
+    - source: (_err) => null
+      style: secondary
+      start: 37
+      end: 51
+  "const text = await fetchText().catch(_ => \"\");\n":
+    labels:
+    - source: fetchText().catch(_ => "")
+      style: primary
+      start: 19
+      end: 45
+    - source: catch
+      style: secondary
+      start: 31
+      end: 36
+    - source: fetchText().catch
+      style: secondary
+      start: 19
+      end: 36
+    - source: _
+      style: secondary
+      start: 37
+      end: 38
+    - source: _ => ""
+      style: secondary
+      start: 37
+      end: 44
+    - source: _ => ""
+      style: secondary
+      start: 37
+      end: 44
+  "const text = await fetchText().catch(function () {\n  return \"\";\n});\n":
+    labels:
+    - source: |-
+        fetchText().catch(function () {
+          return "";
+        })
+      style: primary
+      start: 19
+      end: 66
+    - source: catch
+      style: secondary
+      start: 31
+      end: 36
+    - source: fetchText().catch
+      style: secondary
+      start: 19
+      end: 36
+    - source: ()
+      style: secondary
+      start: 46
+      end: 48
+    - source: |-
+        function () {
+          return "";
+        }
+      style: secondary
+      start: 37
+      end: 65
+    - source: |-
+        function () {
+          return "";
+        }
+      style: secondary
+      start: 37
+      end: 65

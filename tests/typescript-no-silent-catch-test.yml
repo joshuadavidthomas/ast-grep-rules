@@ -1,0 +1,30 @@
+id: typescript-no-silent-catch
+valid:
+  - |
+    const text = await Deno.readTextFile(path).catch((error) => {
+      if (error instanceof Deno.errors.NotFound) return "";
+      throw error;
+    });
+  - |
+    const schema = z.string().catch("default");
+  - |
+    const result = await load().catch((err) => handleError(err));
+  - |
+    const result = await load().catch(handleError);
+invalid:
+  - |
+    const text = await Deno.readTextFile(answerFile).catch(() => "");
+  - |
+    const body = await frame.locator("body").innerText().catch(() => "");
+  - |
+    const stat = await Deno.stat(file).catch(() => ({ mtime: null }));
+  - |
+    const text = await fetchText().catch((_) => "");
+  - |
+    const text = await fetchText().catch((_err) => null);
+  - |
+    const text = await fetchText().catch(_ => "");
+  - |
+    const text = await fetchText().catch(function () {
+      return "";
+    });

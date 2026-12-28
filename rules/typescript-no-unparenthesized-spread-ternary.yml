@@ -1,0 +1,21 @@
+id: typescript-no-unparenthesized-spread-ternary
+language: TypeScript
+severity: error
+message: "Parenthesize a ternary expression inside a spread, or build the collection in separate statements."
+note: "Unparenthesized `...cond ? a : b` relies on `...` having lower precedence than `? :` and reads like `(...cond) ? a : b`. Wrap the ternary as `...(cond ? a : b)` or build the array or object in separate statements. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: spread_element
+  has:
+    kind: ternary_expression
+    stopBy: neighbor
+---
+id: typescript-no-unparenthesized-spread-ternary-tsx
+language: Tsx
+severity: error
+message: "Parenthesize a ternary expression inside a spread, or build the collection in separate statements."
+note: "Unparenthesized `...cond ? a : b` relies on `...` having lower precedence than `? :` and reads like `(...cond) ? a : b`. Wrap the ternary as `...(cond ? a : b)` or build the array or object in separate statements. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: spread_element
+  has:
+    kind: ternary_expression
+    stopBy: neighbor

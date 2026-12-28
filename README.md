@@ -324,18 +324,53 @@ The per-lint and per-setting rules are separate so a project can turn off one wi
 
 | Rule | Severity | Reports |
 | --- | --- | --- |
+| [`typescript-no-boolean-number-coercion`](rules/typescript-no-boolean-number-coercion.yml) | error | `Number(...)` calls on syntactically boolean expressions such as `Number(!!a.outcome)` or `Number(a !== b)`. Branch explicitly instead. |
+| [`typescript-no-boolean-number-coercion-tsx`](rules/typescript-no-boolean-number-coercion.yml) | error | The same boolean-to-number coercion check for TSX modules. |
 | [`typescript-no-chained-type-assertions`](rules/typescript-no-chained-type-assertions.yml) | error | Nested `as` or angle-bracket assertions, except chains made only of `const`. Keep the original type or parse unknown input at its boundary. |
 | [`typescript-no-conditional-empty-object-spread`](rules/typescript-no-conditional-empty-object-spread.yml) | error | Object spreads that use `{}` on one side of a ternary to omit a field. Write the property or build the object in later statements. |
+| [`typescript-no-from-entries-assertion`](rules/typescript-no-from-entries-assertion.yml) | error | `Object.fromEntries(Object.entries(...))` combined with an `as` or angle-bracket type assertion, which erases type checking on the rebuilt object. Build the typed object explicitly instead. |
+| [`typescript-no-from-entries-assertion-tsx`](rules/typescript-no-from-entries-assertion.yml) | error | The same `Object.fromEntries` type-assertion check for TSX modules. |
 | [`typescript-no-generic-error-message-helper`](rules/typescript-no-generic-error-message-helper.yml) | error | Helpers that reduce an unknown error to `error.message` or `String(error)`. Preserve the original error and write separate user-facing text. |
-| [`typescript-no-hand-rolled-object-type-guard`](rules/typescript-no-hand-rolled-object-type-guard.yml) | error | Object type predicates over unknown input that rely on `typeof value === "object"`. Parse the expected shape with a schema validator. |
+| [`typescript-no-hand-rolled-object-type-guard`](rules/typescript-no-hand-rolled-object-type-guard.yml) | error | Object type predicates that rely on `typeof value === "object"` or `Object(value) === value`. Parse the expected shape with a schema validator. |
+| [`typescript-no-hand-rolled-object-type-guard-tsx`](rules/typescript-no-hand-rolled-object-type-guard.yml) | error | The same hand-rolled object type guard check for TSX modules. |
+| [`typescript-no-index-plus-one-fallback`](rules/typescript-no-index-plus-one-fallback.yml) | error | `indexOf`, `lastIndexOf`, `findIndex`, or `findLastIndex` combined with `+ 1 \|\| fallback` to treat `-1` as falsy. Check `index >= 0` explicitly. |
+| [`typescript-no-index-plus-one-fallback-tsx`](rules/typescript-no-index-plus-one-fallback.yml) | error | The same `index + 1 \|\| fallback` check for TSX modules. |
+| [`typescript-no-json-stringify-equality`](rules/typescript-no-json-stringify-equality.yml) | error | Equality comparisons between two `JSON.stringify(...)` calls. Compare fields directly or use a deep-equality helper. |
+| [`typescript-no-json-stringify-equality-tsx`](rules/typescript-no-json-stringify-equality.yml) | error | The same `JSON.stringify` equality check for TSX modules. |
+| [`typescript-no-jsx-index-key`](rules/typescript-no-jsx-index-key.yml) | error | JSX `key` attributes set to the array index parameter of `.map()` or `.flatMap()` (directly, via `String(i)`, or as the sole substitution in a template literal). Identify items by a stable key from the element. |
 | [`typescript-no-known-value-widening`](rules/typescript-no-known-value-widening.yml) | error | A written literal, array, object, or function given an explicit `unknown`, `object`, `Record`, or anonymous object type. Keep inference, use `satisfies`, or name the owner type. |
+| [`typescript-no-logical-and-side-effect`](rules/typescript-no-logical-and-side-effect.yml) | error | Standalone `&&` / `\|\|` expression statements, `.forEach()` short-circuit arrows, and expression-body arrows using `&&` for mutating calls or assignments. Use an `if` statement instead. |
+| [`typescript-no-logical-and-side-effect-tsx`](rules/typescript-no-logical-and-side-effect.yml) | error | The same logical-operator side-effect check for TSX modules, keeping JSX `{cond && <Item />}` rendering allowed. |
+| [`typescript-no-multi-declarator`](rules/typescript-no-multi-declarator.yml) | error | Comma-separated multi-variable declarations such as `let a = 1, b = 2;`. Skips `for` loop initializers. Write one declaration per variable. |
+| [`typescript-no-multi-declarator-tsx`](rules/typescript-no-multi-declarator.yml) | error | The same multi-declarator check for TSX modules. |
+| [`typescript-no-mutation-in-array-callback`](rules/typescript-no-mutation-in-array-callback.yml) | error | Assignments, compound assignments, and `++`/`--` inside expression-body callbacks or `return` expressions of `.filter()`, `.map()`, `.some()`, `.every()`, `.find()`, `.findIndex()`, `.findLast()`, `.findLastIndex()`, or `.flatMap()`. Use a loop instead. |
+| [`typescript-no-mutation-in-array-callback-tsx`](rules/typescript-no-mutation-in-array-callback.yml) | error | The same array-callback mutation check for TSX modules, skipping nested event handlers. |
+| [`typescript-no-nested-ternary`](rules/typescript-no-nested-ternary.yml) | error | Nested and chained ternary expressions. Use `if`/`else` statements or a helper function instead. |
+| [`typescript-no-nested-ternary-tsx`](rules/typescript-no-nested-ternary.yml) | error | The same nested ternary check for TSX modules, keeping independent ternaries inside JSX element attributes allowed. |
 | [`typescript-no-object-parameters`](rules/typescript-no-object-parameters.yml) | error | Function parameters typed as `object`. Use the owner type or parse the input at its boundary. |
-| [`typescript-no-record-string-unknown`](rules/typescript-no-record-string-unknown.yml) | error | Dictionary types whose value is `unknown`, `any`, `object`, or `{}`, including index signatures and `Readonly`/`NonNullable` wrappers. Declare the actual value type, or keep the input `unknown` and parse it at the boundary. |
-| [`typescript-no-runtime-typeof`](rules/typescript-no-runtime-typeof.yml) | error | Runtime `typeof` checks. Parse the value into a domain type at the I/O boundary. |
+| [`typescript-no-record-string-unknown`](rules/typescript-no-record-string-unknown.yml) | error | Dictionary types whose value is `unknown`, `any`, `object`, or `{}`, including index signatures, `Readonly`/`NonNullable` wrappers, and `z.record(..., z.unknown() \| z.any())`. Declare the actual value type, or keep the input `unknown` and parse it at the boundary. |
+| [`typescript-no-record-string-unknown-tsx`](rules/typescript-no-record-string-unknown.yml) | error | The same dictionary-hole check for TSX modules. |
+| [`typescript-no-runtime-typeof`](rules/typescript-no-runtime-typeof.yml) | error | Runtime `typeof`, `Object(x) === x` boxing, and `.constructor === String\|Number\|Boolean\|Object\|...` checks. Parse the value into a domain type at the I/O boundary. |
+| [`typescript-no-runtime-typeof-tsx`](rules/typescript-no-runtime-typeof.yml) | error | The same runtime `typeof`, boxing, and `.constructor` check for TSX modules. |
 | [`typescript-no-shape-in-symbol-names`](rules/typescript-no-shape-in-symbol-names.yml) | error | The word `shape` in a TypeScript identifier, except member property accesses such as `Schema.shape`. Name the owner type or the parsed domain value. |
 | [`typescript-no-shape-in-symbol-names-tsx`](rules/typescript-no-shape-in-symbol-names.yml) | error | The same `shape` name check for TSX identifiers, also skipping JSX attribute names such as `<Button shape="square" />`. |
-| [`typescript-no-unknown-parameters`](rules/typescript-no-unknown-parameters.yml) | error | Parameters typed as `unknown`, except a parameter named `cause`. Give the input a named contract or parse it at the I/O boundary. |
+| [`typescript-no-silent-catch`](rules/typescript-no-silent-catch.yml) | error | `.catch()` callbacks with no parameters or an ignored `_`-prefixed parameter that swallow every error. Inspect the error and rethrow unexpected failures. |
+| [`typescript-no-silent-catch-tsx`](rules/typescript-no-silent-catch.yml) | error | The same silent `.catch()` check for TSX modules. |
+| [`typescript-no-sort-for-extremum`](rules/typescript-no-sort-for-extremum.yml) | error | Zero-argument `.sort()` or `.toSorted()` immediately followed by `.at(-1)`, `.at(0)`, or `[0]`. Compute the min or max with `.reduce()`, `Math.min`/`Math.max`, or a helper instead. |
+| [`typescript-no-sort-for-extremum-tsx`](rules/typescript-no-sort-for-extremum.yml) | error | The same `.sort()`-for-extremum check for TSX modules. |
+| [`typescript-no-sparse-array-destructuring`](rules/typescript-no-sparse-array-destructuring.yml) | error | Array destructuring patterns with two or more skipped comma holes. Index the array explicitly or destructure an object. |
+| [`typescript-no-sparse-array-destructuring-tsx`](rules/typescript-no-sparse-array-destructuring.yml) | error | The same sparse array destructuring check for TSX modules. |
+| [`typescript-no-string-literal-split`](rules/typescript-no-string-literal-split.yml) | error | Calling `.split(...)` on a static string or non-interpolated template literal. Write an array or object literal instead. |
+| [`typescript-no-string-literal-split-tsx`](rules/typescript-no-string-literal-split.yml) | error | The same string-literal `.split(...)` check for TSX modules. |
+| [`typescript-no-tuple-packed-declarations`](rules/typescript-no-tuple-packed-declarations.yml) | error | Array destructuring declarations initialized from an array literal without spreads, such as `const [a, b] = [exprA, exprB]`. Declare each variable separately. |
+| [`typescript-no-tuple-packed-declarations-tsx`](rules/typescript-no-tuple-packed-declarations.yml) | error | The same tuple-packed declaration check for TSX modules. |
+| [`typescript-no-unary-plus`](rules/typescript-no-unary-plus.yml) | error | Unary `+` coercion on non-numeric-literal expressions. Use `Number(...)` or `.getTime()` instead. |
+| [`typescript-no-unary-plus-tsx`](rules/typescript-no-unary-plus.yml) | error | The same unary `+` coercion check for TSX modules. |
+| [`typescript-no-unknown-parameters`](rules/typescript-no-unknown-parameters.yml) | error | Parameters typed as `unknown` or `Type[string]` (including unions), except a parameter named `cause`. Give the input a named contract or parse it at the I/O boundary. |
+| [`typescript-no-unknown-parameters-tsx`](rules/typescript-no-unknown-parameters.yml) | error | The same `unknown` and `Type[string]` parameter check for TSX modules. |
 | [`typescript-no-unknown-type-aliases`](rules/typescript-no-unknown-type-aliases.yml) | error | Type aliases that only rename `unknown`. Keep `unknown` visible or replace it with the parsed owner type. |
+| [`typescript-no-unparenthesized-spread-ternary`](rules/typescript-no-unparenthesized-spread-ternary.yml) | error | Spread elements applied directly to an unparenthesized ternary expression (`...cond ? a : b`). Parenthesize the ternary or build the collection in separate statements. |
+| [`typescript-no-unparenthesized-spread-ternary-tsx`](rules/typescript-no-unparenthesized-spread-ternary.yml) | error | The same unparenthesized spread-ternary check for TSX modules. |
 | [`typescript-no-widen-then-assert`](rules/typescript-no-widen-then-assert.yml) | error | A local `const` widened to `unknown`, `any`, `object`, or `Record<..., unknown>` and later asserted to a narrower type. Keep the precise type, or parse unknown input once at the boundary. |
 
 ### Swift
@@ -362,6 +397,12 @@ A few rules overlap with [SwiftLint](https://github.com/realm/SwiftLint) but mat
 | [`swift-no-print-changes`](rules/swift-no-print-changes.yml) | error | Leftover `Self._printChanges()` and `Self._logChanges()` debugging calls. |
 | [`swift-no-single-parameter-on-change`](rules/swift-no-single-parameter-on-change.yml) | error | The deprecated one-parameter `onChange(of:perform:)`. Use the zero- or two-parameter closure. |
 | [`swift-no-unstable-view-id`](rules/swift-no-unstable-view-id.yml) | error | `.id()` given `UUID()`, `Date()`, `.now`, or a random value, which recreates the view on every update. Pass a stable identifier. |
+
+### Python
+
+| Rule | Severity | Reports |
+| --- | --- | --- |
+| [`python-no-read-bytes-slice`](rules/python-no-read-bytes-slice.yml) | error | Prefix slices such as `path.read_bytes()[:4]`, `path.read_text()[:100]`, or `f.read()[:4]` that read an entire file into memory just to inspect leading bytes or characters. Open the file and call `f.read(n)` instead. Skips suffix slices (`[4:]`) and trailing trims (`[:-1]`). |
 
 ### Django
 

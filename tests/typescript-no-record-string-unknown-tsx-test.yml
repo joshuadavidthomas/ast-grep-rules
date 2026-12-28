@@ -1,0 +1,15 @@
+id: typescript-no-record-string-unknown-tsx
+valid:
+  - |
+    const counts: Record<string, number> = {};
+    const view = <span>{counts.a}</span>;
+  - |
+    const Fields = z.record(z.string(), z.string());
+invalid:
+  - |
+    function Panel(props: Record<string, unknown>) {
+      return <div>{String(props.id)}</div>;
+    }
+  - |
+    const JsonObject = z.record(z.string(), z.unknown());
+    const view = <div />;

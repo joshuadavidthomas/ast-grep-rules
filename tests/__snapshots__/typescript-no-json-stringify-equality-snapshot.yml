@@ -1,0 +1,26 @@
+id: typescript-no-json-stringify-equality
+snapshots:
+  "const changed = JSON.stringify(prev) !== JSON.stringify(next);\n":
+    labels:
+    - source: JSON.stringify(prev) !== JSON.stringify(next)
+      style: primary
+      start: 16
+      end: 61
+  "const loose = JSON.stringify(a) == JSON.stringify(b);\n":
+    labels:
+    - source: JSON.stringify(a) == JSON.stringify(b)
+      style: primary
+      start: 14
+      end: 52
+  "const pretty = JSON.stringify(a, null, 2) === JSON.stringify(b, null, 2);\n":
+    labels:
+    - source: JSON.stringify(a, null, 2) === JSON.stringify(b, null, 2)
+      style: primary
+      start: 15
+      end: 72
+  "const same = JSON.stringify(Statement.parse(s)) === JSON.stringify(args.statement);\n":
+    labels:
+    - source: JSON.stringify(Statement.parse(s)) === JSON.stringify(args.statement)
+      style: primary
+      start: 13
+      end: 82

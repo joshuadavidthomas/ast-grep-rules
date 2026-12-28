@@ -1,0 +1,101 @@
+id: typescript-no-sort-for-extremum
+language: TypeScript
+severity: error
+message: "Do not call .sort() just to take the first or last element; compute the min or max with .reduce() or a helper instead."
+note: "Zero-argument `.sort()` sorts lexicographically as UTF-16 strings, mutates the array in place, and runs in O(n log n) time just to find an extremum. Use `Math.min`/`Math.max` for numbers, `.reduce()` or a named helper such as `latest()`/`earliest()` for strings and timestamps. Slicing a k-th element such as `.sort().at(-limit)` or calling `.sort(comparator)` is not reported. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  zero-arg-sort:
+    kind: call_expression
+    all:
+      - has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(sort|toSorted)$"
+      - has:
+          field: arguments
+          regex: "^\\(\\s*\\)$"
+rule:
+  any:
+    - kind: call_expression
+      all:
+        - has:
+            field: function
+            kind: member_expression
+            all:
+              - has:
+                  field: object
+                  matches: zero-arg-sort
+              - has:
+                  field: property
+                  kind: property_identifier
+                  regex: "^at$"
+        - has:
+            field: arguments
+            has:
+              any:
+                - kind: number
+                  regex: "^0$"
+                - pattern: "-1"
+    - kind: subscript_expression
+      all:
+        - has:
+            field: object
+            matches: zero-arg-sort
+        - has:
+            field: index
+            kind: number
+            regex: "^0$"
+---
+id: typescript-no-sort-for-extremum-tsx
+language: Tsx
+severity: error
+message: "Do not call .sort() just to take the first or last element; compute the min or max with .reduce() or a helper instead."
+note: "Zero-argument `.sort()` sorts lexicographically as UTF-16 strings, mutates the array in place, and runs in O(n log n) time just to find an extremum. Use `Math.min`/`Math.max` for numbers, `.reduce()` or a named helper such as `latest()`/`earliest()` for strings and timestamps. Slicing a k-th element such as `.sort().at(-limit)` or calling `.sort(comparator)` is not reported. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  zero-arg-sort:
+    kind: call_expression
+    all:
+      - has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(sort|toSorted)$"
+      - has:
+          field: arguments
+          regex: "^\\(\\s*\\)$"
+rule:
+  any:
+    - kind: call_expression
+      all:
+        - has:
+            field: function
+            kind: member_expression
+            all:
+              - has:
+                  field: object
+                  matches: zero-arg-sort
+              - has:
+                  field: property
+                  kind: property_identifier
+                  regex: "^at$"
+        - has:
+            field: arguments
+            has:
+              any:
+                - kind: number
+                  regex: "^0$"
+                - pattern: "-1"
+    - kind: subscript_expression
+      all:
+        - has:
+            field: object
+            matches: zero-arg-sort
+        - has:
+            field: index
+            kind: number
+            regex: "^0$"

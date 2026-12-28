@@ -1,9 +1,19 @@
 id: typescript-no-hand-rolled-object-type-guard
 snapshots:
-  ? |
-    const isRecord = (value: unknown): value is Record<string, unknown> =>
-      value !== null && typeof value === "object" && !Array.isArray(value);
-  : labels:
+  "const isPayload = (value: JsonValue): value is Payload =>\n  value !== null && typeof value === \"object\";\n":
+    labels:
+    - source: |-
+        const isPayload = (value: JsonValue): value is Payload =>
+          value !== null && typeof value === "object";
+      style: primary
+      start: 0
+      end: 104
+    - source: typeof value === "object"
+      style: secondary
+      start: 78
+      end: 103
+  "const isRecord = (value: unknown): value is Record<string, unknown> =>\n  value !== null && typeof value === \"object\" && !Array.isArray(value);\n":
+    labels:
     - source: |-
         const isRecord = (value: unknown): value is Record<string, unknown> =>
           value !== null && typeof value === "object" && !Array.isArray(value);
@@ -14,11 +24,8 @@ snapshots:
       style: secondary
       start: 91
       end: 116
-  ? |
-    const isRecord = (value: unknown): value is Record<string, unknown> => {
-      return value !== null && typeof value === 'object' && !Array.isArray(value);
-    };
-  : labels:
+  "const isRecord = (value: unknown): value is Record<string, unknown> => {\n  return value !== null && typeof value === 'object' && !Array.isArray(value);\n};\n":
+    labels:
     - source: |-
         const isRecord = (value: unknown): value is Record<string, unknown> => {
           return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -30,11 +37,8 @@ snapshots:
       style: secondary
       start: 100
       end: 125
-  ? |
-    const isRecordLike = (value: unknown): value is Record<string, string> => {
-      return value !== null && typeof value === 'object' && !Array.isArray(value);
-    };
-  : labels:
+  "const isRecordLike = (value: unknown): value is Record<string, string> => {\n  return value !== null && typeof value === 'object' && !Array.isArray(value);\n};\n":
+    labels:
     - source: |-
         const isRecordLike = (value: unknown): value is Record<string, string> => {
           return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -46,11 +50,34 @@ snapshots:
       style: secondary
       start: 103
       end: 128
-  ? |
-    function isObject(value: unknown): value is object {
-      return value !== null && typeof value === 'object';
-    }
-  : labels:
+  "export const isRecord = (value: JsonValue): value is JsonRecord =>\n  value !== null && value !== undefined && Object(value) === value &&\n  !Array.isArray(value);\n":
+    labels:
+    - source: |-
+        const isRecord = (value: JsonValue): value is JsonRecord =>
+          value !== null && value !== undefined && Object(value) === value &&
+          !Array.isArray(value);
+      style: primary
+      start: 7
+      end: 161
+    - source: Object(value) === value
+      style: secondary
+      start: 110
+      end: 133
+  "function isJsonRecord(value: JsonValue): value is JsonRecord {\n  return value !== null && Object(value) === value && !Array.isArray(value);\n}\n":
+    labels:
+    - source: |-
+        function isJsonRecord(value: JsonValue): value is JsonRecord {
+          return value !== null && Object(value) === value && !Array.isArray(value);
+        }
+      style: primary
+      start: 0
+      end: 141
+    - source: Object(value) === value
+      style: secondary
+      start: 90
+      end: 113
+  "function isObject(value: unknown): value is object {\n  return value !== null && typeof value === 'object';\n}\n":
+    labels:
     - source: |-
         function isObject(value: unknown): value is object {
           return value !== null && typeof value === 'object';
@@ -62,11 +89,8 @@ snapshots:
       style: secondary
       start: 80
       end: 105
-  ? |
-    function isRecord(value: unknown): value is Record<string, unknown> {
-      return value !== null && typeof value === 'object' && !Array.isArray(value);
-    }
-  : labels:
+  "function isRecord(value: unknown): value is Record<string, unknown> {\n  return value !== null && typeof value === 'object' && !Array.isArray(value);\n}\n":
+    labels:
     - source: |-
         function isRecord(value: unknown): value is Record<string, unknown> {
           return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -78,11 +102,8 @@ snapshots:
       style: secondary
       start: 97
       end: 122
-  ? |
-    function isUnknownRecord(input: unknown): input is Record<string, unknown> {
-      return input !== null && typeof input === "object" && !Array.isArray(input);
-    }
-  : labels:
+  "function isUnknownRecord(input: unknown): input is Record<string, unknown> {\n  return input !== null && typeof input === \"object\" && !Array.isArray(input);\n}\n":
+    labels:
     - source: |-
         function isUnknownRecord(input: unknown): input is Record<string, unknown> {
           return input !== null && typeof input === "object" && !Array.isArray(input);
@@ -94,16 +115,8 @@ snapshots:
       style: secondary
       start: 104
       end: 129
-  ? |
-    function isUser(value: unknown): value is User {
-      return (
-        value !== null &&
-        typeof value === 'object' &&
-        'id' in value &&
-        typeof value.id === 'string'
-      );
-    }
-  : labels:
+  "function isUser(value: unknown): value is User {\n  return (\n    value !== null &&\n    typeof value === 'object' &&\n    'id' in value &&\n    typeof value.id === 'string'\n  );\n}\n":
+    labels:
     - source: |-
         function isUser(value: unknown): value is User {
           return (

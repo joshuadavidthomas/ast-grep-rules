@@ -1,0 +1,319 @@
+id: typescript-no-jsx-index-key
+snapshots:
+  "const view = (\n  <ul>\n    {items.map(function (item, idx) {\n      return <li key={idx}>{item}</li>;\n    })}\n  </ul>\n);\n":
+    labels:
+    - source: key={idx}
+      style: primary
+      start: 77
+      end: 86
+    - source: key
+      style: secondary
+      start: 77
+      end: 80
+    - source: idx
+      style: secondary
+      start: 82
+      end: 85
+    - source: "{idx}"
+      style: secondary
+      start: 81
+      end: 86
+    - source: map
+      style: secondary
+      start: 33
+      end: 36
+    - source: items.map
+      style: secondary
+      start: 27
+      end: 36
+    - source: |-
+        items.map(function (item, idx) {
+              return <li key={idx}>{item}</li>;
+            })
+      style: secondary
+      start: 27
+      end: 106
+    - source: |-
+        (function (item, idx) {
+              return <li key={idx}>{item}</li>;
+            })
+      style: secondary
+      start: 36
+      end: 106
+    - source: idx
+      style: secondary
+      start: 53
+      end: 56
+    - source: idx
+      style: secondary
+      start: 53
+      end: 56
+    - source: idx
+      style: secondary
+      start: 53
+      end: 56
+    - source: |-
+        function (item, idx) {
+              return <li key={idx}>{item}</li>;
+            }
+      style: secondary
+      start: 37
+      end: 105
+  "const view = <ul>{events.map((event, i) => <EventView key={i} event={event} />)}</ul>;\n":
+    labels:
+    - source: key={i}
+      style: primary
+      start: 54
+      end: 61
+    - source: key
+      style: secondary
+      start: 54
+      end: 57
+    - source: i
+      style: secondary
+      start: 59
+      end: 60
+    - source: "{i}"
+      style: secondary
+      start: 58
+      end: 61
+    - source: map
+      style: secondary
+      start: 25
+      end: 28
+    - source: events.map
+      style: secondary
+      start: 18
+      end: 28
+    - source: events.map((event, i) => <EventView key={i} event={event} />)
+      style: secondary
+      start: 18
+      end: 79
+    - source: ((event, i) => <EventView key={i} event={event} />)
+      style: secondary
+      start: 28
+      end: 79
+    - source: i
+      style: secondary
+      start: 37
+      end: 38
+    - source: i
+      style: secondary
+      start: 37
+      end: 38
+    - source: i
+      style: secondary
+      start: 37
+      end: 38
+    - source: (event, i) => <EventView key={i} event={event} />
+      style: secondary
+      start: 29
+      end: 78
+  "const view = <ul>{items.flatMap((item, i) => [<Row key={i} item={item} />])}</ul>;\n":
+    labels:
+    - source: key={i}
+      style: primary
+      start: 51
+      end: 58
+    - source: key
+      style: secondary
+      start: 51
+      end: 54
+    - source: i
+      style: secondary
+      start: 56
+      end: 57
+    - source: "{i}"
+      style: secondary
+      start: 55
+      end: 58
+    - source: flatMap
+      style: secondary
+      start: 24
+      end: 31
+    - source: items.flatMap
+      style: secondary
+      start: 18
+      end: 31
+    - source: items.flatMap((item, i) => [<Row key={i} item={item} />])
+      style: secondary
+      start: 18
+      end: 75
+    - source: ((item, i) => [<Row key={i} item={item} />])
+      style: secondary
+      start: 31
+      end: 75
+    - source: i
+      style: secondary
+      start: 39
+      end: 40
+    - source: i
+      style: secondary
+      start: 39
+      end: 40
+    - source: i
+      style: secondary
+      start: 39
+      end: 40
+    - source: (item, i) => [<Row key={i} item={item} />]
+      style: secondary
+      start: 32
+      end: 74
+  "const view = <ul>{items.map((_, idx) => <Row key={String(idx)} />)}</ul>;\n":
+    labels:
+    - source: key={String(idx)}
+      style: primary
+      start: 45
+      end: 62
+    - source: key
+      style: secondary
+      start: 45
+      end: 48
+    - source: String(idx)
+      style: secondary
+      start: 50
+      end: 61
+    - source: "{String(idx)}"
+      style: secondary
+      start: 49
+      end: 62
+    - source: map
+      style: secondary
+      start: 24
+      end: 27
+    - source: items.map
+      style: secondary
+      start: 18
+      end: 27
+    - source: items.map((_, idx) => <Row key={String(idx)} />)
+      style: secondary
+      start: 18
+      end: 66
+    - source: ((_, idx) => <Row key={String(idx)} />)
+      style: secondary
+      start: 27
+      end: 66
+    - source: idx
+      style: secondary
+      start: 32
+      end: 35
+    - source: idx
+      style: secondary
+      start: 32
+      end: 35
+    - source: idx
+      style: secondary
+      start: 32
+      end: 35
+    - source: (_, idx) => <Row key={String(idx)} />
+      style: secondary
+      start: 28
+      end: 65
+  "const view = <ul>{items.map((item, i) => <li key={`row-${i}`}>{item}</li>)}</ul>;\n":
+    labels:
+    - source: key={`row-${i}`}
+      style: primary
+      start: 45
+      end: 61
+    - source: key
+      style: secondary
+      start: 45
+      end: 48
+    - source: i
+      style: secondary
+      start: 57
+      end: 58
+    - source: ${i}
+      style: secondary
+      start: 55
+      end: 59
+    - source: "`row-${i}`"
+      style: secondary
+      start: 50
+      end: 60
+    - source: "{`row-${i}`}"
+      style: secondary
+      start: 49
+      end: 61
+    - source: map
+      style: secondary
+      start: 24
+      end: 27
+    - source: items.map
+      style: secondary
+      start: 18
+      end: 27
+    - source: items.map((item, i) => <li key={`row-${i}`}>{item}</li>)
+      style: secondary
+      start: 18
+      end: 74
+    - source: ((item, i) => <li key={`row-${i}`}>{item}</li>)
+      style: secondary
+      start: 27
+      end: 74
+    - source: i
+      style: secondary
+      start: 35
+      end: 36
+    - source: i
+      style: secondary
+      start: 35
+      end: 36
+    - source: i
+      style: secondary
+      start: 35
+      end: 36
+    - source: (item, i) => <li key={`row-${i}`}>{item}</li>
+      style: secondary
+      start: 28
+      end: 73
+  "const view = <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>;\n":
+    labels:
+    - source: key={index}
+      style: primary
+      start: 49
+      end: 60
+    - source: key
+      style: secondary
+      start: 49
+      end: 52
+    - source: index
+      style: secondary
+      start: 54
+      end: 59
+    - source: "{index}"
+      style: secondary
+      start: 53
+      end: 60
+    - source: map
+      style: secondary
+      start: 24
+      end: 27
+    - source: items.map
+      style: secondary
+      start: 18
+      end: 27
+    - source: items.map((item, index) => <li key={index}>{item}</li>)
+      style: secondary
+      start: 18
+      end: 73
+    - source: ((item, index) => <li key={index}>{item}</li>)
+      style: secondary
+      start: 27
+      end: 73
+    - source: index
+      style: secondary
+      start: 35
+      end: 40
+    - source: index
+      style: secondary
+      start: 35
+      end: 40
+    - source: index
+      style: secondary
+      start: 35
+      end: 40
+    - source: (item, index) => <li key={index}>{item}</li>
+      style: secondary
+      start: 28
+      end: 72

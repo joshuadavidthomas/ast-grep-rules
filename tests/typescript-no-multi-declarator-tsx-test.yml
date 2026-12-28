@@ -1,0 +1,12 @@
+id: typescript-no-multi-declarator-tsx
+valid:
+  - |
+    const a = 1;
+    const b = 2;
+    const view = <div>{a + b}</div>;
+  - |
+    for (let i = 0, j = 10; i < j; i++, j--) {}
+invalid:
+  - |
+    let start = 0, end = 10;
+    const view = <div>{start + end}</div>;

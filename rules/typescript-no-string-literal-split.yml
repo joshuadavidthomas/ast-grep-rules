@@ -1,0 +1,61 @@
+id: typescript-no-string-literal-split
+language: TypeScript
+severity: error
+message: "Do not split a string literal into an array; write an array or object literal instead."
+note: "Splitting a hard-coded string hides the data structure, breaks search for individual entries, and parses static data at runtime. Write a plain array or object literal instead. Interpolated template strings are allowed. For a deliberate exception (such as testing a delimiter helper), suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  static-string:
+    any:
+      - kind: string
+      - kind: template_string
+        not:
+          has:
+            kind: template_substitution
+            stopBy: end
+      - kind: parenthesized_expression
+        has:
+          matches: static-string
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: member_expression
+    all:
+      - has:
+          field: object
+          matches: static-string
+      - has:
+          field: property
+          kind: property_identifier
+          regex: "^split$"
+---
+id: typescript-no-string-literal-split-tsx
+language: Tsx
+severity: error
+message: "Do not split a string literal into an array; write an array or object literal instead."
+note: "Splitting a hard-coded string hides the data structure, breaks search for individual entries, and parses static data at runtime. Write a plain array or object literal instead. Interpolated template strings are allowed. For a deliberate exception (such as testing a delimiter helper), suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  static-string:
+    any:
+      - kind: string
+      - kind: template_string
+        not:
+          has:
+            kind: template_substitution
+            stopBy: end
+      - kind: parenthesized_expression
+        has:
+          matches: static-string
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: member_expression
+    all:
+      - has:
+          field: object
+          matches: static-string
+      - has:
+          field: property
+          kind: property_identifier
+          regex: "^split$"

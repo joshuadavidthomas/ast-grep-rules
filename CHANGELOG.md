@@ -18,6 +18,35 @@ and this project attempts to adhere to [Semantic Versioning](https://semver.org/
 
 ## [Unreleased]
 
+### Added
+
+- TypeScript and TSX readability, code-golf, and type-safety rules (each with a `-tsx` companion except the TSX-only JSX key rule):
+  - `typescript-no-string-literal-split` reports `.split(...)` called on static string and non-interpolated template literals.
+  - `typescript-no-tuple-packed-declarations` reports array destructuring declarations initialized from array literals without spreads (skipping swap reassignments).
+  - `typescript-no-nested-ternary` reports nested and chained ternary expressions (skipping independent ternaries inside JSX attributes or nested callbacks).
+  - `typescript-no-unary-plus` reports unary `+` coercion on non-numeric-literal expressions.
+  - `typescript-no-boolean-number-coercion` reports `Number(...)` calls on syntactically boolean expressions.
+  - `typescript-no-unparenthesized-spread-ternary` reports unparenthesized `...cond ? a : b` spread elements.
+  - `typescript-no-multi-declarator` reports comma-separated multi-variable declarations outside `for` loop initializers.
+  - `typescript-no-mutation-in-array-callback` reports assignments, compound assignments, and `++`/`--` inside expression-body callbacks or `return` expressions of `.filter()`, `.map()`, `.some()`, `.every()`, `.find()`, `.findIndex()`, `.findLast()`, `.findLastIndex()`, and `.flatMap()`.
+  - `typescript-no-logical-and-side-effect` reports standalone `&&`/`||` expression statements, `.forEach()` short-circuit arrows, and expression-body arrows using `&&` for mutating calls or assignments.
+  - `typescript-no-sparse-array-destructuring` reports array destructuring patterns with two or more skipped comma holes.
+  - `typescript-no-json-stringify-equality` reports equality checks comparing two `JSON.stringify(...)` calls.
+  - `typescript-no-silent-catch` reports `.catch()` callbacks with no parameters or an ignored `_`-prefixed parameter.
+  - `typescript-no-jsx-index-key` reports JSX `key` attributes set to the index parameter of `.map()` or `.flatMap()`.
+  - `typescript-no-index-plus-one-fallback` reports `indexOf`, `lastIndexOf`, `findIndex`, and `findLastIndex` combined with `+ 1 || fallback`.
+  - `typescript-no-sort-for-extremum` reports zero-argument `.sort()` or `.toSorted()` immediately followed by `.at(-1)`, `.at(0)`, or `[0]`.
+  - `typescript-no-from-entries-assertion` reports `Object.fromEntries(Object.entries(...))` combined with an `as` or angle-bracket type assertion.
+- TSX companion rules (`-tsx`) for `typescript-no-runtime-typeof`, `typescript-no-hand-rolled-object-type-guard`, `typescript-no-record-string-unknown`, and `typescript-no-unknown-parameters`.
+- Python rule `python-no-read-bytes-slice`, which reports prefix slices on `.read_bytes()`, `.read_text()`, and zero-argument `.read()` calls.
+
+### Changed
+
+- `typescript-no-runtime-typeof` (and `-tsx`) now also reports `Object(x) === x` / `Object(x) !== x` boxing checks and `.constructor === String|Number|Boolean|Object|Array|Symbol|BigInt|Function` checks.
+- `typescript-no-hand-rolled-object-type-guard` (and `-tsx`) now matches object type predicates with any parameter type annotation (not only `unknown`) and also reports `Object(value) === value` boxing checks.
+- `typescript-no-record-string-unknown` (and `-tsx`) now also reports Zod `z.record`, `z.partialRecord`, and `z.looseRecord` calls whose value schema is `z.unknown()` or `z.any()` (including `.optional()`, `.nullable()`, `.nullish()`, `.readonly()`, `.default()`, and `.describe()` wrappers).
+- `typescript-no-unknown-parameters` (and `-tsx`) now also reports indexed dictionary parameter types such as `JsonRecord[string]` and unions containing `unknown` or `Type[string]`.
+
 ## [0.14.0]
 
 ### Fixed

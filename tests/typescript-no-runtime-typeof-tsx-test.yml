@@ -1,0 +1,18 @@
+id: typescript-no-runtime-typeof-tsx
+valid:
+  - |
+    type Kind = typeof value;
+    const view = <div />;
+  - |
+    const keys = Object.keys(value);
+    const view = <span>{keys.length}</span>;
+invalid:
+  - |
+    const now = typeof change === "function" ? change(old) : change;
+    const view = <span>{now}</span>;
+  - |
+    const isObj = Object(value) === value;
+    const view = <div />;
+  - |
+    const isStr = value.constructor === String;
+    const view = <div />;

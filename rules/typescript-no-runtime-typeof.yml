@@ -1,10 +1,99 @@
 id: typescript-no-runtime-typeof
 language: TypeScript
 severity: error
-message: "Do not use runtime typeof checks; parse the value into a domain type at the I/O boundary."
-note: "typeof only sorts a value into a JavaScript category. It does not prove the expected contract. Decode external data with a schema at the boundary where it entered the program."
+message: "Do not use runtime typeof, Object() boxing, or .constructor checks; parse the value into a domain type at the I/O boundary."
+note: "typeof, Object(value) === value, and value.constructor === String only sort a value into a JavaScript category. They do not prove the expected contract. Decode external data with a schema at the boundary where it entered the program. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  primitive-constructor:
+    kind: identifier
+    regex: "^(String|Number|Boolean|Object|Array|Symbol|BigInt|Function)$"
+  constructor-access:
+    kind: member_expression
+    has:
+      field: property
+      kind: property_identifier
+      regex: "^constructor$"
 rule:
-  kind: unary_expression
-  has:
-    field: operator
-    regex: "^typeof$"
+  any:
+    - kind: unary_expression
+      has:
+        field: operator
+        regex: "^typeof$"
+    - pattern: Object($X) === $X
+    - pattern: Object($X) !== $X
+    - pattern: Object($X) == $X
+    - pattern: Object($X) != $X
+    - pattern: $X === Object($X)
+    - pattern: $X !== Object($X)
+    - pattern: $X == Object($X)
+    - pattern: $X != Object($X)
+    - kind: binary_expression
+      all:
+        - has:
+            field: operator
+            regex: "^(===|!==|==|!=)$"
+        - any:
+            - all:
+                - has:
+                    field: left
+                    matches: constructor-access
+                - has:
+                    field: right
+                    matches: primitive-constructor
+            - all:
+                - has:
+                    field: left
+                    matches: primitive-constructor
+                - has:
+                    field: right
+                    matches: constructor-access
+---
+id: typescript-no-runtime-typeof-tsx
+language: Tsx
+severity: error
+message: "Do not use runtime typeof, Object() boxing, or .constructor checks; parse the value into a domain type at the I/O boundary."
+note: "typeof, Object(value) === value, and value.constructor === String only sort a value into a JavaScript category. They do not prove the expected contract. Decode external data with a schema at the boundary where it entered the program. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  primitive-constructor:
+    kind: identifier
+    regex: "^(String|Number|Boolean|Object|Array|Symbol|BigInt|Function)$"
+  constructor-access:
+    kind: member_expression
+    has:
+      field: property
+      kind: property_identifier
+      regex: "^constructor$"
+rule:
+  any:
+    - kind: unary_expression
+      has:
+        field: operator
+        regex: "^typeof$"
+    - pattern: Object($X) === $X
+    - pattern: Object($X) !== $X
+    - pattern: Object($X) == $X
+    - pattern: Object($X) != $X
+    - pattern: $X === Object($X)
+    - pattern: $X !== Object($X)
+    - pattern: $X == Object($X)
+    - pattern: $X != Object($X)
+    - kind: binary_expression
+      all:
+        - has:
+            field: operator
+            regex: "^(===|!==|==|!=)$"
+        - any:
+            - all:
+                - has:
+                    field: left
+                    matches: constructor-access
+                - has:
+                    field: right
+                    matches: primitive-constructor
+            - all:
+                - has:
+                    field: left
+                    matches: primitive-constructor
+                - has:
+                    field: right
+                    matches: constructor-access

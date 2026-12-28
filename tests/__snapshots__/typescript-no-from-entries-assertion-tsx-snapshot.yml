@@ -1,0 +1,30 @@
+id: typescript-no-from-entries-assertion-tsx
+snapshots:
+  "const props = Object.fromEntries(\n  Object.entries(raw).filter(([, v]) => v !== undefined),\n) as Props;\nconst view = <Card {...props} />;\n":
+    labels:
+    - source: |-
+        Object.fromEntries(
+          Object.entries(raw).filter(([, v]) => v !== undefined),
+        ) as Props
+      style: primary
+      start: 14
+      end: 102
+    - source: Object.fromEntries
+      style: secondary
+      start: 14
+      end: 32
+    - source: Object.entries(raw)
+      style: secondary
+      start: 36
+      end: 55
+    - source: Object.entries(raw)
+      style: secondary
+      start: 36
+      end: 55
+    - source: |-
+        Object.fromEntries(
+          Object.entries(raw).filter(([, v]) => v !== undefined),
+        )
+      style: secondary
+      start: 14
+      end: 93

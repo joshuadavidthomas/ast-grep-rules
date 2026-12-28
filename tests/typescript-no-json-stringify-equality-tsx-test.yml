@@ -1,0 +1,8 @@
+id: typescript-no-json-stringify-equality-tsx
+valid:
+  - |
+    const view = <pre>{JSON.stringify(data, null, 2)}</pre>;
+invalid:
+  - |
+    const same = JSON.stringify(prev) === JSON.stringify(next);
+    const view = <span>{same ? "Same" : "Changed"}</span>;

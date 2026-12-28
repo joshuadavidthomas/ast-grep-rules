@@ -1,0 +1,122 @@
+id: typescript-no-logical-and-side-effect
+snapshots:
+  "const add = (key: string, value?: string | number) =>\n  value !== undefined && url.searchParams.set(key, String(value));\n":
+    labels:
+    - source: |-
+        (key: string, value?: string | number) =>
+          value !== undefined && url.searchParams.set(key, String(value))
+      style: primary
+      start: 12
+      end: 119
+    - source: "&&"
+      style: secondary
+      start: 76
+      end: 78
+    - source: set
+      style: secondary
+      start: 96
+      end: 99
+    - source: url.searchParams.set
+      style: secondary
+      start: 79
+      end: 99
+    - source: url.searchParams.set(key, String(value))
+      style: secondary
+      start: 79
+      end: 119
+    - source: value !== undefined && url.searchParams.set(key, String(value))
+      style: secondary
+      start: 56
+      end: 119
+  "const add = (who: string | null | undefined) => who && found.add(who);\n":
+    labels:
+    - source: "(who: string | null | undefined) => who && found.add(who)"
+      style: primary
+      start: 12
+      end: 69
+    - source: "&&"
+      style: secondary
+      start: 52
+      end: 54
+    - source: add
+      style: secondary
+      start: 61
+      end: 64
+    - source: found.add
+      style: secondary
+      start: 55
+      end: 64
+    - source: found.add(who)
+      style: secondary
+      start: 55
+      end: 69
+    - source: who && found.add(who)
+      style: secondary
+      start: 48
+      end: 69
+  "const record = (x?: number) => x !== undefined && (total += x);\n":
+    labels:
+    - source: "(x?: number) => x !== undefined && (total += x)"
+      style: primary
+      start: 15
+      end: 62
+    - source: "&&"
+      style: secondary
+      start: 47
+      end: 49
+    - source: total += x
+      style: secondary
+      start: 51
+      end: 61
+    - source: (total += x)
+      style: secondary
+      start: 50
+      end: 62
+    - source: x !== undefined && (total += x)
+      style: secondary
+      start: 31
+      end: 62
+  "items.forEach((item) => item.ok && save(item));\n":
+    labels:
+    - source: (item) => item.ok && save(item)
+      style: primary
+      start: 14
+      end: 45
+    - source: forEach
+      style: secondary
+      start: 6
+      end: 13
+    - source: items.forEach
+      style: secondary
+      start: 0
+      end: 13
+    - source: items.forEach((item) => item.ok && save(item))
+      style: secondary
+      start: 0
+      end: 46
+    - source: ((item) => item.ok && save(item))
+      style: secondary
+      start: 13
+      end: 46
+    - source: "&&"
+      style: secondary
+      start: 32
+      end: 34
+    - source: item.ok && save(item)
+      style: secondary
+      start: 24
+      end: 45
+  "ready && run(task);\n":
+    labels:
+    - source: ready && run(task);
+      style: primary
+      start: 0
+      end: 19
+    - source: "&&"
+      style: secondary
+      start: 6
+      end: 8
+    - source: ready && run(task)
+      style: secondary
+      start: 0
+      end: 18

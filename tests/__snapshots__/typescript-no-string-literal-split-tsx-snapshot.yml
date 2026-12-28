@@ -1,0 +1,38 @@
+id: typescript-no-string-literal-split-tsx
+snapshots:
+  "const parts = `one|two`.split(\"|\");\n":
+    labels:
+    - source: "`one|two`.split(\"|\")"
+      style: primary
+      start: 14
+      end: 34
+    - source: "`one|two`"
+      style: secondary
+      start: 14
+      end: 23
+    - source: split
+      style: secondary
+      start: 24
+      end: 29
+    - source: "`one|two`.split"
+      style: secondary
+      start: 14
+      end: 29
+  "const view = <ul>{\"a b c\".split(\" \").map((x) => <li key={x}>{x}</li>)}</ul>;\n":
+    labels:
+    - source: "\"a b c\".split(\" \")"
+      style: primary
+      start: 18
+      end: 36
+    - source: "\"a b c\""
+      style: secondary
+      start: 18
+      end: 25
+    - source: split
+      style: secondary
+      start: 26
+      end: 31
+    - source: "\"a b c\".split"
+      style: secondary
+      start: 18
+      end: 31

@@ -1,0 +1,10 @@
+id: typescript-no-boolean-number-coercion-tsx
+valid:
+  - |
+    const view = <span>{Number(raw)}</span>;
+invalid:
+  - |
+    const sorted = items.toSorted(
+      (a, b) => Number(a.spec !== "scanInfo") - Number(b.spec !== "scanInfo"),
+    );
+    const view = <ul>{sorted.map((item) => <li key={item.id} />)}</ul>;

@@ -1,0 +1,116 @@
+id: python-no-read-bytes-slice
+snapshots:
+  "header = path.read_bytes()[0:8]\n":
+    labels:
+    - source: path.read_bytes()[0:8]
+      style: primary
+      start: 9
+      end: 31
+    - source: read_bytes
+      style: secondary
+      start: 14
+      end: 24
+    - source: path.read_bytes
+      style: secondary
+      start: 9
+      end: 24
+    - source: path.read_bytes()
+      style: secondary
+      start: 9
+      end: 26
+    - source: 0:8
+      style: secondary
+      start: 27
+      end: 30
+  "if path.read_bytes()[:4] == b\"%PDF\":\n    handle_pdf(path)\n":
+    labels:
+    - source: path.read_bytes()[:4]
+      style: primary
+      start: 3
+      end: 24
+    - source: read_bytes
+      style: secondary
+      start: 8
+      end: 18
+    - source: path.read_bytes
+      style: secondary
+      start: 3
+      end: 18
+    - source: path.read_bytes()
+      style: secondary
+      start: 3
+      end: 20
+    - source: ":4"
+      style: secondary
+      start: 21
+      end: 23
+  "magic = f.read()[:len(MAGIC)]\n":
+    labels:
+    - source: f.read()[:len(MAGIC)]
+      style: primary
+      start: 8
+      end: 29
+    - source: read
+      style: secondary
+      start: 10
+      end: 14
+    - source: f.read
+      style: secondary
+      start: 8
+      end: 14
+    - source: ()
+      style: secondary
+      start: 14
+      end: 16
+    - source: f.read()
+      style: secondary
+      start: 8
+      end: 16
+    - source: ":len(MAGIC)"
+      style: secondary
+      start: 17
+      end: 28
+  "preview = path.read_text()[:200]\n":
+    labels:
+    - source: path.read_text()[:200]
+      style: primary
+      start: 10
+      end: 32
+    - source: read_text
+      style: secondary
+      start: 15
+      end: 24
+    - source: path.read_text
+      style: secondary
+      start: 10
+      end: 24
+    - source: path.read_text()
+      style: secondary
+      start: 10
+      end: 26
+    - source: ":200"
+      style: secondary
+      start: 27
+      end: 31
+  "preview = path.read_text(encoding=\"utf-8\")[:100]\n":
+    labels:
+    - source: path.read_text(encoding="utf-8")[:100]
+      style: primary
+      start: 10
+      end: 48
+    - source: read_text
+      style: secondary
+      start: 15
+      end: 24
+    - source: path.read_text
+      style: secondary
+      start: 10
+      end: 24
+    - source: path.read_text(encoding="utf-8")
+      style: secondary
+      start: 10
+      end: 42
+    - source: ":100"
+      style: secondary
+      start: 43
+      end: 47

@@ -22,6 +22,10 @@ valid:
     function isString(value: unknown): value is string {
       return typeof value === 'string';
     }
+  - |
+    export const isString = (value: JsonValue): value is string =>
+      value !== null && value !== undefined && Object(value) !== value &&
+      value.constructor === String;
 invalid:
   - |
     function isRecord(value: unknown): value is Record<string, unknown> {
@@ -55,3 +59,14 @@ invalid:
     const isRecordLike = (value: unknown): value is Record<string, string> => {
       return value !== null && typeof value === 'object' && !Array.isArray(value);
     };
+  - |
+    export const isRecord = (value: JsonValue): value is JsonRecord =>
+      value !== null && value !== undefined && Object(value) === value &&
+      !Array.isArray(value);
+  - |
+    function isJsonRecord(value: JsonValue): value is JsonRecord {
+      return value !== null && Object(value) === value && !Array.isArray(value);
+    }
+  - |
+    const isPayload = (value: JsonValue): value is Payload =>
+      value !== null && typeof value === "object";

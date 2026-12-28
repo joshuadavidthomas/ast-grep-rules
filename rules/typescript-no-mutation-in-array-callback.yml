@@ -1,0 +1,109 @@
+id: typescript-no-mutation-in-array-callback
+language: TypeScript
+severity: error
+message: "Do not mutate outer state inside an array callback expression; use a loop or compute values without side effects."
+note: "Mutating an outer variable inside a .filter(), .map(), .some(), .every(), .find(), .findIndex(), or .flatMap() expression hides side effects inside a functional transform and breaks when calls are reordered or short-circuited. Use a `for...of` loop instead. Local statements inside a block-body callback (such as setting fields on a newly constructed object) are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  array-callback-call:
+    kind: call_expression
+    has:
+      field: function
+      kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: "^(filter|map|some|every|find|findIndex|findLast|findLastIndex|flatMap)$"
+  function-boundary:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: function_declaration
+      - kind: method_definition
+rule:
+  all:
+    - any:
+        - kind: assignment_expression
+        - kind: augmented_assignment_expression
+        - kind: update_expression
+    - any:
+        - inside:
+            kind: arrow_function
+            not:
+              has:
+                field: body
+                kind: statement_block
+            inside:
+              kind: arguments
+              inside:
+                matches: array-callback-call
+            stopBy:
+              matches: function-boundary
+        - inside:
+            kind: return_statement
+            inside:
+              any:
+                - kind: arrow_function
+                - kind: function_expression
+              inside:
+                kind: arguments
+                inside:
+                  matches: array-callback-call
+              stopBy:
+                matches: function-boundary
+            stopBy:
+              matches: function-boundary
+---
+id: typescript-no-mutation-in-array-callback-tsx
+language: Tsx
+severity: error
+message: "Do not mutate outer state inside an array callback expression; use a loop or compute values without side effects."
+note: "Mutating an outer variable inside a .filter(), .map(), .some(), .every(), .find(), .findIndex(), or .flatMap() expression hides side effects inside a functional transform and breaks when calls are reordered or short-circuited. Use a `for...of` loop instead. Local statements inside a block-body callback and nested event handlers are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  array-callback-call:
+    kind: call_expression
+    has:
+      field: function
+      kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: "^(filter|map|some|every|find|findIndex|findLast|findLastIndex|flatMap)$"
+  function-boundary:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+      - kind: function_declaration
+      - kind: method_definition
+rule:
+  all:
+    - any:
+        - kind: assignment_expression
+        - kind: augmented_assignment_expression
+        - kind: update_expression
+    - any:
+        - inside:
+            kind: arrow_function
+            not:
+              has:
+                field: body
+                kind: statement_block
+            inside:
+              kind: arguments
+              inside:
+                matches: array-callback-call
+            stopBy:
+              matches: function-boundary
+        - inside:
+            kind: return_statement
+            inside:
+              any:
+                - kind: arrow_function
+                - kind: function_expression
+              inside:
+                kind: arguments
+                inside:
+                  matches: array-callback-call
+              stopBy:
+                matches: function-boundary
+            stopBy:
+              matches: function-boundary

@@ -1,0 +1,36 @@
+id: typescript-no-index-plus-one-fallback-tsx
+snapshots:
+  "const pos = items.findIndex((x) => x.active) + 1 || undefined;\nconst view = <span>{pos}</span>;\n":
+    labels:
+    - source: items.findIndex((x) => x.active) + 1 || undefined
+      style: primary
+      start: 12
+      end: 61
+    - source: "||"
+      style: secondary
+      start: 49
+      end: 51
+    - source: +
+      style: secondary
+      start: 45
+      end: 46
+    - source: findIndex
+      style: secondary
+      start: 18
+      end: 27
+    - source: items.findIndex
+      style: secondary
+      start: 12
+      end: 27
+    - source: items.findIndex((x) => x.active)
+      style: secondary
+      start: 12
+      end: 44
+    - source: "1"
+      style: secondary
+      start: 47
+      end: 48
+    - source: items.findIndex((x) => x.active) + 1
+      style: secondary
+      start: 12
+      end: 48

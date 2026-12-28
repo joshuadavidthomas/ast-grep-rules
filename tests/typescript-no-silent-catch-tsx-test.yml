@@ -1,0 +1,9 @@
+id: typescript-no-silent-catch-tsx
+valid:
+  - |
+    const load = () => fetchItems().catch((err) => setError(err));
+    const view = <div />;
+invalid:
+  - |
+    const load = () => fetchItems().catch(() => []);
+    const view = <div />;

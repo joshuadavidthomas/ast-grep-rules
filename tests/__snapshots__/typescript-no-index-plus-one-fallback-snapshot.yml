@@ -1,0 +1,210 @@
+id: typescript-no-index-plus-one-fallback
+snapshots:
+  "const cut = flat.lastIndexOf(\" \", SHORT) + 1 || SHORT;\n":
+    labels:
+    - source: flat.lastIndexOf(" ", SHORT) + 1 || SHORT
+      style: primary
+      start: 12
+      end: 53
+    - source: "||"
+      style: secondary
+      start: 45
+      end: 47
+    - source: +
+      style: secondary
+      start: 41
+      end: 42
+    - source: lastIndexOf
+      style: secondary
+      start: 17
+      end: 28
+    - source: flat.lastIndexOf
+      style: secondary
+      start: 12
+      end: 28
+    - source: flat.lastIndexOf(" ", SHORT)
+      style: secondary
+      start: 12
+      end: 40
+    - source: "1"
+      style: secondary
+      start: 43
+      end: 44
+    - source: flat.lastIndexOf(" ", SHORT) + 1
+      style: secondary
+      start: 12
+      end: 44
+  "const last = items.findLastIndex((x) => x.ok) + 1 || items.length;\n":
+    labels:
+    - source: items.findLastIndex((x) => x.ok) + 1 || items.length
+      style: primary
+      start: 13
+      end: 65
+    - source: "||"
+      style: secondary
+      start: 50
+      end: 52
+    - source: +
+      style: secondary
+      start: 46
+      end: 47
+    - source: findLastIndex
+      style: secondary
+      start: 19
+      end: 32
+    - source: items.findLastIndex
+      style: secondary
+      start: 13
+      end: 32
+    - source: items.findLastIndex((x) => x.ok)
+      style: secondary
+      start: 13
+      end: 45
+    - source: "1"
+      style: secondary
+      start: 48
+      end: 49
+    - source: items.findLastIndex((x) => x.ok) + 1
+      style: secondary
+      start: 13
+      end: 49
+  "const month = MONTHS.findIndex((m) => m.startsWith(word)) + 1 || undefined;\n":
+    labels:
+    - source: MONTHS.findIndex((m) => m.startsWith(word)) + 1 || undefined
+      style: primary
+      start: 14
+      end: 74
+    - source: "||"
+      style: secondary
+      start: 62
+      end: 64
+    - source: +
+      style: secondary
+      start: 58
+      end: 59
+    - source: findIndex
+      style: secondary
+      start: 21
+      end: 30
+    - source: MONTHS.findIndex
+      style: secondary
+      start: 14
+      end: 30
+    - source: MONTHS.findIndex((m) => m.startsWith(word))
+      style: secondary
+      start: 14
+      end: 57
+    - source: "1"
+      style: secondary
+      start: 60
+      end: 61
+    - source: MONTHS.findIndex((m) => m.startsWith(word)) + 1
+      style: secondary
+      start: 14
+      end: 61
+  "const pos = (list.indexOf(target) + 1) || fallback;\n":
+    labels:
+    - source: (list.indexOf(target) + 1) || fallback
+      style: primary
+      start: 12
+      end: 50
+    - source: "||"
+      style: secondary
+      start: 39
+      end: 41
+    - source: +
+      style: secondary
+      start: 34
+      end: 35
+    - source: indexOf
+      style: secondary
+      start: 18
+      end: 25
+    - source: list.indexOf
+      style: secondary
+      start: 13
+      end: 25
+    - source: list.indexOf(target)
+      style: secondary
+      start: 13
+      end: 33
+    - source: "1"
+      style: secondary
+      start: 36
+      end: 37
+    - source: list.indexOf(target) + 1
+      style: secondary
+      start: 13
+      end: 37
+    - source: (list.indexOf(target) + 1)
+      style: secondary
+      start: 12
+      end: 38
+  "const pos = 1 + list.indexOf(target) || fallback;\n":
+    labels:
+    - source: 1 + list.indexOf(target) || fallback
+      style: primary
+      start: 12
+      end: 48
+    - source: "||"
+      style: secondary
+      start: 37
+      end: 39
+    - source: +
+      style: secondary
+      start: 14
+      end: 15
+    - source: "1"
+      style: secondary
+      start: 12
+      end: 13
+    - source: indexOf
+      style: secondary
+      start: 21
+      end: 28
+    - source: list.indexOf
+      style: secondary
+      start: 16
+      end: 28
+    - source: list.indexOf(target)
+      style: secondary
+      start: 16
+      end: 36
+    - source: 1 + list.indexOf(target)
+      style: secondary
+      start: 12
+      end: 36
+  "const pos = list.indexOf(target) + 1 || fallback;\n":
+    labels:
+    - source: list.indexOf(target) + 1 || fallback
+      style: primary
+      start: 12
+      end: 48
+    - source: "||"
+      style: secondary
+      start: 37
+      end: 39
+    - source: +
+      style: secondary
+      start: 33
+      end: 34
+    - source: indexOf
+      style: secondary
+      start: 17
+      end: 24
+    - source: list.indexOf
+      style: secondary
+      start: 12
+      end: 24
+    - source: list.indexOf(target)
+      style: secondary
+      start: 12
+      end: 32
+    - source: "1"
+      style: secondary
+      start: 35
+      end: 36
+    - source: list.indexOf(target) + 1
+      style: secondary
+      start: 12
+      end: 36

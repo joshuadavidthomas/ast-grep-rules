@@ -1,0 +1,92 @@
+id: typescript-no-string-literal-split
+snapshots:
+  "const MONTHS = \"january february march\".split(\" \");\n":
+    labels:
+    - source: "\"january february march\".split(\" \")"
+      style: primary
+      start: 15
+      end: 50
+    - source: "\"january february march\""
+      style: secondary
+      start: 15
+      end: 39
+    - source: split
+      style: secondary
+      start: 40
+      end: 45
+    - source: "\"january february march\".split"
+      style: secondary
+      start: 15
+      end: 45
+  "const STATES = Object.fromEntries(\n  `AL Alabama|AK Alaska`.split(/[|\\n]/).map((s) => [s.slice(0, 2), s.slice(3)]),\n);\n":
+    labels:
+    - source: "`AL Alabama|AK Alaska`.split(/[|\\n]/)"
+      style: primary
+      start: 37
+      end: 74
+    - source: "`AL Alabama|AK Alaska`"
+      style: secondary
+      start: 37
+      end: 59
+    - source: split
+      style: secondary
+      start: 60
+      end: 65
+    - source: "`AL Alabama|AK Alaska`.split"
+      style: secondary
+      start: 37
+      end: 65
+  "const TITLES = new Set(\"mr mrs miss dr\".split(\" \"));\n":
+    labels:
+    - source: "\"mr mrs miss dr\".split(\" \")"
+      style: primary
+      start: 23
+      end: 50
+    - source: "\"mr mrs miss dr\""
+      style: secondary
+      start: 23
+      end: 39
+    - source: split
+      style: secondary
+      start: 40
+      end: 45
+    - source: "\"mr mrs miss dr\".split"
+      style: secondary
+      start: 23
+      end: 45
+  "const letters = \"abcdefg\".split(\"\").map((c) => c.toUpperCase());\n":
+    labels:
+    - source: "\"abcdefg\".split(\"\")"
+      style: primary
+      start: 16
+      end: 35
+    - source: "\"abcdefg\""
+      style: secondary
+      start: 16
+      end: 25
+    - source: split
+      style: secondary
+      start: 26
+      end: 31
+    - source: "\"abcdefg\".split"
+      style: secondary
+      start: 16
+      end: 31
+  "const single = 'a,b,c'.split(',');\n":
+    labels:
+    - source: "'a,b,c'.split(',')"
+      style: primary
+      start: 15
+      end: 33
+    - source: "'a,b,c'"
+      style: secondary
+      start: 15
+      end: 22
+    - source: split
+      style: secondary
+      start: 23
+      end: 28
+    - source: "'a,b,c'.split"
+      style: secondary
+      start: 15
+      end: 28

@@ -1,0 +1,23 @@
+id: typescript-no-boolean-number-coercion
+valid:
+  - |
+    const count = Number(raw);
+  - |
+    const order = Number(a[1]) - Number(b[1]);
+  - |
+    const bytes = Number(payload.bytes ?? 0);
+  - |
+    const cmp = a.urgent === b.urgent ? 0 : a.urgent ? -1 : 1;
+invalid:
+  - |
+    const diff = Number(!!a.outcome) - Number(!!b.outcome);
+  - |
+    const diff = Number(a.spec !== "scanInfo") - Number(b.spec !== "scanInfo");
+  - |
+    const flag = Number(Boolean(ready));
+  - |
+    const bit = Number(!done);
+  - |
+    const one = Number(true);
+  - |
+    const hasMatch = Number(items.includes(target));

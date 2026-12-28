@@ -1,0 +1,35 @@
+id: typescript-no-mutation-in-array-callback
+valid:
+  - |
+    const kept = [];
+    for (const l of links) {
+      room -= l.url.length + l.text.length + 24;
+      if (room > 0) kept.push(l);
+    }
+  - |
+    const people = ids.map((id) => {
+      const person: Person = { id };
+      if (canonical !== id) person.sameAs = canonical;
+      return person;
+    });
+  - |
+    items.forEach((item) => {
+      total += item.count;
+    });
+  - |
+    const handlers = items.map((item) => () => {
+      selected = item;
+    });
+invalid:
+  - |
+    const kept = links.filter((l) => (room -= l.url.length + l.text.length + 24) > 0);
+  - |
+    const sums = items.map((x) => (total += x.price));
+  - |
+    const found = items.some((x) => (last = x).ok);
+  - |
+    const limited = items.filter(() => ++count <= limit);
+  - |
+    const kept = links.filter((l) => {
+      return (room -= l.url.length) > 0;
+    });

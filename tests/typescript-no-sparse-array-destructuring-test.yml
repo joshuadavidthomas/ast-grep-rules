@@ -1,0 +1,23 @@
+id: typescript-no-sparse-array-destructuring
+valid:
+  - |
+    const [first, second] = pair;
+  - |
+    const [, second] = pair;
+  - |
+    const [first, , third] = triple;
+  - |
+    const [first, ...rest] = items;
+  - |
+    const [sep = ",,"] = opts;
+invalid:
+  - |
+    const [meDad, , , , , , , same] = claims.map(([name]) => name);
+  - |
+    const [first, , , fourth] = items;
+  - |
+    const [, , third] = items;
+  - |
+    const [first, , third, , fifth] = items;
+  - |
+    const [, second, , fourth] = items;

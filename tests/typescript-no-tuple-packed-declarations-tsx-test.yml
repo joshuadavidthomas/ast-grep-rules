@@ -1,0 +1,15 @@
+id: typescript-no-tuple-packed-declarations-tsx
+valid:
+  - |
+    const [open, setOpen] = useState(false);
+    const view = <button onClick={() => setOpen(!open)} />;
+  - |
+    [a, b] = [b, a];
+invalid:
+  - |
+    const [open, reported, closed] = [
+      list("open"),
+      list("reported"),
+      list("fixed", "declined"),
+    ];
+    const view = <div>{open.length}</div>;

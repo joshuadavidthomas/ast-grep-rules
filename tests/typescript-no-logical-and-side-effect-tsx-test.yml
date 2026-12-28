@@ -1,0 +1,13 @@
+id: typescript-no-logical-and-side-effect-tsx
+valid:
+  - |
+    const view = <div>{ready && <Banner />}</div>;
+  - |
+    const visible = items.filter((x) => x.ok && x.shown);
+invalid:
+  - |
+    const add = (who?: string) => who && found.add(who);
+    const view = <div />;
+  - |
+    ready && notify();
+    const view = <div />;

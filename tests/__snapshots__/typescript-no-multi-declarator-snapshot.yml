@@ -1,0 +1,58 @@
+id: typescript-no-multi-declarator
+snapshots:
+  "const start = Number(from ?? -Infinity), end = Number(to ?? Infinity);\n":
+    labels:
+    - source: const start = Number(from ?? -Infinity), end = Number(to ?? Infinity);
+      style: primary
+      start: 0
+      end: 70
+    - source: start = Number(from ?? -Infinity)
+      style: secondary
+      start: 6
+      end: 39
+    - source: end = Number(to ?? Infinity)
+      style: secondary
+      start: 41
+      end: 69
+  "let before = null, same = 0;\n":
+    labels:
+    - source: let before = null, same = 0;
+      style: primary
+      start: 0
+      end: 28
+    - source: before = null
+      style: secondary
+      start: 4
+      end: 17
+    - source: same = 0
+      style: secondary
+      start: 19
+      end: 27
+  "let start = 0, end = lines.length, labels = 0;\n":
+    labels:
+    - source: let start = 0, end = lines.length, labels = 0;
+      style: primary
+      start: 0
+      end: 46
+    - source: start = 0
+      style: secondary
+      start: 4
+      end: 13
+    - source: end = lines.length
+      style: secondary
+      start: 15
+      end: 33
+  "var a = 1, b = 2;\n":
+    labels:
+    - source: var a = 1, b = 2;
+      style: primary
+      start: 0
+      end: 17
+    - source: a = 1
+      style: secondary
+      start: 4
+      end: 9
+    - source: b = 2
+      style: secondary
+      start: 11
+      end: 16

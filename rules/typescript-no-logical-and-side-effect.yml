@@ -1,0 +1,119 @@
+id: typescript-no-logical-and-side-effect
+language: TypeScript
+severity: error
+message: "Do not use && or || for conditional side effects; use an if statement instead."
+note: "Using `cond && collection.add(x)` in a statement, `.forEach()`, or an expression-body arrow disguises control flow as a boolean expression and returns a misleading truthy/falsy value. Write `if (cond) { ... }` instead. Boolean predicate arrows such as `(x) => x.ok && isValid(x)` are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  side-effect-expr:
+    any:
+      - kind: assignment_expression
+      - kind: augmented_assignment_expression
+      - kind: update_expression
+      - kind: parenthesized_expression
+        has:
+          matches: side-effect-expr
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(push|pop|shift|unshift|splice|add|set|delete|clear|append|prepend|remove|emit|send|write|log|warn|error)$"
+rule:
+  any:
+    - kind: expression_statement
+      has:
+        kind: binary_expression
+        has:
+          field: operator
+          regex: "^(&&|\\|\\|)$"
+    - kind: arrow_function
+      has:
+        field: body
+        kind: binary_expression
+        all:
+          - has:
+              field: operator
+              regex: "^&&$"
+          - has:
+              field: right
+              matches: side-effect-expr
+    - kind: arrow_function
+      has:
+        field: body
+        kind: binary_expression
+        has:
+          field: operator
+          regex: "^(&&|\\|\\|)$"
+      inside:
+        kind: arguments
+        inside:
+          kind: call_expression
+          has:
+            field: function
+            kind: member_expression
+            has:
+              field: property
+              kind: property_identifier
+              regex: "^forEach$"
+---
+id: typescript-no-logical-and-side-effect-tsx
+language: Tsx
+severity: error
+message: "Do not use && or || for conditional side effects; use an if statement instead."
+note: "Using `cond && collection.add(x)` in a statement, `.forEach()`, or an expression-body arrow disguises control flow as a boolean expression and returns a misleading truthy/falsy value. Write `if (cond) { ... }` instead. JSX conditional rendering such as `{cond && <Item />}` and boolean predicate arrows are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  side-effect-expr:
+    any:
+      - kind: assignment_expression
+      - kind: augmented_assignment_expression
+      - kind: update_expression
+      - kind: parenthesized_expression
+        has:
+          matches: side-effect-expr
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(push|pop|shift|unshift|splice|add|set|delete|clear|append|prepend|remove|emit|send|write|log|warn|error)$"
+rule:
+  any:
+    - kind: expression_statement
+      has:
+        kind: binary_expression
+        has:
+          field: operator
+          regex: "^(&&|\\|\\|)$"
+    - kind: arrow_function
+      has:
+        field: body
+        kind: binary_expression
+        all:
+          - has:
+              field: operator
+              regex: "^&&$"
+          - has:
+              field: right
+              matches: side-effect-expr
+    - kind: arrow_function
+      has:
+        field: body
+        kind: binary_expression
+        has:
+          field: operator
+          regex: "^(&&|\\|\\|)$"
+      inside:
+        kind: arguments
+        inside:
+          kind: call_expression
+          has:
+            field: function
+            kind: member_expression
+            has:
+              field: property
+              kind: property_identifier
+              regex: "^forEach$"

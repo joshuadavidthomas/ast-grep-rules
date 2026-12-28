@@ -1,0 +1,24 @@
+id: typescript-no-logical-and-side-effect
+valid:
+  - |
+    const add = (who: string | null | undefined) => {
+      if (who) found.add(who);
+    };
+  - |
+    const active = items.filter((item) => item.enabled && item.ready);
+  - |
+    const isMatch = (x: Item) => x.ok && isValid(x);
+  - |
+    const label = (year?: number) => year && `${year - 5} to ${year + 5}`;
+invalid:
+  - |
+    const add = (who: string | null | undefined) => who && found.add(who);
+  - |
+    const add = (key: string, value?: string | number) =>
+      value !== undefined && url.searchParams.set(key, String(value));
+  - |
+    ready && run(task);
+  - |
+    items.forEach((item) => item.ok && save(item));
+  - |
+    const record = (x?: number) => x !== undefined && (total += x);

@@ -1,0 +1,23 @@
+id: typescript-no-string-literal-split
+valid:
+  - |
+    const MONTHS = ["january", "february", "march"];
+  - |
+    const parts = input.split(" ");
+  - |
+    const lines = `${header}\n${body}`.split("\n");
+  - |
+    const segments = getPath().split("/");
+invalid:
+  - |
+    const MONTHS = "january february march".split(" ");
+  - |
+    const TITLES = new Set("mr mrs miss dr".split(" "));
+  - |
+    const STATES = Object.fromEntries(
+      `AL Alabama|AK Alaska`.split(/[|\n]/).map((s) => [s.slice(0, 2), s.slice(3)]),
+    );
+  - |
+    const letters = "abcdefg".split("").map((c) => c.toUpperCase());
+  - |
+    const single = 'a,b,c'.split(',');

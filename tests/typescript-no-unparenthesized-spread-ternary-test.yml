@@ -1,0 +1,15 @@
+id: typescript-no-unparenthesized-spread-ternary
+valid:
+  - |
+    const items = [...(leads ? [lead] : [])];
+  - |
+    const items = [...base, ...extra];
+  - |
+    const obj = { ...(ok ? { a: 1 } : { b: 2 }) };
+invalid:
+  - |
+    const items = [...leads ? [lead] : []];
+  - |
+    const items = [...verdict.vote === "proven" ? beforeProven(verdict) : []];
+  - |
+    const obj = { ...ok ? { a: 1 } : { b: 2 } };

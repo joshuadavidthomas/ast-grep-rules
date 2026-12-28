@@ -1,0 +1,40 @@
+id: typescript-no-runtime-typeof-tsx
+snapshots:
+  "const isObj = Object(value) === value;\nconst view = <div />;\n":
+    labels:
+    - source: Object(value) === value
+      style: primary
+      start: 14
+      end: 37
+  "const isStr = value.constructor === String;\nconst view = <div />;\n":
+    labels:
+    - source: value.constructor === String
+      style: primary
+      start: 14
+      end: 42
+    - source: ===
+      style: secondary
+      start: 32
+      end: 35
+    - source: constructor
+      style: secondary
+      start: 20
+      end: 31
+    - source: value.constructor
+      style: secondary
+      start: 14
+      end: 31
+    - source: String
+      style: secondary
+      start: 36
+      end: 42
+  "const now = typeof change === \"function\" ? change(old) : change;\nconst view = <span>{now}</span>;\n":
+    labels:
+    - source: typeof change
+      style: primary
+      start: 12
+      end: 25
+    - source: typeof
+      style: secondary
+      start: 12
+      end: 18

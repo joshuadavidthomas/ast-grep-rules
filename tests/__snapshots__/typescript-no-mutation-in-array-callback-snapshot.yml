@@ -1,0 +1,145 @@
+id: typescript-no-mutation-in-array-callback
+snapshots:
+  "const found = items.some((x) => (last = x).ok);\n":
+    labels:
+    - source: last = x
+      style: primary
+      start: 33
+      end: 41
+    - source: some
+      style: secondary
+      start: 20
+      end: 24
+    - source: items.some
+      style: secondary
+      start: 14
+      end: 24
+    - source: items.some((x) => (last = x).ok)
+      style: secondary
+      start: 14
+      end: 46
+    - source: ((x) => (last = x).ok)
+      style: secondary
+      start: 24
+      end: 46
+    - source: (x) => (last = x).ok
+      style: secondary
+      start: 25
+      end: 45
+  "const kept = links.filter((l) => (room -= l.url.length + l.text.length + 24) > 0);\n":
+    labels:
+    - source: room -= l.url.length + l.text.length + 24
+      style: primary
+      start: 34
+      end: 75
+    - source: filter
+      style: secondary
+      start: 19
+      end: 25
+    - source: links.filter
+      style: secondary
+      start: 13
+      end: 25
+    - source: links.filter((l) => (room -= l.url.length + l.text.length + 24) > 0)
+      style: secondary
+      start: 13
+      end: 81
+    - source: ((l) => (room -= l.url.length + l.text.length + 24) > 0)
+      style: secondary
+      start: 25
+      end: 81
+    - source: (l) => (room -= l.url.length + l.text.length + 24) > 0
+      style: secondary
+      start: 26
+      end: 80
+  "const kept = links.filter((l) => {\n  return (room -= l.url.length) > 0;\n});\n":
+    labels:
+    - source: room -= l.url.length
+      style: primary
+      start: 45
+      end: 65
+    - source: filter
+      style: secondary
+      start: 19
+      end: 25
+    - source: links.filter
+      style: secondary
+      start: 13
+      end: 25
+    - source: |-
+        links.filter((l) => {
+          return (room -= l.url.length) > 0;
+        })
+      style: secondary
+      start: 13
+      end: 74
+    - source: |-
+        ((l) => {
+          return (room -= l.url.length) > 0;
+        })
+      style: secondary
+      start: 25
+      end: 74
+    - source: |-
+        (l) => {
+          return (room -= l.url.length) > 0;
+        }
+      style: secondary
+      start: 26
+      end: 73
+    - source: return (room -= l.url.length) > 0;
+      style: secondary
+      start: 37
+      end: 71
+  "const limited = items.filter(() => ++count <= limit);\n":
+    labels:
+    - source: ++count
+      style: primary
+      start: 35
+      end: 42
+    - source: filter
+      style: secondary
+      start: 22
+      end: 28
+    - source: items.filter
+      style: secondary
+      start: 16
+      end: 28
+    - source: items.filter(() => ++count <= limit)
+      style: secondary
+      start: 16
+      end: 52
+    - source: (() => ++count <= limit)
+      style: secondary
+      start: 28
+      end: 52
+    - source: () => ++count <= limit
+      style: secondary
+      start: 29
+      end: 51
+  "const sums = items.map((x) => (total += x.price));\n":
+    labels:
+    - source: total += x.price
+      style: primary
+      start: 31
+      end: 47
+    - source: map
+      style: secondary
+      start: 19
+      end: 22
+    - source: items.map
+      style: secondary
+      start: 13
+      end: 22
+    - source: items.map((x) => (total += x.price))
+      style: secondary
+      start: 13
+      end: 49
+    - source: ((x) => (total += x.price))
+      style: secondary
+      start: 22
+      end: 49
+    - source: (x) => (total += x.price)
+      style: secondary
+      start: 23
+      end: 48

@@ -1,0 +1,32 @@
+id: typescript-no-unparenthesized-spread-ternary
+snapshots:
+  "const items = [...leads ? [lead] : []];\n":
+    labels:
+    - source: "...leads ? [lead] : []"
+      style: primary
+      start: 15
+      end: 37
+    - source: "leads ? [lead] : []"
+      style: secondary
+      start: 18
+      end: 37
+  "const items = [...verdict.vote === \"proven\" ? beforeProven(verdict) : []];\n":
+    labels:
+    - source: "...verdict.vote === \"proven\" ? beforeProven(verdict) : []"
+      style: primary
+      start: 15
+      end: 72
+    - source: "verdict.vote === \"proven\" ? beforeProven(verdict) : []"
+      style: secondary
+      start: 18
+      end: 72
+  "const obj = { ...ok ? { a: 1 } : { b: 2 } };\n":
+    labels:
+    - source: "...ok ? { a: 1 } : { b: 2 }"
+      style: primary
+      start: 14
+      end: 41
+    - source: "ok ? { a: 1 } : { b: 2 }"
+      style: secondary
+      start: 17
+      end: 41

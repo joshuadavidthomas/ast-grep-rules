@@ -1,0 +1,22 @@
+id: typescript-no-index-plus-one-fallback
+valid:
+  - |
+    const idx = MONTHS.findIndex((m) => m.startsWith(word));
+    const month = idx >= 0 ? idx + 1 : undefined;
+  - |
+    const oneBased = idx + 1;
+  - |
+    const next = count + 1 || 1;
+invalid:
+  - |
+    const month = MONTHS.findIndex((m) => m.startsWith(word)) + 1 || undefined;
+  - |
+    const cut = flat.lastIndexOf(" ", SHORT) + 1 || SHORT;
+  - |
+    const pos = list.indexOf(target) + 1 || fallback;
+  - |
+    const last = items.findLastIndex((x) => x.ok) + 1 || items.length;
+  - |
+    const pos = 1 + list.indexOf(target) || fallback;
+  - |
+    const pos = (list.indexOf(target) + 1) || fallback;

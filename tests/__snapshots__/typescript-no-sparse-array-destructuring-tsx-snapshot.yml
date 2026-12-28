@@ -1,0 +1,8 @@
+id: typescript-no-sparse-array-destructuring-tsx
+snapshots:
+  "const [first, , , fourth] = cols;\nconst view = <span>{first}{fourth}</span>;\n":
+    labels:
+    - source: "[first, , , fourth]"
+      style: primary
+      start: 6
+      end: 25

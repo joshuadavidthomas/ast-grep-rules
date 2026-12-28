@@ -1,0 +1,121 @@
+id: typescript-no-silent-catch
+language: TypeScript
+severity: error
+message: "Do not swallow promise rejections with a silent .catch() callback; inspect the error and rethrow unexpected failures."
+note: "A `.catch(() => fallback)` or `.catch((_) => fallback)` callback discards every failure—including permission errors, bugs, and cancellations—behind one fallback value. Inspect the caught error (for example, checking for NotFound/ENOENT) and rethrow unexpected errors. Non-function arguments such as Zod's `.catch(defaultValue)` are not reported. For a deliberate best-effort cleanup, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  empty-params:
+    kind: formal_parameters
+    not:
+      has:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+          - kind: rest_pattern
+  ignored-param:
+    kind: formal_parameters
+    has:
+      any:
+        - kind: required_parameter
+        - kind: optional_parameter
+      has:
+        field: pattern
+        kind: identifier
+        regex: "^_"
+  silent-handler:
+    any:
+      - kind: arrow_function
+        any:
+          - has:
+              field: parameters
+              matches: empty-params
+          - has:
+              field: parameters
+              matches: ignored-param
+          - has:
+              field: parameter
+              kind: identifier
+              regex: "^_"
+      - kind: function_expression
+        any:
+          - has:
+              field: parameters
+              matches: empty-params
+          - has:
+              field: parameters
+              matches: ignored-param
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: member_expression
+        has:
+          field: property
+          kind: property_identifier
+          regex: "^catch$"
+    - has:
+        field: arguments
+        has:
+          matches: silent-handler
+---
+id: typescript-no-silent-catch-tsx
+language: Tsx
+severity: error
+message: "Do not swallow promise rejections with a silent .catch() callback; inspect the error and rethrow unexpected failures."
+note: "A `.catch(() => fallback)` or `.catch((_) => fallback)` callback discards every failure—including permission errors, bugs, and cancellations—behind one fallback value. Inspect the caught error (for example, checking for NotFound/ENOENT) and rethrow unexpected errors. Non-function arguments such as Zod's `.catch(defaultValue)` are not reported. For a deliberate best-effort cleanup, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  empty-params:
+    kind: formal_parameters
+    not:
+      has:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+          - kind: rest_pattern
+  ignored-param:
+    kind: formal_parameters
+    has:
+      any:
+        - kind: required_parameter
+        - kind: optional_parameter
+      has:
+        field: pattern
+        kind: identifier
+        regex: "^_"
+  silent-handler:
+    any:
+      - kind: arrow_function
+        any:
+          - has:
+              field: parameters
+              matches: empty-params
+          - has:
+              field: parameters
+              matches: ignored-param
+          - has:
+              field: parameter
+              kind: identifier
+              regex: "^_"
+      - kind: function_expression
+        any:
+          - has:
+              field: parameters
+              matches: empty-params
+          - has:
+              field: parameters
+              matches: ignored-param
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: member_expression
+        has:
+          field: property
+          kind: property_identifier
+          regex: "^catch$"
+    - has:
+        field: arguments
+        has:
+          matches: silent-handler

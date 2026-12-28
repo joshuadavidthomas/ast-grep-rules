@@ -1,0 +1,21 @@
+id: typescript-no-multi-declarator
+valid:
+  - |
+    let before = null;
+    let same = 0;
+  - |
+    const start = 0;
+    const end = lines.length;
+  - |
+    for (let i = 0, j = items.length - 1; i < j; i++, j--) {
+      swap(i, j);
+    }
+invalid:
+  - |
+    let before = null, same = 0;
+  - |
+    const start = Number(from ?? -Infinity), end = Number(to ?? Infinity);
+  - |
+    let start = 0, end = lines.length, labels = 0;
+  - |
+    var a = 1, b = 2;

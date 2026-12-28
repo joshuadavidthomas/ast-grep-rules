@@ -1,0 +1,22 @@
+id: typescript-no-unary-plus-tsx
+snapshots:
+  "const rounded = +y.toFixed(2);\n":
+    labels:
+    - source: +y.toFixed(2)
+      style: primary
+      start: 16
+      end: 29
+    - source: +
+      style: secondary
+      start: 16
+      end: 17
+  "const view = <span>{+raw}</span>;\n":
+    labels:
+    - source: +raw
+      style: primary
+      start: 20
+      end: 24
+    - source: +
+      style: secondary
+      start: 20
+      end: 21

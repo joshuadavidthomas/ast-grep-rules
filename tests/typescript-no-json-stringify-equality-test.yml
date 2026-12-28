@@ -1,0 +1,17 @@
+id: typescript-no-json-stringify-equality
+valid:
+  - |
+    const same = a.id === b.id && a.name === b.name;
+  - |
+    const raw = JSON.stringify(payload);
+  - |
+    const isEmpty = JSON.stringify(obj) === "{}";
+invalid:
+  - |
+    const same = JSON.stringify(Statement.parse(s)) === JSON.stringify(args.statement);
+  - |
+    const changed = JSON.stringify(prev) !== JSON.stringify(next);
+  - |
+    const loose = JSON.stringify(a) == JSON.stringify(b);
+  - |
+    const pretty = JSON.stringify(a, null, 2) === JSON.stringify(b, null, 2);

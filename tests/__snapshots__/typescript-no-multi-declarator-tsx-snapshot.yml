@@ -1,0 +1,16 @@
+id: typescript-no-multi-declarator-tsx
+snapshots:
+  "let start = 0, end = 10;\nconst view = <div>{start + end}</div>;\n":
+    labels:
+    - source: let start = 0, end = 10;
+      style: primary
+      start: 0
+      end: 24
+    - source: start = 0
+      style: secondary
+      start: 4
+      end: 13
+    - source: end = 10
+      style: secondary
+      start: 15
+      end: 23

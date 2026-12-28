@@ -1,0 +1,11 @@
+id: typescript-no-unary-plus-tsx
+valid:
+  - |
+    const view = <span>{Number(count) + 1}</span>;
+  - |
+    const offset = +1;
+invalid:
+  - |
+    const view = <span>{+raw}</span>;
+  - |
+    const rounded = +y.toFixed(2);

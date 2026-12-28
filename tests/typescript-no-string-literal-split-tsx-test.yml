@@ -1,0 +1,12 @@
+id: typescript-no-string-literal-split-tsx
+valid:
+  - |
+    const items = ["a", "b", "c"];
+    const view = <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>;
+  - |
+    const parts = label.split(" ");
+invalid:
+  - |
+    const view = <ul>{"a b c".split(" ").map((x) => <li key={x}>{x}</li>)}</ul>;
+  - |
+    const parts = `one|two`.split("|");

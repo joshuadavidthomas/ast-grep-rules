@@ -1,0 +1,46 @@
+id: typescript-no-record-string-unknown-tsx
+snapshots:
+  "const JsonObject = z.record(z.string(), z.unknown());\nconst view = <div />;\n":
+    labels:
+    - source: z.record(z.string(), z.unknown())
+      style: primary
+      start: 19
+      end: 52
+    - source: z
+      style: secondary
+      start: 19
+      end: 20
+    - source: record
+      style: secondary
+      start: 21
+      end: 27
+    - source: z.record
+      style: secondary
+      start: 19
+      end: 27
+    - source: z.unknown()
+      style: secondary
+      start: 40
+      end: 51
+    - source: z.unknown()
+      style: secondary
+      start: 40
+      end: 51
+  "function Panel(props: Record<string, unknown>) {\n  return <div>{String(props.id)}</div>;\n}\n":
+    labels:
+    - source: Record<string, unknown>
+      style: primary
+      start: 22
+      end: 45
+    - source: Record
+      style: secondary
+      start: 22
+      end: 28
+    - source: unknown
+      style: secondary
+      start: 37
+      end: 44
+    - source: unknown
+      style: secondary
+      start: 37
+      end: 44

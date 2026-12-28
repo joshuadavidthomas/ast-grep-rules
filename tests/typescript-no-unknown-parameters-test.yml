@@ -24,6 +24,18 @@ valid:
     function parse(input: string | undefined) {
       return input;
     }
+  - |
+    function load(id: User["id"]) {
+      return id;
+    }
+  - |
+    function first(item: Items[number]) {
+      return item;
+    }
+  - |
+    function pick<T, K extends keyof T>(value: T[K]) {
+      return value;
+    }
 invalid:
   - |
     function load(value: unknown) {
@@ -51,5 +63,17 @@ invalid:
     }
   - |
     function load(value: (unknown)) {
+      return value;
+    }
+  - |
+    function recordResults(found: JsonRecord[string], args: Records) {
+      return [found, args];
+    }
+  - |
+    const text = (value: JsonRecord[string]) => String(value ?? "");
+  - |
+    export const laneFor = (method: string, id?: JsonRecord[string]) => id;
+  - |
+    function read(value: JsonRecord[string] | undefined) {
       return value;
     }

@@ -1,0 +1,37 @@
+id: typescript-no-multi-declarator
+language: TypeScript
+severity: error
+message: "Do not declare multiple variables in one statement; use a separate declaration for each variable."
+note: "Comma-separated declarations hide bindings past the first identifier and create noisy diffs when adding or removing a variable. Write one `const` or `let` statement per variable. Multi-variable `for` loop initializers such as `for (let i = 0, j = n; ...)` are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  any:
+    - kind: lexical_declaration
+    - kind: variable_declaration
+  has:
+    kind: variable_declarator
+    follows:
+      kind: variable_declarator
+      stopBy: end
+  not:
+    inside:
+      kind: for_statement
+      field: initializer
+---
+id: typescript-no-multi-declarator-tsx
+language: Tsx
+severity: error
+message: "Do not declare multiple variables in one statement; use a separate declaration for each variable."
+note: "Comma-separated declarations hide bindings past the first identifier and create noisy diffs when adding or removing a variable. Write one `const` or `let` statement per variable. Multi-variable `for` loop initializers such as `for (let i = 0, j = n; ...)` are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  any:
+    - kind: lexical_declaration
+    - kind: variable_declaration
+  has:
+    kind: variable_declarator
+    follows:
+      kind: variable_declarator
+      stopBy: end
+  not:
+    inside:
+      kind: for_statement
+      field: initializer

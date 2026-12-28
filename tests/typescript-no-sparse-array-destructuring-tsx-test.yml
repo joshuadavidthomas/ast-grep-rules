@@ -1,0 +1,9 @@
+id: typescript-no-sparse-array-destructuring-tsx
+valid:
+  - |
+    const [, value] = entry;
+    const view = <span>{value}</span>;
+invalid:
+  - |
+    const [first, , , fourth] = cols;
+    const view = <span>{first}{fourth}</span>;

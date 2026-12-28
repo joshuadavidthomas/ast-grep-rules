@@ -1,0 +1,12 @@
+id: typescript-no-unparenthesized-spread-ternary-tsx
+snapshots:
+  "const list = [...ready ? [a] : []];\nconst view = <div>{list.length}</div>;\n":
+    labels:
+    - source: "...ready ? [a] : []"
+      style: primary
+      start: 14
+      end: 33
+    - source: "ready ? [a] : []"
+      style: secondary
+      start: 17
+      end: 33

@@ -1,0 +1,27 @@
+id: typescript-no-hand-rolled-object-type-guard-tsx
+snapshots:
+  "const isRecord = (value: JsonValue): value is JsonRecord =>\n  value !== null && Object(value) === value && !Array.isArray(value);\nconst view = <div />;\n":
+    labels:
+    - source: |-
+        const isRecord = (value: JsonValue): value is JsonRecord =>
+          value !== null && Object(value) === value && !Array.isArray(value);
+      style: primary
+      start: 0
+      end: 129
+    - source: Object(value) === value
+      style: secondary
+      start: 80
+      end: 103
+  "function isUser(value: unknown): value is User {\n  return value !== null && typeof value === \"object\";\n}\nconst view = <div />;\n":
+    labels:
+    - source: |-
+        function isUser(value: unknown): value is User {
+          return value !== null && typeof value === "object";
+        }
+      style: primary
+      start: 0
+      end: 104
+    - source: typeof value === "object"
+      style: secondary
+      start: 76
+      end: 101

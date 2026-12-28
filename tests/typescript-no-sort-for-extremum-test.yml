@@ -1,0 +1,23 @@
+id: typescript-no-sort-for-extremum
+valid:
+  - |
+    const latest = readings.reduce((max, r) => (r.at > max ? r.at : max), "");
+  - |
+    const oldest = [...tries].sort().at(-perHour);
+  - |
+    const sorted = [...names].sort();
+  - |
+    const top = scores.sort((a, b) => a - b).at(-1);
+  - |
+    const second = names.sort()[1];
+invalid:
+  - |
+    const latest = readings.map((r) => r.at).sort().at(-1) ?? "";
+  - |
+    const earliest = [a, b].sort()[0];
+  - |
+    const earliest = names.sort().at(0);
+  - |
+    const latest = dates.toSorted().at(-1);
+  - |
+    const first = (canonical.length > 0 ? canonical : [record]).sort()[0]!;

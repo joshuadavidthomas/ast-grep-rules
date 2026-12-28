@@ -1,0 +1,12 @@
+id: typescript-no-sort-for-extremum-tsx
+valid:
+  - |
+    const sorted = [...names].sort();
+    const view = <span>{sorted.join(", ")}</span>;
+invalid:
+  - |
+    const latest = dates.sort().at(-1);
+    const view = <span>{latest}</span>;
+  - |
+    const first = names.toSorted()[0];
+    const view = <span>{first}</span>;

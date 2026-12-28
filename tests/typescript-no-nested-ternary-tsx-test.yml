@@ -1,0 +1,21 @@
+id: typescript-no-nested-ternary-tsx
+valid:
+  - |
+    const view = <div>{active ? <Active /> : <Inactive />}</div>;
+  - |
+    const view = (
+      <div>
+        {open ? <Row label={strict ? "Strict" : "Loose"} /> : null}
+      </div>
+    );
+invalid:
+  - |
+    const view = <div>{loading ? <Spinner /> : error ? <ErrorBox /> : <Body />}</div>;
+  - |
+    const view = (
+      <div>
+        {state === "a" ? <A /> : state === "b" ? <B /> : state === "c" ? <C /> : <D />}
+      </div>
+    );
+  - |
+    const view = <div>{a ? (b ? <B /> : <C />) : <D />}</div>;

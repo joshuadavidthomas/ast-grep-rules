@@ -1,0 +1,27 @@
+id: typescript-no-from-entries-assertion
+valid:
+  - |
+    const map = Object.fromEntries(pairs);
+  - |
+    const cleaned = Object.fromEntries(
+      Object.entries(filters).filter(([, v]) => v !== undefined),
+    );
+  - |
+    const row = Object.fromEntries(names.map((n, i) => [n, values[i]])) as Row;
+invalid:
+  - |
+    const clean = Object.fromEntries(
+      Object.entries(value).filter(([, v]) => v !== undefined),
+    ) as T;
+  - |
+    const fields = Object.fromEntries(
+      Object.entries(filters).filter(([, v]) => v !== undefined),
+    ) as SavedSearch["fields"];
+  - |
+    const mapped = Object.fromEntries(
+      Object.entries(obj).map(([k, v]) => [k, String(v)]),
+    ) as StringMap;
+  - |
+    const clean = <T>Object.fromEntries(
+      Object.entries(value).filter(([, v]) => v !== undefined),
+    );

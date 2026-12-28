@@ -1,0 +1,37 @@
+id: python-no-read-bytes-slice
+language: Python
+severity: error
+message: "Do not slice a prefix from .read_bytes(), .read_text(), or .read(); open the file and read only the bytes you need."
+note: "Expressions such as `path.read_bytes()[:4]` load the entire file into memory just to inspect its leading bytes or characters. Open the file and call `f.read(n)` instead (for example, `with path.open('rb') as f: header = f.read(4)`). Suffix slices such as `[4:]` and trailing trims such as `[:-1]` are allowed. For a deliberate exception on known-small inputs, suppress with an inline `# ast-grep-ignore: python-no-read-bytes-slice` comment explaining why."
+utils:
+  full-file-read:
+    kind: call
+    any:
+      - has:
+          field: function
+          kind: attribute
+          has:
+            field: attribute
+            kind: identifier
+            regex: "^(read_bytes|read_text)$"
+      - all:
+          - has:
+              field: function
+              kind: attribute
+              has:
+                field: attribute
+                kind: identifier
+                regex: "^read$"
+          - has:
+              field: arguments
+              regex: "^\\(\\s*\\)$"
+rule:
+  kind: subscript
+  all:
+    - has:
+        field: value
+        matches: full-file-read
+    - has:
+        field: subscript
+        kind: slice
+        regex: "^(?:0\\s*)?:\\s*[^\\s\\-:]"

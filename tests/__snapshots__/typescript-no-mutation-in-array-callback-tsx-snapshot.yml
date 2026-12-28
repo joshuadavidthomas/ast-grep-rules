@@ -1,0 +1,28 @@
+id: typescript-no-mutation-in-array-callback-tsx
+snapshots:
+  "const kept = links.filter((l) => (room -= l.url.length) > 0);\nconst view = <div>{kept.length}</div>;\n":
+    labels:
+    - source: room -= l.url.length
+      style: primary
+      start: 34
+      end: 54
+    - source: filter
+      style: secondary
+      start: 19
+      end: 25
+    - source: links.filter
+      style: secondary
+      start: 13
+      end: 25
+    - source: links.filter((l) => (room -= l.url.length) > 0)
+      style: secondary
+      start: 13
+      end: 60
+    - source: ((l) => (room -= l.url.length) > 0)
+      style: secondary
+      start: 25
+      end: 60
+    - source: (l) => (room -= l.url.length) > 0
+      style: secondary
+      start: 26
+      end: 59

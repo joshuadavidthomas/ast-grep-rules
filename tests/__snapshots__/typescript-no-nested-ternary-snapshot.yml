@@ -1,0 +1,60 @@
+id: typescript-no-nested-ternary
+snapshots:
+  "const branch = a ? 1 : b ? 2 : c ? 3 : 4;\n":
+    labels:
+    - source: "a ? 1 : b ? 2 : c ? 3 : 4"
+      style: primary
+      start: 15
+      end: 40
+    - source: "b ? 2 : c ? 3 : 4"
+      style: secondary
+      start: 23
+      end: 40
+  "const label = a ? b : c ? d : e;\n":
+    labels:
+    - source: "a ? b : c ? d : e"
+      style: primary
+      start: 14
+      end: 31
+    - source: "c ? d : e"
+      style: secondary
+      start: 22
+      end: 31
+  "const tier = a < 4 ? 0 : a < 7 ? 1 : 2;\n":
+    labels:
+    - source: "a < 4 ? 0 : a < 7 ? 1 : 2"
+      style: primary
+      start: 13
+      end: 38
+    - source: "a < 7 ? 1 : 2"
+      style: secondary
+      start: 25
+      end: 38
+  "const value = (a ? b : c) ? d : e;\n":
+    labels:
+    - source: "(a ? b : c) ? d : e"
+      style: primary
+      start: 14
+      end: 33
+    - source: "a ? b : c"
+      style: secondary
+      start: 15
+      end: 24
+    - source: "(a ? b : c)"
+      style: secondary
+      start: 14
+      end: 25
+  "const value = a ? (b ? c : d) : e;\n":
+    labels:
+    - source: "a ? (b ? c : d) : e"
+      style: primary
+      start: 14
+      end: 33
+    - source: "b ? c : d"
+      style: secondary
+      start: 19
+      end: 28
+    - source: "(b ? c : d)"
+      style: secondary
+      start: 18
+      end: 29

@@ -1,0 +1,21 @@
+id: typescript-no-unary-plus
+valid:
+  - |
+    const total = a + b;
+  - |
+    const sign = +1;
+  - |
+    const neg = -value;
+  - |
+    const ms = at.getTime() - Date.parse(told);
+  - |
+    const ts = Number(mtime ?? 0);
+invalid:
+  - |
+    const diff = +at - Date.parse(told);
+  - |
+    const ts = +(mtime ?? 0);
+  - |
+    const rounded = +y.toFixed(2);
+  - |
+    const count = +raw;

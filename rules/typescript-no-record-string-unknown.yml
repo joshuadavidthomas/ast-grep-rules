@@ -2,7 +2,7 @@ id: typescript-no-record-string-unknown
 language: TypeScript
 severity: error
 message: "Do not type a dictionary value as unknown, any, object, or {}; model the actual value type instead."
-note: "Record<K, unknown>, an index signature of unknown, and the same hole behind Readonly, Partial, Required, or NonNullable erase every field the code depends on. Declare the owner type for the values, or keep the input unknown and parse it with a schema at the boundary. This rule matches the local spelling; it does not follow type aliases."
+note: "Record<K, unknown>, an index signature of unknown, z.record(..., z.unknown() | z.any()), and the same hole behind Readonly, Partial, Required, or NonNullable erase every field the code depends on. Declare the owner type for the values, or keep the input unknown and parse it with a schema at the boundary. This rule matches the local spelling; it does not follow type aliases. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
 utils:
   hole-type:
     any:
@@ -47,9 +47,139 @@ utils:
           has:
             nthChild: 2
             matches: hole-type
+  zod-hole-schema:
+    any:
+      - pattern: z.unknown()
+      - pattern: z.any()
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          all:
+            - has:
+                field: object
+                matches: zod-hole-schema
+            - has:
+                field: property
+                kind: property_identifier
+                regex: "^(optional|nullable|nullish|readonly|default|describe)$"
+  zod-record-with-hole:
+    kind: call_expression
+    all:
+      - has:
+          field: function
+          kind: member_expression
+          all:
+            - has:
+                field: object
+                kind: identifier
+                regex: "^z$"
+            - has:
+                field: property
+                kind: property_identifier
+                regex: "^(record|partialRecord|looseRecord)$"
+      - has:
+          field: arguments
+          has:
+            matches: zod-hole-schema
 rule:
   any:
     - matches: record-with-hole
+    - matches: zod-record-with-hole
+    - kind: index_signature
+      has:
+        field: type
+        has:
+          matches: hole-type
+---
+id: typescript-no-record-string-unknown-tsx
+language: Tsx
+severity: error
+message: "Do not type a dictionary value as unknown, any, object, or {}; model the actual value type instead."
+note: "Record<K, unknown>, an index signature of unknown, z.record(..., z.unknown() | z.any()), and the same hole behind Readonly, Partial, Required, or NonNullable erase every field the code depends on. Declare the owner type for the values, or keep the input unknown and parse it with a schema at the boundary. This rule matches the local spelling; it does not follow type aliases. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  hole-type:
+    any:
+      - kind: predefined_type
+        regex: "^(unknown|any|object)$"
+      - kind: object_type
+        not:
+          has:
+            any:
+              - kind: property_signature
+              - kind: index_signature
+              - kind: method_signature
+              - kind: call_signature
+              - kind: construct_signature
+              - kind: mapped_type_clause
+            stopBy: end
+      - kind: parenthesized_type
+        has:
+          matches: hole-type
+      - kind: union_type
+        has:
+          matches: hole-type
+      - all:
+          - kind: generic_type
+          - has:
+              field: name
+              kind: type_identifier
+              regex: "^(Readonly|Partial|Required|NonNullable)$"
+          - has:
+              field: type_arguments
+              has:
+                matches: hole-type
+  record-with-hole:
+    all:
+      - kind: generic_type
+      - has:
+          field: name
+          kind: type_identifier
+          regex: "^Record$"
+      - has:
+          field: type_arguments
+          has:
+            nthChild: 2
+            matches: hole-type
+  zod-hole-schema:
+    any:
+      - pattern: z.unknown()
+      - pattern: z.any()
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          all:
+            - has:
+                field: object
+                matches: zod-hole-schema
+            - has:
+                field: property
+                kind: property_identifier
+                regex: "^(optional|nullable|nullish|readonly|default|describe)$"
+  zod-record-with-hole:
+    kind: call_expression
+    all:
+      - has:
+          field: function
+          kind: member_expression
+          all:
+            - has:
+                field: object
+                kind: identifier
+                regex: "^z$"
+            - has:
+                field: property
+                kind: property_identifier
+                regex: "^(record|partialRecord|looseRecord)$"
+      - has:
+          field: arguments
+          has:
+            matches: zod-hole-schema
+rule:
+  any:
+    - matches: record-with-hole
+    - matches: zod-record-with-hole
     - kind: index_signature
       has:
         field: type

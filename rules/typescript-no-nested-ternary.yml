@@ -1,0 +1,71 @@
+id: typescript-no-nested-ternary
+language: TypeScript
+severity: error
+message: "Do not nest ternary expressions; use if/else statements or a helper function instead."
+note: "Nested and chained ternaries hide branch conditions and precedence. Use an if/else block, a switch statement, or a small helper function with early returns. Independent ternaries inside a nested callback or object/array literal are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  direct-ternary:
+    any:
+      - kind: ternary_expression
+      - kind: parenthesized_expression
+        has:
+          matches: direct-ternary
+  enclosing-ternary:
+    any:
+      - inside:
+          kind: ternary_expression
+          stopBy: neighbor
+      - inside:
+          kind: parenthesized_expression
+          matches: enclosing-ternary
+          stopBy: neighbor
+rule:
+  kind: ternary_expression
+  any:
+    - has:
+        field: condition
+        matches: direct-ternary
+    - has:
+        field: consequence
+        matches: direct-ternary
+    - has:
+        field: alternative
+        matches: direct-ternary
+  not:
+    matches: enclosing-ternary
+---
+id: typescript-no-nested-ternary-tsx
+language: Tsx
+severity: error
+message: "Do not nest ternary expressions; use if/else statements or a helper function instead."
+note: "Nested and chained ternaries hide branch conditions and precedence. Use an if/else block, a switch statement, or a small helper function with early returns. Independent ternaries inside JSX element attributes or a nested callback are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  direct-ternary:
+    any:
+      - kind: ternary_expression
+      - kind: parenthesized_expression
+        has:
+          matches: direct-ternary
+  enclosing-ternary:
+    any:
+      - inside:
+          kind: ternary_expression
+          stopBy: neighbor
+      - inside:
+          kind: parenthesized_expression
+          matches: enclosing-ternary
+          stopBy: neighbor
+rule:
+  kind: ternary_expression
+  any:
+    - has:
+        field: condition
+        matches: direct-ternary
+    - has:
+        field: consequence
+        matches: direct-ternary
+    - has:
+        field: alternative
+        matches: direct-ternary
+  not:
+    matches: enclosing-ternary

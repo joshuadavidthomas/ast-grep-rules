@@ -1,0 +1,28 @@
+id: typescript-no-silent-catch-tsx
+snapshots:
+  "const load = () => fetchItems().catch(() => []);\nconst view = <div />;\n":
+    labels:
+    - source: fetchItems().catch(() => [])
+      style: primary
+      start: 19
+      end: 47
+    - source: catch
+      style: secondary
+      start: 32
+      end: 37
+    - source: fetchItems().catch
+      style: secondary
+      start: 19
+      end: 37
+    - source: ()
+      style: secondary
+      start: 38
+      end: 40
+    - source: () => []
+      style: secondary
+      start: 38
+      end: 46
+    - source: () => []
+      style: secondary
+      start: 38
+      end: 46

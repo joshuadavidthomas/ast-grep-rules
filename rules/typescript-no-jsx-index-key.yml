@@ -1,0 +1,62 @@
+id: typescript-no-jsx-index-key
+language: Tsx
+severity: error
+message: "Identify mapped JSX elements by a stable key from the item, not by the array index."
+note: "Array indices describe positions, so inserting, deleting, reordering, or filtering items gives components the wrong identity and preserves stale state. Pass a stable unique identifier from the item such as `key={item.id}`. Composite template keys that include an item field alongside the index are allowed. For a genuinely static, never-reordered list, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  index-key-value:
+    any:
+      - kind: identifier
+        pattern: $INDEX
+      - pattern: String($INDEX)
+      - kind: template_string
+        all:
+          - has:
+              kind: template_substitution
+              has:
+                kind: identifier
+                pattern: $INDEX
+          - not:
+              has:
+                kind: template_substitution
+                not:
+                  has:
+                    kind: identifier
+                    pattern: $INDEX
+rule:
+  kind: jsx_attribute
+  all:
+    - has:
+        kind: property_identifier
+        regex: "^key$"
+    - has:
+        kind: jsx_expression
+        has:
+          matches: index-key-value
+  inside:
+    any:
+      - kind: arrow_function
+      - kind: function_expression
+    has:
+      field: parameters
+      has:
+        nthChild: 2
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+        has:
+          field: pattern
+          kind: identifier
+          pattern: $INDEX
+    inside:
+      kind: arguments
+      inside:
+        kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(map|flatMap)$"
+    stopBy: end

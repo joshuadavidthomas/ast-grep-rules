@@ -1,0 +1,9 @@
+id: typescript-no-unparenthesized-spread-ternary-tsx
+valid:
+  - |
+    const list = [...(ready ? [a] : [])];
+    const view = <div>{list.length}</div>;
+invalid:
+  - |
+    const list = [...ready ? [a] : []];
+    const view = <div>{list.length}</div>;

@@ -1,0 +1,35 @@
+id: typescript-no-tuple-packed-declarations
+language: TypeScript
+severity: error
+message: "Do not pack unrelated declarations into an array destructuring; declare each variable separately."
+note: "Writing `const [a, b] = [exprA, exprB]` allocates a throwaway array and forces readers to match positions across lines. Declare each variable in its own `const` or `let` statement instead. Swap reassignments such as `[a, b] = [b, a]` and spreading an iterable such as `const [first] = [...set]` are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: variable_declarator
+  all:
+    - has:
+        field: name
+        kind: array_pattern
+    - has:
+        field: value
+        kind: array
+        not:
+          has:
+            kind: spread_element
+---
+id: typescript-no-tuple-packed-declarations-tsx
+language: Tsx
+severity: error
+message: "Do not pack unrelated declarations into an array destructuring; declare each variable separately."
+note: "Writing `const [a, b] = [exprA, exprB]` allocates a throwaway array and forces readers to match positions across lines. Declare each variable in its own `const` or `let` statement instead. Swap reassignments such as `[a, b] = [b, a]` and spreading an iterable such as `const [first] = [...set]` are allowed. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+rule:
+  kind: variable_declarator
+  all:
+    - has:
+        field: name
+        kind: array_pattern
+    - has:
+        field: value
+        kind: array
+        not:
+          has:
+            kind: spread_element

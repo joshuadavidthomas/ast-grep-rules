@@ -1,0 +1,42 @@
+id: typescript-no-logical-and-side-effect-tsx
+snapshots:
+  "const add = (who?: string) => who && found.add(who);\nconst view = <div />;\n":
+    labels:
+    - source: "(who?: string) => who && found.add(who)"
+      style: primary
+      start: 12
+      end: 51
+    - source: "&&"
+      style: secondary
+      start: 34
+      end: 36
+    - source: add
+      style: secondary
+      start: 43
+      end: 46
+    - source: found.add
+      style: secondary
+      start: 37
+      end: 46
+    - source: found.add(who)
+      style: secondary
+      start: 37
+      end: 51
+    - source: who && found.add(who)
+      style: secondary
+      start: 30
+      end: 51
+  "ready && notify();\nconst view = <div />;\n":
+    labels:
+    - source: ready && notify();
+      style: primary
+      start: 0
+      end: 18
+    - source: "&&"
+      style: secondary
+      start: 6
+      end: 8
+    - source: ready && notify()
+      style: secondary
+      start: 0
+      end: 17

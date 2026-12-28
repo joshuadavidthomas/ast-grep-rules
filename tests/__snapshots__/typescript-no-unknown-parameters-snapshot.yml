@@ -1,11 +1,8 @@
 id: typescript-no-unknown-parameters
 snapshots:
-  ? |
-    class Registry {
-      constructor(private value: unknown) {}
-    }
-  : labels:
-    - source: 'private value: unknown'
+  "class Registry {\n  constructor(private value: unknown) {}\n}\n":
+    labels:
+    - source: "private value: unknown"
       style: primary
       start: 31
       end: 53
@@ -17,10 +14,9 @@ snapshots:
       style: secondary
       start: 46
       end: 53
-  ? |
-    const load = (value: unknown) => value;
-  : labels:
-    - source: 'value: unknown'
+  "const load = (value: unknown) => value;\n":
+    labels:
+    - source: "value: unknown"
       style: primary
       start: 14
       end: 28
@@ -32,12 +28,45 @@ snapshots:
       style: secondary
       start: 21
       end: 28
-  ? |
-    function load(value: (unknown)) {
-      return value;
-    }
-  : labels:
-    - source: 'value: (unknown)'
+  "const text = (value: JsonRecord[string]) => String(value ?? \"\");\n":
+    labels:
+    - source: "value: JsonRecord[string]"
+      style: primary
+      start: 14
+      end: 39
+    - source: string
+      style: secondary
+      start: 32
+      end: 38
+    - source: JsonRecord[string]
+      style: secondary
+      start: 21
+      end: 39
+    - source: JsonRecord[string]
+      style: secondary
+      start: 21
+      end: 39
+  "export const laneFor = (method: string, id?: JsonRecord[string]) => id;\n":
+    labels:
+    - source: "id?: JsonRecord[string]"
+      style: primary
+      start: 40
+      end: 63
+    - source: string
+      style: secondary
+      start: 56
+      end: 62
+    - source: JsonRecord[string]
+      style: secondary
+      start: 45
+      end: 63
+    - source: JsonRecord[string]
+      style: secondary
+      start: 45
+      end: 63
+  "function load(value: (unknown)) {\n  return value;\n}\n":
+    labels:
+    - source: "value: (unknown)"
       style: primary
       start: 14
       end: 30
@@ -53,12 +82,9 @@ snapshots:
       style: secondary
       start: 21
       end: 30
-  ? |
-    function load(value: unknown = null) {
-      return value;
-    }
-  : labels:
-    - source: 'value: unknown = null'
+  "function load(value: unknown = null) {\n  return value;\n}\n":
+    labels:
+    - source: "value: unknown = null"
       style: primary
       start: 14
       end: 35
@@ -70,12 +96,9 @@ snapshots:
       style: secondary
       start: 21
       end: 28
-  ? |
-    function load(value: unknown) {
-      return value;
-    }
-  : labels:
-    - source: 'value: unknown'
+  "function load(value: unknown) {\n  return value;\n}\n":
+    labels:
+    - source: "value: unknown"
       style: primary
       start: 14
       end: 28
@@ -87,12 +110,9 @@ snapshots:
       style: secondary
       start: 21
       end: 28
-  ? |
-    function load(value?: unknown) {
-      return value;
-    }
-  : labels:
-    - source: 'value?: unknown'
+  "function load(value?: unknown) {\n  return value;\n}\n":
+    labels:
+    - source: "value?: unknown"
       style: primary
       start: 14
       end: 29
@@ -104,12 +124,49 @@ snapshots:
       style: secondary
       start: 22
       end: 29
-  ? |
-    interface Loader {
-      load(value: unknown): void;
-    }
-  : labels:
-    - source: 'value: unknown'
+  "function read(value: JsonRecord[string] | undefined) {\n  return value;\n}\n":
+    labels:
+    - source: "value: JsonRecord[string] | undefined"
+      style: primary
+      start: 14
+      end: 51
+    - source: string
+      style: secondary
+      start: 32
+      end: 38
+    - source: JsonRecord[string]
+      style: secondary
+      start: 21
+      end: 39
+    - source: JsonRecord[string] | undefined
+      style: secondary
+      start: 21
+      end: 51
+    - source: JsonRecord[string] | undefined
+      style: secondary
+      start: 21
+      end: 51
+  "function recordResults(found: JsonRecord[string], args: Records) {\n  return [found, args];\n}\n":
+    labels:
+    - source: "found: JsonRecord[string]"
+      style: primary
+      start: 23
+      end: 48
+    - source: string
+      style: secondary
+      start: 41
+      end: 47
+    - source: JsonRecord[string]
+      style: secondary
+      start: 30
+      end: 48
+    - source: JsonRecord[string]
+      style: secondary
+      start: 30
+      end: 48
+  "interface Loader {\n  load(value: unknown): void;\n}\n":
+    labels:
+    - source: "value: unknown"
       style: primary
       start: 26
       end: 40
@@ -121,10 +178,9 @@ snapshots:
       style: secondary
       start: 33
       end: 40
-  ? |
-    type Loader = (value: unknown) => void;
-  : labels:
-    - source: 'value: unknown'
+  "type Loader = (value: unknown) => void;\n":
+    labels:
+    - source: "value: unknown"
       style: primary
       start: 15
       end: 29

@@ -1,0 +1,57 @@
+id: typescript-no-from-entries-assertion
+language: TypeScript
+severity: error
+message: "Do not rebuild an object with Object.fromEntries(Object.entries(...)) and assert it with `as`; build the typed object explicitly instead."
+note: "`Object.entries()` widens keys to `string` and values to `any`, so `Object.fromEntries(...) as T` erases type checking and hides missing, renamed, or mistyped fields. Build the result object with typed fields (for example, assigning optional properties in `if` statements) or validate with a schema. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  from-entries-of-entries:
+    any:
+      - kind: parenthesized_expression
+        has:
+          matches: from-entries-of-entries
+      - kind: call_expression
+        all:
+          - has:
+              field: function
+              pattern: Object.fromEntries
+          - has:
+              field: arguments
+              has:
+                pattern: Object.entries($$$)
+                stopBy: end
+rule:
+  any:
+    - kind: as_expression
+    - kind: type_assertion
+  has:
+    matches: from-entries-of-entries
+  not:
+    regex: "\\bas\\s+const$"
+---
+id: typescript-no-from-entries-assertion-tsx
+language: Tsx
+severity: error
+message: "Do not rebuild an object with Object.fromEntries(Object.entries(...)) and assert it with `as`; build the typed object explicitly instead."
+note: "`Object.entries()` widens keys to `string` and values to `any`, so `Object.fromEntries(...) as T` erases type checking and hides missing, renamed, or mistyped fields. Build the result object with typed fields (for example, assigning optional properties in `if` statements) or validate with a schema. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  from-entries-of-entries:
+    any:
+      - kind: parenthesized_expression
+        has:
+          matches: from-entries-of-entries
+      - kind: call_expression
+        all:
+          - has:
+              field: function
+              pattern: Object.fromEntries
+          - has:
+              field: arguments
+              has:
+                pattern: Object.entries($$$)
+                stopBy: end
+rule:
+  kind: as_expression
+  has:
+    matches: from-entries-of-entries
+  not:
+    regex: "\\bas\\s+const$"

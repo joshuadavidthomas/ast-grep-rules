@@ -1,0 +1,130 @@
+id: typescript-no-boolean-number-coercion
+snapshots:
+  "const bit = Number(!done);\n":
+    labels:
+    - source: Number(!done)
+      style: primary
+      start: 12
+      end: 25
+    - source: Number
+      style: secondary
+      start: 12
+      end: 18
+    - source: "!"
+      style: secondary
+      start: 19
+      end: 20
+    - source: "!done"
+      style: secondary
+      start: 19
+      end: 24
+    - source: "!done"
+      style: secondary
+      start: 19
+      end: 24
+  "const diff = Number(!!a.outcome) - Number(!!b.outcome);\n":
+    labels:
+    - source: Number(!!a.outcome)
+      style: primary
+      start: 13
+      end: 32
+    - source: Number
+      style: secondary
+      start: 13
+      end: 19
+    - source: "!"
+      style: secondary
+      start: 20
+      end: 21
+    - source: "!!a.outcome"
+      style: secondary
+      start: 20
+      end: 31
+    - source: "!!a.outcome"
+      style: secondary
+      start: 20
+      end: 31
+  "const diff = Number(a.spec !== \"scanInfo\") - Number(b.spec !== \"scanInfo\");\n":
+    labels:
+    - source: Number(a.spec !== "scanInfo")
+      style: primary
+      start: 13
+      end: 42
+    - source: Number
+      style: secondary
+      start: 13
+      end: 19
+    - source: "!=="
+      style: secondary
+      start: 27
+      end: 30
+    - source: a.spec !== "scanInfo"
+      style: secondary
+      start: 20
+      end: 41
+    - source: a.spec !== "scanInfo"
+      style: secondary
+      start: 20
+      end: 41
+  "const flag = Number(Boolean(ready));\n":
+    labels:
+    - source: Number(Boolean(ready))
+      style: primary
+      start: 13
+      end: 35
+    - source: Number
+      style: secondary
+      start: 13
+      end: 19
+    - source: Boolean(ready)
+      style: secondary
+      start: 20
+      end: 34
+    - source: Boolean(ready)
+      style: secondary
+      start: 20
+      end: 34
+  "const hasMatch = Number(items.includes(target));\n":
+    labels:
+    - source: Number(items.includes(target))
+      style: primary
+      start: 17
+      end: 47
+    - source: Number
+      style: secondary
+      start: 17
+      end: 23
+    - source: includes
+      style: secondary
+      start: 30
+      end: 38
+    - source: items.includes
+      style: secondary
+      start: 24
+      end: 38
+    - source: items.includes(target)
+      style: secondary
+      start: 24
+      end: 46
+    - source: items.includes(target)
+      style: secondary
+      start: 24
+      end: 46
+  "const one = Number(true);\n":
+    labels:
+    - source: Number(true)
+      style: primary
+      start: 12
+      end: 24
+    - source: Number
+      style: secondary
+      start: 12
+      end: 18
+    - source: "true"
+      style: secondary
+      start: 19
+      end: 23
+    - source: "true"
+      style: secondary
+      start: 19
+      end: 23

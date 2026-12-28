@@ -1,37 +1,105 @@
 id: typescript-no-hand-rolled-object-type-guard
 language: TypeScript
 severity: error
-message: "Do not hand-roll object type guards for unknown input; parse it with a validation schema instead."
-note: "TypeScript trusts user-defined predicates, but typeof value === 'object' only proves a broad JavaScript object category. Use Zod, Valibot, io-ts, ArkType, Runtypes, Superstruct, TypeBox/Ajv, typia, or another schema validator for the expected shape."
+message: "Do not hand-roll object type guards; parse the value with a validation schema instead."
+note: "TypeScript trusts user-defined predicates, but typeof value === 'object' and Object(value) === value only prove a broad JavaScript object category. Use Zod, Valibot, io-ts, ArkType, Runtypes, Superstruct, TypeBox/Ajv, typia, or another schema validator for the expected shape. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  object-category-check:
+    any:
+      - has:
+          pattern: typeof $VALUE === 'object'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE === "object"
+          stopBy: end
+      - has:
+          pattern: "'object' === typeof $VALUE"
+          stopBy: end
+      - has:
+          pattern: '"object" === typeof $VALUE'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE == 'object'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE == "object"
+          stopBy: end
+      - has:
+          pattern: Object($VALUE) === $VALUE
+          stopBy: end
+      - has:
+          pattern: $VALUE === Object($VALUE)
+          stopBy: end
+      - has:
+          pattern: Object($VALUE) == $VALUE
+          stopBy: end
+      - has:
+          pattern: $VALUE == Object($VALUE)
+          stopBy: end
 rule:
   any:
     - all:
         - pattern: |
-            function $NAME($VALUE: unknown): $VALUE is $TYPE { $$$BODY }
-        - any:
-            - has:
-                pattern: typeof $VALUE === 'object'
-                stopBy: end
-            - has:
-                pattern: typeof $VALUE === "object"
-                stopBy: end
+            function $NAME($VALUE: $PARAM): $VALUE is $TYPE { $$$BODY }
+        - matches: object-category-check
     - all:
         - pattern: |
-            const $NAME = ($VALUE: unknown): $VALUE is $TYPE => { $$$BODY }
-        - any:
-            - has:
-                pattern: typeof $VALUE === 'object'
-                stopBy: end
-            - has:
-                pattern: typeof $VALUE === "object"
-                stopBy: end
+            const $NAME = ($VALUE: $PARAM): $VALUE is $TYPE => { $$$BODY }
+        - matches: object-category-check
     - all:
         - pattern: |
-            const $NAME = ($VALUE: unknown): $VALUE is $TYPE => $BODY
-        - any:
-            - has:
-                pattern: typeof $VALUE === 'object'
-                stopBy: end
-            - has:
-                pattern: typeof $VALUE === "object"
-                stopBy: end
+            const $NAME = ($VALUE: $PARAM): $VALUE is $TYPE => $BODY
+        - matches: object-category-check
+---
+id: typescript-no-hand-rolled-object-type-guard-tsx
+language: Tsx
+severity: error
+message: "Do not hand-roll object type guards; parse the value with a validation schema instead."
+note: "TypeScript trusts user-defined predicates, but typeof value === 'object' and Object(value) === value only prove a broad JavaScript object category. Use Zod, Valibot, io-ts, ArkType, Runtypes, Superstruct, TypeBox/Ajv, typia, or another schema validator for the expected shape. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  object-category-check:
+    any:
+      - has:
+          pattern: typeof $VALUE === 'object'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE === "object"
+          stopBy: end
+      - has:
+          pattern: "'object' === typeof $VALUE"
+          stopBy: end
+      - has:
+          pattern: '"object" === typeof $VALUE'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE == 'object'
+          stopBy: end
+      - has:
+          pattern: typeof $VALUE == "object"
+          stopBy: end
+      - has:
+          pattern: Object($VALUE) === $VALUE
+          stopBy: end
+      - has:
+          pattern: $VALUE === Object($VALUE)
+          stopBy: end
+      - has:
+          pattern: Object($VALUE) == $VALUE
+          stopBy: end
+      - has:
+          pattern: $VALUE == Object($VALUE)
+          stopBy: end
+rule:
+  any:
+    - all:
+        - pattern: |
+            function $NAME($VALUE: $PARAM): $VALUE is $TYPE { $$$BODY }
+        - matches: object-category-check
+    - all:
+        - pattern: |
+            const $NAME = ($VALUE: $PARAM): $VALUE is $TYPE => { $$$BODY }
+        - matches: object-category-check
+    - all:
+        - pattern: |
+            const $NAME = ($VALUE: $PARAM): $VALUE is $TYPE => $BODY
+        - matches: object-category-check

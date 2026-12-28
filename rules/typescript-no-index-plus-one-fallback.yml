@@ -1,0 +1,103 @@
+id: typescript-no-index-plus-one-fallback
+language: TypeScript
+severity: error
+message: "Do not rely on index + 1 || fallback to treat -1 as falsy; check index >= 0 explicitly."
+note: "Adding 1 to `indexOf`, `lastIndexOf`, `findIndex`, or `findLastIndex` so that `-1` becomes `0` (falsy) for `||` obscures the not-found check and shifts found indices by one. Store the index in a variable and branch on `index === -1` or `index >= 0` instead. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  index-search-call:
+    kind: call_expression
+    has:
+      field: function
+      kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: "^(indexOf|lastIndexOf|findIndex|findLastIndex)$"
+  index-plus-one:
+    any:
+      - kind: parenthesized_expression
+        has:
+          matches: index-plus-one
+      - kind: binary_expression
+        all:
+          - has:
+              field: operator
+              regex: "^\\+$"
+          - any:
+              - all:
+                  - has:
+                      field: left
+                      matches: index-search-call
+                  - has:
+                      field: right
+                      kind: number
+                      regex: "^1$"
+              - all:
+                  - has:
+                      field: left
+                      kind: number
+                      regex: "^1$"
+                  - has:
+                      field: right
+                      matches: index-search-call
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: "^\\|\\|$"
+    - has:
+        field: left
+        matches: index-plus-one
+---
+id: typescript-no-index-plus-one-fallback-tsx
+language: Tsx
+severity: error
+message: "Do not rely on index + 1 || fallback to treat -1 as falsy; check index >= 0 explicitly."
+note: "Adding 1 to `indexOf`, `lastIndexOf`, `findIndex`, or `findLastIndex` so that `-1` becomes `0` (falsy) for `||` obscures the not-found check and shifts found indices by one. Store the index in a variable and branch on `index === -1` or `index >= 0` instead. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  index-search-call:
+    kind: call_expression
+    has:
+      field: function
+      kind: member_expression
+      has:
+        field: property
+        kind: property_identifier
+        regex: "^(indexOf|lastIndexOf|findIndex|findLastIndex)$"
+  index-plus-one:
+    any:
+      - kind: parenthesized_expression
+        has:
+          matches: index-plus-one
+      - kind: binary_expression
+        all:
+          - has:
+              field: operator
+              regex: "^\\+$"
+          - any:
+              - all:
+                  - has:
+                      field: left
+                      matches: index-search-call
+                  - has:
+                      field: right
+                      kind: number
+                      regex: "^1$"
+              - all:
+                  - has:
+                      field: left
+                      kind: number
+                      regex: "^1$"
+                  - has:
+                      field: right
+                      matches: index-search-call
+rule:
+  kind: binary_expression
+  all:
+    - has:
+        field: operator
+        regex: "^\\|\\|$"
+    - has:
+        field: left
+        matches: index-plus-one

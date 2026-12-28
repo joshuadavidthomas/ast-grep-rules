@@ -12,6 +12,12 @@ valid:
     function parseUser(input: unknown) {
       return UserSchema.parse(input);
     }
+  - |
+    const keys = Object.keys(value);
+  - |
+    const isError = value instanceof Error;
+  - |
+    const ctorName = value.constructor.name;
 invalid:
   - |
     const kind = typeof value;
@@ -25,3 +31,19 @@ invalid:
     }
   - |
     const tag = typeof window === "undefined" ? "server" : "client";
+  - |
+    const isObj = value !== null && Object(value) === value;
+  - |
+    const isObj = d.content !== null && Object(d.content) === d.content;
+  - |
+    const isPrim = Object(value) !== value;
+  - |
+    const isObj = value === Object(value);
+  - |
+    const isStr = value.constructor === String;
+  - |
+    const isNum = value.constructor === Number;
+  - |
+    const isBool = Boolean === value.constructor;
+  - |
+    const notObj = value.constructor !== Object;

@@ -1,0 +1,8 @@
+id: typescript-no-json-stringify-equality-tsx
+snapshots:
+  "const same = JSON.stringify(prev) === JSON.stringify(next);\nconst view = <span>{same ? \"Same\" : \"Changed\"}</span>;\n":
+    labels:
+    - source: JSON.stringify(prev) === JSON.stringify(next)
+      style: primary
+      start: 13
+      end: 58

@@ -1,0 +1,114 @@
+id: typescript-no-from-entries-assertion
+snapshots:
+  "const clean = <T>Object.fromEntries(\n  Object.entries(value).filter(([, v]) => v !== undefined),\n);\n":
+    labels:
+    - source: |-
+        <T>Object.fromEntries(
+          Object.entries(value).filter(([, v]) => v !== undefined),
+        )
+      style: primary
+      start: 14
+      end: 98
+    - source: Object.fromEntries
+      style: secondary
+      start: 17
+      end: 35
+    - source: Object.entries(value)
+      style: secondary
+      start: 39
+      end: 60
+    - source: Object.entries(value)
+      style: secondary
+      start: 39
+      end: 60
+    - source: |-
+        Object.fromEntries(
+          Object.entries(value).filter(([, v]) => v !== undefined),
+        )
+      style: secondary
+      start: 17
+      end: 98
+  "const clean = Object.fromEntries(\n  Object.entries(value).filter(([, v]) => v !== undefined),\n) as T;\n":
+    labels:
+    - source: |-
+        Object.fromEntries(
+          Object.entries(value).filter(([, v]) => v !== undefined),
+        ) as T
+      style: primary
+      start: 14
+      end: 100
+    - source: Object.fromEntries
+      style: secondary
+      start: 14
+      end: 32
+    - source: Object.entries(value)
+      style: secondary
+      start: 36
+      end: 57
+    - source: Object.entries(value)
+      style: secondary
+      start: 36
+      end: 57
+    - source: |-
+        Object.fromEntries(
+          Object.entries(value).filter(([, v]) => v !== undefined),
+        )
+      style: secondary
+      start: 14
+      end: 95
+  "const fields = Object.fromEntries(\n  Object.entries(filters).filter(([, v]) => v !== undefined),\n) as SavedSearch[\"fields\"];\n":
+    labels:
+    - source: |-
+        Object.fromEntries(
+          Object.entries(filters).filter(([, v]) => v !== undefined),
+        ) as SavedSearch["fields"]
+      style: primary
+      start: 15
+      end: 123
+    - source: Object.fromEntries
+      style: secondary
+      start: 15
+      end: 33
+    - source: Object.entries(filters)
+      style: secondary
+      start: 37
+      end: 60
+    - source: Object.entries(filters)
+      style: secondary
+      start: 37
+      end: 60
+    - source: |-
+        Object.fromEntries(
+          Object.entries(filters).filter(([, v]) => v !== undefined),
+        )
+      style: secondary
+      start: 15
+      end: 98
+  "const mapped = Object.fromEntries(\n  Object.entries(obj).map(([k, v]) => [k, String(v)]),\n) as StringMap;\n":
+    labels:
+    - source: |-
+        Object.fromEntries(
+          Object.entries(obj).map(([k, v]) => [k, String(v)]),
+        ) as StringMap
+      style: primary
+      start: 15
+      end: 104
+    - source: Object.fromEntries
+      style: secondary
+      start: 15
+      end: 33
+    - source: Object.entries(obj)
+      style: secondary
+      start: 37
+      end: 56
+    - source: Object.entries(obj)
+      style: secondary
+      start: 37
+      end: 56
+    - source: |-
+        Object.fromEntries(
+          Object.entries(obj).map(([k, v]) => [k, String(v)]),
+        )
+      style: secondary
+      start: 15
+      end: 91

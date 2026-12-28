@@ -1,0 +1,32 @@
+id: typescript-no-sparse-array-destructuring
+snapshots:
+  "const [, , third] = items;\n":
+    labels:
+    - source: "[, , third]"
+      style: primary
+      start: 6
+      end: 17
+  "const [, second, , fourth] = items;\n":
+    labels:
+    - source: "[, second, , fourth]"
+      style: primary
+      start: 6
+      end: 26
+  "const [first, , , fourth] = items;\n":
+    labels:
+    - source: "[first, , , fourth]"
+      style: primary
+      start: 6
+      end: 25
+  "const [first, , third, , fifth] = items;\n":
+    labels:
+    - source: "[first, , third, , fifth]"
+      style: primary
+      start: 6
+      end: 31
+  "const [meDad, , , , , , , same] = claims.map(([name]) => name);\n":
+    labels:
+    - source: "[meDad, , , , , , , same]"
+      style: primary
+      start: 6
+      end: 31

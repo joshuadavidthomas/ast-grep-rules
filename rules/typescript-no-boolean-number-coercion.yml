@@ -1,0 +1,83 @@
+id: typescript-no-boolean-number-coercion
+language: TypeScript
+severity: error
+message: "Do not coerce booleans to numbers with Number(...); branch explicitly instead."
+note: "Tricks such as `Number(!!a.outcome) - Number(!!b.outcome)` or `Number(a !== b)` obscure comparison and ordering logic. Write an explicit conditional or comparator helper instead. Without type information this rule matches syntactically boolean expressions (negations, comparisons, Boolean(...), boolean literals, and standard boolean predicates) rather than bare boolean identifiers. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  boolean-expr:
+    any:
+      - kind: "true"
+      - kind: "false"
+      - kind: unary_expression
+        has:
+          field: operator
+          regex: "^!$"
+      - kind: binary_expression
+        has:
+          field: operator
+          regex: "^(===|!==|==|!=|<|<=|>|>=|in|instanceof)$"
+      - pattern: Boolean($$$)
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(includes|startsWith|endsWith|has|some|every|isArray|test)$"
+      - kind: parenthesized_expression
+        has:
+          matches: boolean-expr
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: "^Number$"
+    - has:
+        field: arguments
+        has:
+          matches: boolean-expr
+---
+id: typescript-no-boolean-number-coercion-tsx
+language: Tsx
+severity: error
+message: "Do not coerce booleans to numbers with Number(...); branch explicitly instead."
+note: "Tricks such as `Number(!!a.outcome) - Number(!!b.outcome)` or `Number(a !== b)` obscure comparison and ordering logic. Write an explicit conditional or comparator helper instead. Without type information this rule matches syntactically boolean expressions (negations, comparisons, Boolean(...), boolean literals, and standard boolean predicates) rather than bare boolean identifiers. For a deliberate exception, suppress with an inline ast-grep-ignore comment explaining why."
+utils:
+  boolean-expr:
+    any:
+      - kind: "true"
+      - kind: "false"
+      - kind: unary_expression
+        has:
+          field: operator
+          regex: "^!$"
+      - kind: binary_expression
+        has:
+          field: operator
+          regex: "^(===|!==|==|!=|<|<=|>|>=|in|instanceof)$"
+      - pattern: Boolean($$$)
+      - kind: call_expression
+        has:
+          field: function
+          kind: member_expression
+          has:
+            field: property
+            kind: property_identifier
+            regex: "^(includes|startsWith|endsWith|has|some|every|isArray|test)$"
+      - kind: parenthesized_expression
+        has:
+          matches: boolean-expr
+rule:
+  kind: call_expression
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: "^Number$"
+    - has:
+        field: arguments
+        has:
+          matches: boolean-expr

@@ -1,0 +1,9 @@
+id: typescript-no-index-plus-one-fallback-tsx
+valid:
+  - |
+    const idx = items.indexOf(target);
+    const view = <span>{idx >= 0 ? idx + 1 : "none"}</span>;
+invalid:
+  - |
+    const pos = items.findIndex((x) => x.active) + 1 || undefined;
+    const view = <span>{pos}</span>;

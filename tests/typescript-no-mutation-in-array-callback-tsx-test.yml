@@ -1,0 +1,16 @@
+id: typescript-no-mutation-in-array-callback-tsx
+valid:
+  - |
+    const view = (
+      <ul>
+        {items.map((item) => (
+          <li key={item.id}>
+            <button onClick={() => (selected = item)}>Pick</button>
+          </li>
+        ))}
+      </ul>
+    );
+invalid:
+  - |
+    const kept = links.filter((l) => (room -= l.url.length) > 0);
+    const view = <div>{kept.length}</div>;

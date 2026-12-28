@@ -1,0 +1,21 @@
+id: typescript-no-nested-ternary
+valid:
+  - |
+    const label = active ? "Active" : "Inactive";
+  - |
+    const result = enabled
+      ? items.map((x) => (x > 0 ? 1 : -1))
+      : [];
+  - |
+    const config = ok ? { label: strict ? "strict" : "loose" } : null;
+invalid:
+  - |
+    const label = a ? b : c ? d : e;
+  - |
+    const tier = a < 4 ? 0 : a < 7 ? 1 : 2;
+  - |
+    const value = a ? (b ? c : d) : e;
+  - |
+    const value = (a ? b : c) ? d : e;
+  - |
+    const branch = a ? 1 : b ? 2 : c ? 3 : 4;
